@@ -101,6 +101,14 @@ The original favicon is `/wp-content/uploads/2020/09/Petrus-favicon-400x400.png`
 
 ## Contentful and deployment
 
+### Public page prebuilding
+
+`npm run build` prerenders all eight public pages in all five locales, including every homepage. Each public page uses `dynamic = 'error'` to reject request-time APIs or uncached data that would break static rendering. The production routing tests also check the prerender manifest for all 40 pages. Translated public URLs are rewritten to the generated internal paths by next-intl.
+
+The current migration snapshots stay cached until the next deployment; no periodic warmup requests are needed to render these pages. Vercel serves the prerendered output through its CDN. Development mode compiles routes on demand and does not represent production response times. The homepage hero already preloads its responsive Next.js image; image optimization and browser hydration have separate costs from HTML rendering.
+
+When Contentful loading is connected, use explicit cached reads and authenticated invalidation so publications refresh the public pages. Revisit the static requirement separately for authenticated draft preview. Do not add public cache headers to preview or personalized responses.
+
 Credentials must remain in server-only environment variables. The Delivery adapter is `src/lib/contentful/client.ts`; locale mapping is in `src/i18n/routing.ts`. Validate Contentful responses with model-specific Zod schemas before rendering. Read [docs/architecture.md](docs/architecture.md) for the CMS plan and editor requirements.
 
 For Vercel, use the Next.js preset, Node 22 and `npm run build`. Configure environment variables separately for Preview and Production and set the correct `NEXT_PUBLIC_SITE_URL`. Use root directory `petrus-caffe` when deploying the parent repository, or the repository root when deploying this project alone.

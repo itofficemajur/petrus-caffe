@@ -1,6 +1,10 @@
+import { readFile } from 'node:fs/promises';
+
 import { expect, test } from '@playwright/test';
 
 import { siteConfig } from '../src/config/site';
+import { pagePaths } from '../src/i18n/pathnames';
+import { routing } from '../src/i18n/routing';
 
 const pages = {
   sr: [
@@ -49,6 +53,23 @@ const pages = {
 const publicPaths = Object.entries(pages).flatMap(([locale, slugs]) =>
   slugs.map((slug) => `/${locale}${slug ? `/${slug}` : ''}`),
 );
+
+test('every public page is prerendered in every locale before the first visit', async () => {
+  const manifest = JSON.parse(await readFile('.next/prerender-manifest.json', 'utf8')) as {
+    routes: Record<string, { initialRevalidateSeconds: number | false; initialStatus?: number }>;
+  };
+
+  for (const locale of routing.locales) {
+    for (const path of pagePaths) {
+      // next-intl rewrites translated URLs to these internal prerendered paths.
+      const internalPath = `/${locale}${path === '/' ? '' : path}`;
+      const entry = manifest.routes[internalPath];
+      expect(entry, `${internalPath} must be built ahead of requests`).toBeDefined();
+      expect(entry.initialStatus ?? 200, internalPath).toBe(200);
+      expect(entry.initialRevalidateSeconds, internalPath).toBe(false);
+    }
+  }
+});
 
 test('sitemap lists exactly 40 translated URLs with canonical and hreflang for every page', async ({
   request,

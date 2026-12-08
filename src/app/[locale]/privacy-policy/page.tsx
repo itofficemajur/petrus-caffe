@@ -5,6 +5,9 @@ import { PrivacyPage } from '@/components/privacy/privacy-page';
 import { getPageLocale, type LocalePageProps } from '@/i18n/server';
 import { createPageMetadata } from '@/lib/seo/page-metadata';
 
+// Reject request-time data so this public page stays prerendered.
+export const dynamic = 'error';
+
 export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
   const locale = await getPageLocale(params);
   const shell = await getTranslations({ locale, namespace: 'Shell' });
