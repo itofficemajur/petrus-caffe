@@ -72,28 +72,31 @@ test('migrated homepage uses original content and local media', async ({ page },
   expect(external).toEqual([]);
 });
 
-test('photo slides support manual navigation, pause and reduced motion', async ({ page }) => {
+test('photo slides autoplay every three seconds without controls and respect reduced motion', async ({
+  page,
+}) => {
   await page.goto('/sr');
   const photos = page.getByRole('group', { name: 'Specijaliteti restorana Petrus', exact: true });
   await photos.scrollIntoViewIfNeeded();
   await photos.hover();
-  await photos.getByRole('button', { name: 'Pauziraj fotografije' }).click();
-  await expect(photos.getByRole('button', { name: 'Pokreni fotografije' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  await photos.getByRole('button', { name: 'Sledeća fotografija' }).click();
-  await expect(photos.locator('[data-slot="slide"]').nth(1)).toHaveAttribute('data-active', 'true');
-  await photos.getByRole('button', { name: 'Prethodna fotografija' }).click();
-  await expect(photos.locator('[data-slot="slide"]').nth(0)).toHaveAttribute('data-active', 'true');
+  await expect(photos.getByRole('button')).toHaveCount(0);
+  await expect(photos).toHaveAttribute('data-paused', 'true');
+  const slides = photos.locator('[data-slot="slide"]');
+  await expect(slides.nth(0)).toHaveAttribute('data-active', 'true');
+  await page.mouse.move(0, 0);
+  await expect(photos).toHaveAttribute('data-paused', 'false');
+  await expect(slides.nth(1)).toHaveAttribute('data-active', 'true', { timeout: 4500 });
+  await expect(slides.nth(0)).toHaveAttribute('data-outgoing', 'true');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(photos.getByRole('button', { name: 'Pokreni fotografije' })).toHaveCount(0);
+  await expect(photos).toHaveAttribute('data-paused', 'true');
   expect(
     await photos
       .locator('[data-slot="image"]')
       .first()
       .evaluate((el) => getComputedStyle(el).animationName),
   ).toBe('none');
+  await page.waitForTimeout(3200);
+  await expect(slides.nth(1)).toHaveAttribute('data-active', 'true');
 });
 
 test('all original homepage translations are present', async ({ page }) => {
@@ -143,12 +146,19 @@ test('reservation parallax avoids fixed backgrounds and respects reduced motion'
       }),
     );
     const startTransform = await media.evaluate((element) => getComputedStyle(element).transform);
+    // Wait for the scroll timeline to settle before measuring the pinned photo.
+    await expect
+      .poll(() => photo.evaluate((element) => Math.abs(element.getBoundingClientRect().top)))
+      .toBeLessThan(2);
     await section.evaluate((element) =>
       scrollTo({ top: element.getBoundingClientRect().top + scrollY, behavior: 'instant' }),
     );
     await expect
       .poll(() => media.evaluate((element) => getComputedStyle(element).transform))
       .not.toBe(startTransform);
+    await expect
+      .poll(() => photo.evaluate((element) => Math.abs(element.getBoundingClientRect().top)))
+      .toBeLessThan(2);
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await media.evaluate((element) => getComputedStyle(element).animationName)).toBe('none');

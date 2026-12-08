@@ -169,3 +169,33 @@ test('homepage SEO title is localized in every language', async ({ page }) => {
     await expect(page).toHaveTitle(title);
   }
 });
+
+test('mobile artwork keeps full icon squares and hover styling only applies on desktop', async ({
+  page,
+}) => {
+  await page.goto('/sr');
+  const header = page.getByRole('banner');
+  const brand = header.getByRole('link', { name: 'Petrus Caffe Gallery Bar' });
+  for (const width of [390, 768, 1000]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.mouse.move(0, 400);
+    const before = await brand.evaluate((element) => getComputedStyle(element).opacity);
+    await brand.hover();
+    await expect
+      .poll(() => brand.evaluate((element) => getComputedStyle(element).opacity))
+      .toBe(before);
+    for (const label of ['Otvori jelovnik', 'Otvori meni']) {
+      const trigger = header.getByRole('button', { name: label, exact: true });
+      const art = trigger.locator('img');
+      const crop = await art.locator('..').boundingBox();
+      expect(crop).not.toBeNull();
+      expect(crop!.height / crop!.width).toBeGreaterThan(0.93);
+      expect(crop!.height / crop!.width).toBeLessThan(0.95);
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await brand.hover();
+  await expect
+    .poll(() => brand.evaluate((element) => getComputedStyle(element).opacity))
+    .toBe('0.8');
+});

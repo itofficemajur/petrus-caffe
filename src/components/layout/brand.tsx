@@ -16,7 +16,7 @@ export function Brand({ large = false }: { large?: boolean }) {
             sizes={
               large
                 ? '(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 20vw'
-                : '(max-width: 1199px) 32vw, 150px'
+                : '(max-width: 479px) 108px, (max-width: 1066px) 22.5vw, (max-width: 1199px) 240px, 150px'
             }
             alt="Petrus Caffe Gallery Bar"
           />
@@ -48,10 +48,7 @@ const style = {
       width: '150px',
       flexShrink: '0',
       '@media (max-width: 1199px)': {
-        width: 'clamp(120px, 32vw, 175px)',
-      },
-      '@media (max-width: 599px)': {
-        width: 'clamp(108px, 32vw, 175px)',
+        width: 'clamp(108px, 22.5vw, 240px)',
       },
       _hover: {
         opacity: '0.8',

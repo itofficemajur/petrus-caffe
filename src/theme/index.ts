@@ -46,16 +46,30 @@ const style = {
   },
   animations: {
     petrusHeroZoom: { from: { transform: 'scale(1)' }, to: { transform: 'scale(1.1)' } },
-    petrusPhotoZoom: { from: { transform: 'scale(1.15)' }, to: { transform: 'scale(1)' } },
+    petrusPhotoZoom: { from: { transform: 'scale(1.05)' }, to: { transform: 'scale(1)' } },
     petrusEmblemAppear: { from: { opacity: 0 }, to: { opacity: 1 } },
     petrusReservationParallax: {
-      from: { transform: 'translateY(-48px)' },
-      to: { transform: 'translateY(48px)' },
+      from: { transform: 'translateY(-100vh)' },
+      to: { transform: 'translateY(var(--reservation-height))' },
     },
   },
 };
 const config = defineConfig({
   cssVarsPrefix: 'petrus',
+  conditions: {
+    hover: [
+      '@media (min-width: 1200px) and (hover: hover) and (pointer: fine)',
+      '&:is(:hover, [data-hover]):not(:disabled, [data-disabled])',
+    ],
+    groupHover: [
+      '@media (min-width: 1200px) and (hover: hover) and (pointer: fine)',
+      '.group:is(:hover, [data-hover]):not(:disabled, [data-disabled]) &',
+    ],
+    peerHover: [
+      '@media (min-width: 1200px) and (hover: hover) and (pointer: fine)',
+      '.peer:is(:hover, [data-hover]):not(:disabled, [data-disabled]) ~ &',
+    ],
+  },
   globalCss: style.document,
   theme: {
     keyframes: style.animations,

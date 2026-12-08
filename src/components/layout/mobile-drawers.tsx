@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+import { LuPhone } from 'react-icons/lu';
 
 import { NavigationLink } from '@/components/shared/navigation-link';
 import {
@@ -10,6 +11,7 @@ import {
   CloseButton,
   Drawer,
   Flex,
+  Icon,
   Link,
   Portal,
   type SystemStyleObject,
@@ -71,7 +73,7 @@ export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
         <Drawer.Backdrop sx={style.drawer.backdrop} />
         <Drawer.Positioner>
           <Drawer.Content sx={style.drawer.content}>
-            <Drawer.Header>
+            <Drawer.Header sx={style.drawer.header}>
               <Drawer.Title sx={style.drawer.title}>
                 {t(isFood ? 'food' : 'navigation')}
               </Drawer.Title>
@@ -122,6 +124,9 @@ export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
             </Drawer.Body>
             <Drawer.Footer>
               <Link sx={style.drawer.phone} href={restaurant.phoneHref}>
+                <Icon asChild sx={style.drawer.phoneIcon} aria-hidden="true">
+                  <LuPhone />
+                </Icon>
                 {restaurant.phone}
               </Link>
             </Drawer.Footer>
@@ -135,6 +140,9 @@ export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
 const style = {
   drawer: {
     trigger: {
+      '--mobile-art-width': 'clamp(40px, 7.5vw, 75px)',
+      minWidth: '44px',
+      minHeight: '44px',
       color: 'var(--petrus-colors-shell-gold)',
       border: 'none',
       background: 'transparent',
@@ -142,24 +150,23 @@ const style = {
       flexDirection: 'column',
       alignItems: 'center',
       gap: '3px',
-      fontSize: '7px',
+      fontSize: 'clamp(7px, 1.35vw, 13.5px)',
       lineHeight: '1',
       letterSpacing: '0.06em',
       textTransform: 'uppercase',
-      _hover: {
-        color: 'var(--petrus-colors-shell-hover)',
-      },
     },
     artCrop: {
       display: 'block',
-      width: '40px',
-      height: '40px',
+      width: 'var(--mobile-art-width)',
+      height: 'calc(var(--mobile-art-width) * 0.94)',
       overflow: 'hidden',
     },
     art: {
       display: 'block',
-      width: '40px',
+      width: 'var(--mobile-art-width)',
       height: 'auto',
+      // The original artwork includes top spacing and a Serbian label below the square.
+      marginTop: 'calc(var(--mobile-art-width) * -0.202)',
     },
     label: {
       fontSize: 'inherit',
@@ -174,6 +181,8 @@ const style = {
     },
     content: {
       fontFamily: 'var(--petrus-fonts-heading)',
+      fontSize: '16px',
+      lineHeight: '1.5',
       maxWidth: 'min(88vw, 400px)',
       bg: 'shell.header',
       color: 'shell.text',
@@ -182,16 +191,26 @@ const style = {
         animationTimingFunction: 'ease',
       },
     },
+    header: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: '16px',
+    },
     title: {
+      flex: '1',
+      minWidth: '0',
+      fontSize: '20px',
+      fontWeight: '600',
+      lineHeight: '1.4',
       textTransform: 'uppercase',
       letterSpacing: '0.1em',
       color: 'var(--petrus-colors-shell-gold)',
       paddingBlock: '8px',
     },
     close: {
-      position: 'absolute',
-      right: '16px',
-      top: '12px',
+      position: 'static',
+      flexShrink: '0',
       width: '44px',
       height: '44px',
       font: '32px Arial, sans-serif',
@@ -208,6 +227,9 @@ const style = {
       paddingBlock: '24px',
     },
     link: {
+      fontSize: '16px',
+      fontWeight: '400',
+      lineHeight: '1.5',
       padding: '12px 4px',
       textTransform: 'uppercase',
       letterSpacing: '0.1em',
@@ -223,7 +245,9 @@ const style = {
       letterSpacing: '0.08em',
       borderBottom: '1px solid var(--petrus-colors-shell-gold)',
       fontFamily: 'var(--petrus-fonts-heading)',
-      fontSize: '14px',
+      fontSize: '16px',
+      fontWeight: '400',
+      lineHeight: '1.5',
       whiteSpace: 'nowrap',
       color: 'var(--petrus-colors-shell-gold)',
       _hover: {
@@ -236,9 +260,23 @@ const style = {
       fontSize: '14px',
     },
     phone: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: '12px',
+      minHeight: '48px',
+      fontSize: '18px',
+      fontWeight: '400',
+      lineHeight: '1.3',
+      whiteSpace: 'nowrap',
       _hover: {
         color: 'shell.gold',
       },
+    },
+    phoneIcon: {
+      color: 'shell.gold',
+      width: '20px',
+      height: '20px',
+      flexShrink: '0',
     },
   },
 } satisfies Record<string, Record<string, SystemStyleObject>>;

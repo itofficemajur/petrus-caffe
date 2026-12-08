@@ -35,10 +35,11 @@ export async function ReservationBanner({
 const style = {
   reservation: {
     banner: {
+      '--reservation-height': '600px',
       position: 'relative',
       display: 'grid',
       placeItems: 'center',
-      minHeight: '600px',
+      minHeight: 'var(--reservation-height)',
       overflow: 'hidden',
       fontFamily: 'var(--petrus-fonts-heading)',
       boxShadow: '0 0 10px 3px var(--petrus-colors-shell-shadow)',
@@ -46,6 +47,7 @@ const style = {
         '@media (min-width: 1025px) and (prefers-reduced-motion: no-preference)': {
           viewTimelineName: '--reservation-parallax',
           viewTimelineAxis: 'block',
+          viewTimelineInset: '0',
         },
       },
     },
@@ -54,7 +56,9 @@ const style = {
       inset: '0',
       '@supports (animation-timeline: view())': {
         '@media (min-width: 1025px) and (prefers-reduced-motion: no-preference)': {
-          inset: '-60px 0',
+          // A viewport-height photo stays visually pinned while the section clips it.
+          inset: '0 0 auto',
+          height: 'max(100vh, var(--reservation-height))',
           animation: 'petrusReservationParallax linear both',
           animationTimeline: '--reservation-parallax',
           animationRange: 'entry 0% exit 100%',
