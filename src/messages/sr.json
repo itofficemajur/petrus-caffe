@@ -1,0 +1,96 @@
+{
+  "Home": {
+    "title": "Dobro došli u Petrus Caffe",
+    "description": "Pripremamo novo digitalno iskustvo našeg restorana.",
+    "languages": "Izbor jezika",
+    "seoTitle": "Restoran Autentičnosti i Modernih Ukusa | Petrus",
+    "seoDescription": "Restoran Petrus lako je pronaći u srcu Novog Sada u ulici Modene. Poznat po autentičnom ambijentu, modernom enterijeru i izvrsnoj ponudi hrane i koktela",
+    "about": "O restoranu Petrus",
+    "heroAlt": "Enterijer restorana Petrus sa zelenim foteljama i cvetnim aranžmanom",
+    "foodPhotos": "Specijaliteti restorana Petrus",
+    "barPhotos": "Bar i kokteli restorana Petrus",
+    "ambiencePhotos": "Ambijent restorana Petrus",
+    "previousPhoto": "Prethodna fotografija",
+    "nextPhoto": "Sledeća fotografija",
+    "pausePhotos": "Pauziraj fotografije",
+    "resumePhotos": "Pokreni fotografije"
+  },
+  "Shell": {
+    "food": "Jelovnik",
+    "bar": "Bar",
+    "gallery": "Galerija",
+    "contact": "Kontakt",
+    "order": "Poruči",
+    "reservations": "Rezervacije",
+    "navigation": "Navigacija",
+    "footerNavigation": "Navigacija u podnožju",
+    "hours": "Radno vreme",
+    "weekDays": "Ponedeljak – četvrtak i nedelja",
+    "weekendDays": "Petak i subota",
+    "country": "Srbija",
+    "privacy": "Politika privatnosti",
+    "menu": "Meni",
+    "languages": "Izbor jezika",
+    "openFood": "Otvori jelovnik",
+    "openNavigation": "Otvori meni",
+    "close": "Zatvori",
+    "skip": "Pređi na sadržaj",
+    "foodPending": "Jelovnik i kartu pića pripremamo za novi sajt."
+  },
+  "NotFound": {
+    "title": "Ups! Ta stranica ne može biti pronađena.",
+    "description": "Izgleda da ništa nije pronađeno na ovoj lokaciji.",
+    "home": "Nazad na početnu"
+  },
+  "Pending": {
+    "description": "Sadržaj ove stranice pripremamo za novi sajt. Za informacije nas kontaktirajte."
+  },
+  "Contact": {
+    "heroAlt": "Bar restorana Petrus",
+    "scrollToContact": "Pređi na kontakt podatke",
+    "mapTitle": "Petrus na Google mapi",
+    "about": "O restoranu Petrus"
+  },
+  "Privacy": {
+    "contents": "Sadržaj",
+    "questions": "Pitanja o privatnosti?",
+    "seoDescription": "Politika privatnosti restorana Petrus: informacije koje prikupljamo, njihova upotreba, zaštita podataka i vaša prava."
+  },
+  "Gallery": {
+    "title": "Galerija restorana Petrus",
+    "openPhoto": "Otvori fotografiju {number}",
+    "photoAlt": "Restoran Petrus – fotografija {number}",
+    "previous": "Prethodna fotografija",
+    "next": "Sledeća fotografija",
+    "close": "Zatvori galeriju",
+    "fullscreen": "Ceo ekran",
+    "zoomIn": "Uvećaj fotografiju",
+    "zoomOut": "Umanji fotografiju",
+    "share": "Podeli fotografiju",
+    "copyLink": "Kopiraj link",
+    "download": "Preuzmi fotografiju",
+    "copied": "Link je kopiran.",
+    "copyUnavailable": "Kopiranje nije dostupno u ovom pregledaču.",
+    "fullscreenUnavailable": "Prikaz preko celog ekrana nije dostupan."
+  },
+  "Reservations": {
+    "notConnected": "Zahtev nije poslat jer onlajn slanje još nije dostupno. Za rezervaciju pozovite",
+    "datePlaceholder": "dd. mm. yyyy.",
+    "timePlaceholder": "HH:mm",
+    "chooseDate": "Izaberite datum",
+    "chooseTime": "Izaberite vreme",
+    "previousPeriod": "Prethodni period",
+    "nextPeriod": "Sledeći period",
+    "changeCalendarView": "Izaberite mesec ili godinu",
+    "clear": "Obriši",
+    "today": "Danas",
+    "closePicker": "Zatvori birač",
+    "hours": "Sati",
+    "minutes": "Minuti",
+    "cancel": "Otkaži",
+    "applyTime": "Potvrdi vreme",
+    "invalidTime": "Unesite vreme u formatu HH:mm, na primer 19:30.",
+    "increaseGuests": "Povećaj broj osoba",
+    "decreaseGuests": "Smanji broj osoba"
+  }
+}

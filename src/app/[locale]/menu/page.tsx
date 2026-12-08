@@ -1,0 +1,21 @@
+import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+
+import { PendingPage } from '@/components/shared/pending-page';
+import { getPageLocale, type LocalePageProps } from '@/i18n/server';
+import { createPageMetadata } from '@/lib/seo/page-metadata';
+
+export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
+  const locale = await getPageLocale(params);
+  const t = await getTranslations({ locale, namespace: 'Shell' });
+
+  return createPageMetadata({ locale, path: '/menu', title: `${t('food')} | Petrus Caffe` });
+}
+
+export default async function MenuPage({ params }: LocalePageProps) {
+  const locale = await getPageLocale(params);
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'Shell' });
+
+  return <PendingPage title={t('food')} />;
+}

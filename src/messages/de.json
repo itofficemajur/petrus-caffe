@@ -1,0 +1,96 @@
+{
+  "Home": {
+    "title": "Willkommen im Petrus Caffe",
+    "description": "Wir bereiten ein neues digitales Erlebnis für unser Restaurant vor.",
+    "languages": "Sprache wählen",
+    "seoTitle": "Restaurant – Authentizität und moderne Aromen | Petrus",
+    "seoDescription": "Das Restaurant Petrus liegt in der Modene-Straße im Herzen von Novi Sad. Bekannt für sein authentisches Ambiente, modernes Interieur sowie hervorragende Speisen und Cocktails.",
+    "about": "Über das Restaurant Petrus",
+    "heroAlt": "Interieur des Restaurants Petrus mit grünen Sesseln und einem Blumenarrangement",
+    "foodPhotos": "Spezialitäten im Restaurant Petrus",
+    "barPhotos": "Bar und Cocktails im Petrus",
+    "ambiencePhotos": "Ambiente im Restaurant Petrus",
+    "previousPhoto": "Vorheriges Foto",
+    "nextPhoto": "Nächstes Foto",
+    "pausePhotos": "Diashow pausieren",
+    "resumePhotos": "Diashow starten"
+  },
+  "Shell": {
+    "food": "Speisekarte",
+    "bar": "Bar",
+    "gallery": "Galerie",
+    "contact": "Kontakt",
+    "order": "Bestellen",
+    "reservations": "Reservierungen",
+    "navigation": "Navigation",
+    "footerNavigation": "Navigation im Fußbereich",
+    "hours": "Öffnungszeiten",
+    "weekDays": "Montag – Donnerstag und Sonntag",
+    "weekendDays": "Freitag und Samstag",
+    "country": "Serbien",
+    "privacy": "Datenschutzerklärung",
+    "menu": "Menü",
+    "languages": "Sprache wählen",
+    "openFood": "Speisekarte öffnen",
+    "openNavigation": "Menü öffnen",
+    "close": "Schließen",
+    "skip": "Zum Inhalt springen",
+    "foodPending": "Wir bereiten die Speise- und Getränkekarte für unsere neue Website vor."
+  },
+  "NotFound": {
+    "title": "Hoppla! Diese Seite wurde nicht gefunden.",
+    "description": "Unter dieser Adresse wurden keine Inhalte gefunden.",
+    "home": "Zur Startseite"
+  },
+  "Pending": {
+    "description": "Wir bereiten diese Seite für unsere neue Website vor. Für Informationen kontaktieren Sie uns bitte."
+  },
+  "Contact": {
+    "heroAlt": "Bar des Restaurants Petrus",
+    "scrollToContact": "Zu den Kontaktdaten",
+    "mapTitle": "Petrus auf Google Maps",
+    "about": "Über das Restaurant Petrus"
+  },
+  "Privacy": {
+    "contents": "Inhalt",
+    "questions": "Fragen zum Datenschutz?",
+    "seoDescription": "Datenschutzerklärung des Restaurants Petrus: erhobene Informationen, deren Verwendung, Datensicherheit und Ihre Rechte."
+  },
+  "Gallery": {
+    "title": "Galerie des Restaurants Petrus",
+    "openPhoto": "Foto {number} öffnen",
+    "photoAlt": "Restaurant Petrus – Foto {number}",
+    "previous": "Vorheriges Foto",
+    "next": "Nächstes Foto",
+    "close": "Galerie schließen",
+    "fullscreen": "Vollbild",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "share": "Foto teilen",
+    "copyLink": "Link kopieren",
+    "download": "Foto herunterladen",
+    "copied": "Link kopiert.",
+    "copyUnavailable": "Kopieren ist in diesem Browser nicht verfügbar.",
+    "fullscreenUnavailable": "Vollbild ist nicht verfügbar."
+  },
+  "Reservations": {
+    "notConnected": "Ihre Anfrage wurde nicht gesendet, da die Online-Übermittlung noch nicht verfügbar ist. Für eine Reservierung rufen Sie bitte an:",
+    "datePlaceholder": "TT.MM.JJJJ",
+    "timePlaceholder": "HH:mm",
+    "chooseDate": "Datum auswählen",
+    "chooseTime": "Uhrzeit auswählen",
+    "previousPeriod": "Vorheriger Zeitraum",
+    "nextPeriod": "Nächster Zeitraum",
+    "changeCalendarView": "Monat oder Jahr auswählen",
+    "clear": "Löschen",
+    "today": "Heute",
+    "closePicker": "Auswahl schließen",
+    "hours": "Stunden",
+    "minutes": "Minuten",
+    "cancel": "Abbrechen",
+    "applyTime": "Uhrzeit bestätigen",
+    "invalidTime": "Geben Sie die Uhrzeit im Format HH:mm ein, zum Beispiel 19:30.",
+    "increaseGuests": "Personenzahl erhöhen",
+    "decreaseGuests": "Personenzahl verringern"
+  }
+}

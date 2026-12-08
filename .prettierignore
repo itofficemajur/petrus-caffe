@@ -1,0 +1,16 @@
+# Generated files and dependencies
+node_modules/
+.next/
+out/
+build/
+coverage/
+.vercel/
+test-results/
+playwright-report/
+next-env.d.ts
+package-lock.json
+*.tsbuildinfo
+
+# Original migration captures, media, fonts and vendor licenses
+migration/
+public/

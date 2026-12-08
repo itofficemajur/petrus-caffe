@@ -1,0 +1,96 @@
+{
+  "Home": {
+    "title": "Üdvözöljük a Petrus Caffe oldalán",
+    "description": "Éttermünk új digitális élményén dolgozunk.",
+    "languages": "Nyelvválasztás",
+    "seoTitle": "Étterem – Autentikusság és modern ízek | Petrus",
+    "seoDescription": "A Petrus étterem könnyen megtalálható Újvidék szívében, a Modene utcában. Egyedi hangulatáról, modern belső teréről, kiváló ételeiről és koktéljairól ismert.",
+    "about": "A Petrus étteremről",
+    "heroAlt": "A Petrus étterem belső tere zöld fotelekkel és virágkompozícióval",
+    "foodPhotos": "A Petrus étterem fogásai",
+    "barPhotos": "A Petrus bárja és koktéljai",
+    "ambiencePhotos": "A Petrus étterem hangulata",
+    "previousPhoto": "Előző fénykép",
+    "nextPhoto": "Következő fénykép",
+    "pausePhotos": "Diavetítés szüneteltetése",
+    "resumePhotos": "Diavetítés indítása"
+  },
+  "Shell": {
+    "food": "Étlap",
+    "bar": "Bár",
+    "gallery": "Galéria",
+    "contact": "Kapcsolat",
+    "order": "Rendelés",
+    "reservations": "Asztalfoglalás",
+    "navigation": "Navigáció",
+    "footerNavigation": "Navigáció a láblécben",
+    "hours": "Nyitvatartás",
+    "weekDays": "Hétfő – csütörtök és vasárnap",
+    "weekendDays": "Péntek és szombat",
+    "country": "Szerbia",
+    "privacy": "Adatvédelmi tájékoztató",
+    "menu": "Menü",
+    "languages": "Nyelvválasztás",
+    "openFood": "Étlap megnyitása",
+    "openNavigation": "Menü megnyitása",
+    "close": "Bezárás",
+    "skip": "Ugrás a tartalomra",
+    "foodPending": "Étlapunkat és itallapunkat az új weboldalhoz készítjük elő."
+  },
+  "NotFound": {
+    "title": "Hoppá! Ez az oldal nem található.",
+    "description": "Úgy tűnik, ezen a címen nem található tartalom.",
+    "home": "Vissza a főoldalra"
+  },
+  "Pending": {
+    "description": "Ez az oldal az új weboldalunkhoz készül. Információért kérjük, lépjen kapcsolatba velünk."
+  },
+  "Contact": {
+    "heroAlt": "A Petrus étterem bárja",
+    "scrollToContact": "Ugrás a kapcsolati adatokhoz",
+    "mapTitle": "Petrus a Google Térképen",
+    "about": "A Petrus étteremről"
+  },
+  "Privacy": {
+    "contents": "Tartalom",
+    "questions": "Kérdése van az adatvédelemről?",
+    "seoDescription": "A Petrus étterem adatvédelmi tájékoztatója: az általunk gyűjtött adatok, felhasználásuk, az adatbiztonság és az Ön jogai."
+  },
+  "Gallery": {
+    "title": "A Petrus étterem galériája",
+    "openPhoto": "A(z) {number}. fénykép megnyitása",
+    "photoAlt": "Petrus étterem – {number}. fénykép",
+    "previous": "Előző fénykép",
+    "next": "Következő fénykép",
+    "close": "Galéria bezárása",
+    "fullscreen": "Teljes képernyő",
+    "zoomIn": "Nagyítás",
+    "zoomOut": "Kicsinyítés",
+    "share": "Fénykép megosztása",
+    "copyLink": "Hivatkozás másolása",
+    "download": "Fénykép letöltése",
+    "copied": "Hivatkozás másolva.",
+    "copyUnavailable": "A másolás nem érhető el ebben a böngészőben.",
+    "fullscreenUnavailable": "A teljes képernyős mód nem érhető el."
+  },
+  "Reservations": {
+    "notConnected": "A kérést nem küldtük el, mert az online beküldés még nem érhető el. Asztalfoglaláshoz hívja a következő számot:",
+    "datePlaceholder": "yyyy. mm. dd.",
+    "timePlaceholder": "HH:mm",
+    "chooseDate": "Válasszon dátumot",
+    "chooseTime": "Válasszon időpontot",
+    "previousPeriod": "Előző időszak",
+    "nextPeriod": "Következő időszak",
+    "changeCalendarView": "Hónap vagy év kiválasztása",
+    "clear": "Törlés",
+    "today": "Ma",
+    "closePicker": "Választó bezárása",
+    "hours": "Óra",
+    "minutes": "Perc",
+    "cancel": "Mégse",
+    "applyTime": "Időpont beállítása",
+    "invalidTime": "Adja meg az időt HH:mm formátumban, például 19:30.",
+    "increaseGuests": "Vendégek számának növelése",
+    "decreaseGuests": "Vendégek számának csökkentése"
+  }
+}

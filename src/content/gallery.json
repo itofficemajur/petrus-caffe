@@ -1,0 +1,151 @@
+{
+  "copy": {
+    "sr": {
+      "title": "Naša Galerija | Petrus Restoran | Novi Sad",
+      "description": "Posvećenost svim segmentima dobre atmosfere čine ovaj neverovatno uređeni ambijent jednim od najboljih u regionu. Pogledajte našu galeriju.",
+      "heading": "GALERIJA"
+    },
+    "en": {
+      "title": "Our Gallery | Petrus Restaurant | Novi Sad",
+      "description": "Dedication to all segments of good atmosphere make this amazingly arranged environment one of the best in the region. Check out our gallery.",
+      "heading": "GALLERY"
+    },
+    "hu": {
+      "title": "Galériánk | Petrus Étterem | Újvidék",
+      "description": "A jó hangulat minden szegmensének elkötelezettsége ezt a csodálatosan rendezett környezetet a régió egyik legjobbjává teszi. Tekintse meg galériánkat.",
+      "heading": "GALÉRIÁNK"
+    },
+    "de": {
+      "title": "Unsere Galerie | Petrus-Restaurant | Novi Sad",
+      "description": "Engagement für alle Segmente der guten Atmosphäre machen dieses unglaublich dekorierte Ambiente zu einem der besten in der Region. Schauen Sie sich unsere Galerie an.",
+      "heading": "GALERIE"
+    },
+    "ru": {
+      "title": "Наша Галерея | Petrus Ресторан | Нови-Сад",
+      "description": "Посвящение всем сегментам хорошей атмосферы делает эту удивительно устроенную среду одной из лучших в регионе. Посмотрите нашу галерею.",
+      "heading": "ГАЛЕРЕЯ"
+    }
+  },
+  "photos": [
+    {
+      "title": "BAR-HP-1",
+      "src": "/images/gallery/BAR-HP-1.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "kokteli-3-parallax-img",
+      "src": "/images/gallery/kokteli-3-parallax-img.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "AMBIJENT-HP-2",
+      "src": "/images/gallery/AMBIJENT-HP-2.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "galerija-1",
+      "src": "/images/gallery/galerija-1.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "galerija-2",
+      "src": "/images/gallery/galerija-2.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "galerija-3",
+      "src": "/images/gallery/galerija-3.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "slider-homepage",
+      "src": "/images/gallery/slider-homepage-scaled.webp",
+      "width": 2560,
+      "height": 1707
+    },
+    {
+      "title": "galerija-4",
+      "src": "/images/gallery/galerija-4.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "galerija-5",
+      "src": "/images/gallery/galerija-5.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "galerija-6",
+      "src": "/images/gallery/galerija-6.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "galerija-7",
+      "src": "/images/gallery/galerija-7.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "galerija-8",
+      "src": "/images/gallery/galerija-8.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "galerija-9",
+      "src": "/images/gallery/galerija-9.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "galerija-10",
+      "src": "/images/gallery/galerija-10.webp",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "title": "galerija-11",
+      "src": "/images/gallery/galerija-11.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "title": "DV772831",
+      "src": "/images/gallery/DV772831-scaled.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "title": "DV773223",
+      "src": "/images/gallery/DV773223-scaled.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "title": "DV773323",
+      "src": "/images/gallery/DV773323-scaled.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "title": "DV773400",
+      "src": "/images/gallery/DV773400-scaled.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "title": "DV779599",
+      "src": "/images/gallery/DV779599-scaled.jpg",
+      "width": 2560,
+      "height": 1707
+    }
+  ]
+}

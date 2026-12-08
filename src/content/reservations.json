@@ -1,0 +1,387 @@
+{
+  "sr": {
+    "title": "Rezervišite Svoje Mesto | Petrus Restoran | Novi Sad",
+    "description": "Da biste bili sigurni da ste obezbedili svoje mesto za ručak/večereu, popunite formular za rezervacije i očekujte ubrzo odgovor od nas.",
+    "heading": "REZERVACIJE",
+    "paragraphs": [
+      "Rezervaciju stola za ručak ili večeru možete uraditi i ovim putem.",
+      "Napominjemo da je popunjavanje ove forme samo zahtev za rezervaciju.",
+      "Molimo Vas da sačekate odgovor kako bi bili sigurni da je rezervacija uspešna."
+    ],
+    "fields": [
+      {
+        "label": "Ime i prezime",
+        "name": "form_fields[name]",
+        "type": "text",
+        "placeholder": "Vaše ime i prezime na koje će glasiti rezervacija.",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Datum",
+        "name": "form_fields[datum]",
+        "type": "date",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Vreme",
+        "name": "form_fields[vreme]",
+        "type": "time",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Broj osoba",
+        "name": "form_fields[broj_osoba]",
+        "type": "number",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Zona",
+        "name": "form_fields[zona]",
+        "type": "select",
+        "placeholder": "",
+        "required": true,
+        "options": ["-", "Nije važno", "Pušačka zona", "Nepušačka zona", "-"]
+      },
+      {
+        "label": "Broj telefona",
+        "name": "form_fields[broj_telefona]",
+        "type": "tel",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "E-mail",
+        "name": "form_fields[email]",
+        "type": "email",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Napomena",
+        "name": "form_fields[napomena]",
+        "type": "textarea",
+        "placeholder": "Ako imate posebne zahteve ili želite nešto da napomenete.",
+        "required": false,
+        "options": []
+      }
+    ],
+    "submit": "POŠALJI"
+  },
+  "en": {
+    "title": "Reserve Your Place | Petrus Restaurant | Novi Sad",
+    "description": "To make sure you secure your place for lunch/dinner, fill out the reservation form and expect a reply from us shortly.",
+    "heading": "RESERVATIONS",
+    "paragraphs": [
+      "You can also book a table for lunch or dinner this way.",
+      "Please note that filling out this form is a booking request only.",
+      "Please wait for a booking confirmation."
+    ],
+    "fields": [
+      {
+        "label": "Name and surname",
+        "name": "form_fields[name]",
+        "type": "text",
+        "placeholder": "Your name and surname to which the reservation will be written.",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Date",
+        "name": "form_fields[datum]",
+        "type": "date",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Time",
+        "name": "form_fields[vreme]",
+        "type": "time",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Number of persons",
+        "name": "form_fields[broj_osoba]",
+        "type": "number",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Zone",
+        "name": "form_fields[zona]",
+        "type": "select",
+        "placeholder": "",
+        "required": true,
+        "options": ["-", "Not important", "Smoking area", "Non-smoking area", "-"]
+      },
+      {
+        "label": "Phone number",
+        "name": "form_fields[broj_telefona]",
+        "type": "tel",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "E-mail",
+        "name": "form_fields[email]",
+        "type": "email",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Note",
+        "name": "form_fields[napomena]",
+        "type": "textarea",
+        "placeholder": "If you have special requirements or want to mention something.",
+        "required": false,
+        "options": []
+      }
+    ],
+    "submit": "SEND"
+  },
+  "hu": {
+    "title": "Foglalja le Helyét | Petrus Étterem | Újvidék",
+    "description": "Annak érdekében, hogy biztosan helyet biztosítson ebédre/vacsorára, töltse ki a foglalási űrlapot, és hamarosan válaszolunk.",
+    "heading": "ASZTALFOGLALÁS",
+    "paragraphs": [
+      "Ebédre vagy vacsorára ilyen módon is foglalhat helyet.",
+      "Felhívjuk figyelmét, hogy ennek az űrlapnak a kitöltése csak foglalási kérelem.",
+      "Kérjük, várja meg a választ, hogy megbizonyosodjon a foglalás sikerességéről."
+    ],
+    "fields": [
+      {
+        "label": "Vezetéknév, keresztnév",
+        "name": "form_fields[name]",
+        "type": "text",
+        "placeholder": "Kinek a nevére szól a foglalás?",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Dátum",
+        "name": "form_fields[datum]",
+        "type": "date",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Idő",
+        "name": "form_fields[vreme]",
+        "type": "time",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Személyek száma",
+        "name": "form_fields[broj_osoba]",
+        "type": "number",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Részleg",
+        "name": "form_fields[zona]",
+        "type": "select",
+        "placeholder": "",
+        "required": true,
+        "options": ["-", "Nem fontos", "Dohányzó", "Nemdohányzó", "-"]
+      },
+      {
+        "label": "Telefonszám",
+        "name": "form_fields[broj_telefona]",
+        "type": "tel",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "E-mail",
+        "name": "form_fields[email]",
+        "type": "email",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Megjegyzés",
+        "name": "form_fields[napomena]",
+        "type": "textarea",
+        "placeholder": "Ha fel szeretné hívni valamire a figyelmünket, itt megteheti.",
+        "required": false,
+        "options": []
+      }
+    ],
+    "submit": "ELKÜLD"
+  },
+  "de": {
+    "title": "Reservieren Sie Ihren Tisch | Petrus-Restoran | Novi Sad",
+    "description": "Füllen Sie das Reservierungsformular aus, um einen Tisch für das Mittag- / Abendessen zu reservieren, und Sie werden schnellstmöglich eine Antwort von uns erhalten .",
+    "heading": "RESERVIERUNGEN",
+    "paragraphs": [
+      "Auf diese Weise können Sie auch einen Tisch zum Mittag- oder Abendessen reservieren.",
+      "Bitte beachten Sie, dass das Ausfüllen dieses Formulars nur eine Reservierungsanfrage ist.",
+      "Bitte warten Sie auf eine Antwort, um sicherzustellen, dass die Reservierung erfolgreich ist."
+    ],
+    "fields": [
+      {
+        "label": "Vor- und nachname",
+        "name": "form_fields[name]",
+        "type": "text",
+        "placeholder": "Ihr Vor- und Nachname, an den die Reservierung geschrieben wird.",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Datum",
+        "name": "form_fields[datum]",
+        "type": "date",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Uhrzeit",
+        "name": "form_fields[vreme]",
+        "type": "time",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Personenzahl",
+        "name": "form_fields[broj_osoba]",
+        "type": "number",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Zone",
+        "name": "form_fields[zona]",
+        "type": "select",
+        "placeholder": "",
+        "required": true,
+        "options": ["-", "Nicht wichtig", "Raucherzone", "Nichtraucherzone", "-"]
+      },
+      {
+        "label": "Telefonnummer",
+        "name": "form_fields[broj_telefona]",
+        "type": "tel",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Email",
+        "name": "form_fields[email]",
+        "type": "email",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Mitteilungen",
+        "name": "form_fields[napomena]",
+        "type": "textarea",
+        "placeholder": "Wenn Sie spezielle Anforderungen haben oder etwas erwähnen möchten.",
+        "required": false,
+        "options": []
+      }
+    ],
+    "submit": "SENDEN"
+  },
+  "ru": {
+    "title": "Забронируйте Место | Petrus Ресторан | Нови-Сад",
+    "description": "Чтобы убедиться, что вы зарезервировали себе место на обед/ужин, заполните форму бронирования и ожидайте от нас ответа в ближайшее время.",
+    "heading": "БРОНИРОВАНИЕ",
+    "paragraphs": [
+      "Таким же образом можно забронировать столик на обед или ужин.",
+      "Обратите внимание, что заполнение этой формы является только запросом на бронирование.",
+      "Пожалуйста, дождитесь подтверждения бронирования."
+    ],
+    "fields": [
+      {
+        "label": "Имя и фамилия",
+        "name": "form_fields[name]",
+        "type": "text",
+        "placeholder": "Ваше имя и фамилия, на которые будет записана бронь.",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Дата",
+        "name": "form_fields[datum]",
+        "type": "date",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Время",
+        "name": "form_fields[vreme]",
+        "type": "time",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Количество человек",
+        "name": "form_fields[broj_osoba]",
+        "type": "number",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Зона",
+        "name": "form_fields[zona]",
+        "type": "select",
+        "placeholder": "",
+        "required": true,
+        "options": ["-", "Не важно", "Зона для курения", "Зона для некурящих", "-"]
+      },
+      {
+        "label": "Номер телефона",
+        "name": "form_fields[broj_telefona]",
+        "type": "tel",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Эл. почта",
+        "name": "form_fields[email]",
+        "type": "email",
+        "placeholder": "",
+        "required": true,
+        "options": []
+      },
+      {
+        "label": "Примечание",
+        "name": "form_fields[napomena]",
+        "type": "textarea",
+        "placeholder": "Если у вас есть особые требования или вы хотите что-то упомянуть.",
+        "required": false,
+        "options": []
+      }
+    ],
+    "submit": "ОТПРАВИТЬ"
+  }
+}

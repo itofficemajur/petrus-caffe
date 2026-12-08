@@ -1,0 +1,96 @@
+{
+  "Home": {
+    "title": "Welcome to Petrus Caffe",
+    "description": "We are preparing a new digital experience for our restaurant.",
+    "languages": "Choose language",
+    "seoTitle": "Restaurant Authenticity and Modern Flavors | Petrus",
+    "seoDescription": "Petrus restaurant is easy to find on Modene Street in the heart of Novi Sad. Known for its distinctive atmosphere, modern interior and excellent selection of food and cocktails.",
+    "about": "About Petrus restaurant",
+    "heroAlt": "Petrus restaurant interior with green armchairs and a floral arrangement",
+    "foodPhotos": "Food at Petrus restaurant",
+    "barPhotos": "Petrus bar and cocktails",
+    "ambiencePhotos": "The atmosphere at Petrus restaurant",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "pausePhotos": "Pause photos",
+    "resumePhotos": "Play photos"
+  },
+  "Shell": {
+    "food": "Food menu",
+    "bar": "Bar",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "order": "Order",
+    "reservations": "Reservations",
+    "navigation": "Navigation",
+    "footerNavigation": "Footer navigation",
+    "hours": "Opening hours",
+    "weekDays": "Monday – Thursday and Sunday",
+    "weekendDays": "Friday and Saturday",
+    "country": "Serbia",
+    "privacy": "Privacy policy",
+    "menu": "Menu",
+    "languages": "Choose language",
+    "openFood": "Open food menu",
+    "openNavigation": "Open navigation menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "foodPending": "We are preparing the food and drinks menus for our new website."
+  },
+  "NotFound": {
+    "title": "Oops! That page cannot be found.",
+    "description": "It looks like nothing was found at this location.",
+    "home": "Back to home"
+  },
+  "Pending": {
+    "description": "We are preparing this page for our new website. Please contact us for information."
+  },
+  "Contact": {
+    "heroAlt": "Petrus restaurant bar",
+    "scrollToContact": "Scroll to contact details",
+    "mapTitle": "Petrus on Google Maps",
+    "about": "About Petrus restaurant"
+  },
+  "Privacy": {
+    "contents": "Contents",
+    "questions": "Questions about privacy?",
+    "seoDescription": "Petrus restaurant privacy policy: information we collect, how it is used, data security and your rights."
+  },
+  "Gallery": {
+    "title": "Petrus restaurant gallery",
+    "openPhoto": "Open photo {number}",
+    "photoAlt": "Petrus restaurant – photo {number}",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "close": "Close gallery",
+    "fullscreen": "Fullscreen",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "share": "Share photo",
+    "copyLink": "Copy link",
+    "download": "Download photo",
+    "copied": "Link copied.",
+    "copyUnavailable": "Copying is unavailable in this browser.",
+    "fullscreenUnavailable": "Fullscreen is unavailable."
+  },
+  "Reservations": {
+    "notConnected": "Your request has not been sent because online submission is not available yet. To reserve a table, call",
+    "datePlaceholder": "dd/mm/yyyy",
+    "timePlaceholder": "HH:mm",
+    "chooseDate": "Choose a date",
+    "chooseTime": "Choose a time",
+    "previousPeriod": "Previous period",
+    "nextPeriod": "Next period",
+    "changeCalendarView": "Choose month or year",
+    "clear": "Clear",
+    "today": "Today",
+    "closePicker": "Close picker",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "cancel": "Cancel",
+    "applyTime": "Set time",
+    "invalidTime": "Enter a time in HH:mm format, for example 19:30.",
+    "increaseGuests": "Increase guest count",
+    "decreaseGuests": "Decrease guest count"
+  }
+}
