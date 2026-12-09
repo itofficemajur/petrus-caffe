@@ -1,0 +1,111 @@
+{
+  "sr": {
+    "source": "https://petruscaffe.com/bar/",
+    "intro": [
+      "Petrus Vam je svoja vrata otvorio 12. maja 2016. godine, od tada se neprestano trudimo da svaki dolazak kod nas pamtite po vrhunskoj hrani, piću i dobroj usluzi. Iako su ove tri stvari podrazumevani preduslov za uspešan rad restorana mi od početka težimo ka pomeranju granica istih. Smatramo da nas jedino kvalitet može dovesti do krajnjeg cilja –zadovoljstva naših gostiju.",
+      "Spoj modernog i rustičnog – kako ambijenta tako i naših koktela i proizvoda jeste pečat po kom želimo da nas prepoznajete.",
+      "Između ostalog u našem cilju nije samo ispunjenje već i prevazilaženje Vaših očekivanja."
+    ],
+    "features": [
+      {
+        "description": "Kako kroz istoriju, tako i danas, kokteli dodatno karakterizuju rad i smisao svakog bara na svetu.",
+        "action": "KOKTEL KARTA"
+      },
+      {
+        "description": "Vinska karta koja daje pečat kvalitetu restorana.",
+        "action": "VINSKA KARTA"
+      },
+      {
+        "description": "Karta pića svojom ponudom prezentuje restoran.",
+        "action": "KARTA PIĆA"
+      }
+    ]
+  },
+  "en": {
+    "source": "https://petruscaffe.com/en/bar/",
+    "intro": [
+      "Petrus opened its doors on May 12, 2016, and since then we have been constantly trying to make your every visit memorable with excellent food, drinks and good service. Although these three things are required for the restaurant success, from the beginning we are striving to push the boundaries of the same. We believe that only quality can lead us to the ultimate goal – the satisfaction of our guests.",
+      "The combination of modern and rustic – both the ambience and our cocktails and products, are the stamp by which we want to be recognized.",
+      "Among other things, our goal is not only to meet but also to exceed your expectations."
+    ],
+    "features": [
+      {
+        "description": "As throughout history, so today, cocktails additionally characterize the work and meaning of every bar in the world.",
+        "action": "COCKTAIL CARD"
+      },
+      {
+        "description": "A wine list that gives a stamp to the quality of the restaurant.",
+        "action": "WINE LIST"
+      },
+      {
+        "description": "The drink menu presents the restaurant with its offer.",
+        "action": "DRINK MENU"
+      }
+    ]
+  },
+  "hu": {
+    "source": "https://petruscaffe.com/hu/bar/",
+    "intro": [
+      "A Petrus 2016. május 12-én nyitotta meg ajtaját, s azóta is folyamatosan arra törekszünk, hogy minden látogatásuk a kiváló ételekről, italokról és kiszolgáltatásról legyen emlékezetes. Bár ez a három dolog alapfeltétel az étterem sikeres működéséhez, mi a kezdettől fogva arra törekszünk, hogy feszegessük a határokat. Hiszünk abban, hogy csak a minőség vezethet a végső célhoz, ami vendégeink elégedettségét jelenti.",
+      "A modern és a rusztikus kombinációja – a hangulat, a koktéljaink és a termékeink azok, amelyekről felismerhetők szeretnénk lenni.",
+      "Többek között nem csak az a célunk, hogy az Ön elvárásait teljesítsük, hanem az, hogy azokat felül is múljuk."
+    ],
+    "features": [
+      {
+        "description": "Ahogy a történelem során, úgy napjainkban is a koktélok jellemzik a világ minden bárjának munkáját és jelentőségét",
+        "action": "KOKTÉLLAP"
+      },
+      {
+        "description": "Egy borlap, amely különlegesen rányomja bélyegét az étterem minőségére.",
+        "action": "BORLAP"
+      },
+      {
+        "description": "Az itallap az étterem kínálatát mutatja be.",
+        "action": "ITALLAP"
+      }
+    ]
+  },
+  "de": {
+    "source": "https://petruscaffe.com/de/bar/",
+    "intro": [
+      "Petrus öffnete seine Türen für Sie am 12. Mai 2016, und seither bemühen wir uns ständig, jeden Besuch bei uns mit ausgezeichnetem Speisen, Getränken und gutem Service in Erinnerung zu behalten. Obwohl diese drei Dinge eine Voraussetzung für den erfolgreichen Betrieb des Restaurants darstellen, sind wir von Anfang an bestrebt, die Grenzen desselben zu verschieben. Wir sind davon überzeugt, dass nur Qualität uns zum Ziel führen kann – der Zufriedenheit unserer Gäste.",
+      "Die Kombination aus modern und rustikal – sowohl das Ambiente als auch unsere Cocktails und Produkte – ist unser Markenzeichen, an dem Sie uns erkennen sollen.",
+      "Unser Ziel ist es unter anderem, Ihre Erwartungen nicht nur zu erfüllen, sondern auch zu übertreffen."
+    ],
+    "features": [
+      {
+        "description": "Wie im Laufe der Geschichte prägen Cocktails auch heute die Arbeit und Bedeutung jeder Bar auf der Welt.",
+        "action": "COCKTAILKARTE"
+      },
+      {
+        "description": "Eine Weinkarte, die der Qualität des Restaurants seinen speziellen Stempel aufdrückt.",
+        "action": "WEINKARTE"
+      },
+      {
+        "description": "Ein Restaurant wird am besten durch seine Getränkekarte repräsentiert.",
+        "action": "GETRÄNKEKARTE"
+      }
+    ]
+  },
+  "ru": {
+    "source": "https://petruscaffe.com/ru/",
+    "intro": [
+      "К радости многих в нашей стране, барная культура стала неотъемлемой «чертой характера» любого места, которое действительно заботится об удовлетворении своих гостей. Своим трудолюбием и знаниями наши бармены способствуют тому, что предложение не отстает от мировых тенденций. К работе над коктейльной культурой, винными потоками и предложением напитков подходят серьезно, старательно, прислушиваясь к вашим пожеланиям и вкусам и придерживаясь принципов, которыми они руководствуются в этом деле. С легкостью смешивая лучшие спиртные напитки, фрукты, тоники и биттеры, бармены создают ненавязчивый, но незабываемый сервис и приятную барную атмосферу. Мы делаем все возможное, чтобы подарить вам незабываемые моменты удовольствия.",
+      "Мы ждем вас. Bаше здоровье!"
+    ],
+    "features": [
+      {
+        "description": "",
+        "action": "КОКТЕЙЛЬНАЯ КАРТА"
+      },
+      {
+        "description": "",
+        "action": "ВИННАЯ КАРТА"
+      },
+      {
+        "description": "",
+        "action": "КАРТА НАПИТКОВ"
+      }
+    ]
+  }
+}

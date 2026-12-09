@@ -3,14 +3,18 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 
+import { BarProvider } from '@/components/bar/bar-provider';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
+import { MenuProvider } from '@/components/menu/menu-provider';
 import { Box, type SystemStyleObject } from '@/components/ui/chakra';
 import { Provider } from '@/components/ui/provider';
 import { siteIcons } from '@/config/icons';
 import { routing } from '@/i18n/routing';
+import { getCatalog } from '@/lib/catalog/catalog.server';
 import { petrusSerif } from '@/theme/fonts';
 
+export const revalidate = 3600;
 export const dynamicParams = false;
 export const metadata: Metadata = {
   title: 'Petrus Caffe',
@@ -33,17 +37,22 @@ export default async function LocaleLayout({
     notFound();
   }
   setRequestLocale(locale);
+  const { menu, bar } = getCatalog();
 
   return (
     <html lang={locale} className={petrusSerif.variable} data-scroll-behavior="smooth">
       <body>
         <NextIntlClientProvider>
           <Provider>
-            <Header />
-            <Box as="main" id="main-content" tabIndex={-1} sx={style.layout.main}>
-              {children}
-            </Box>
-            <Footer />
+            <MenuProvider value={menu}>
+              <BarProvider value={bar}>
+                <Header />
+                <Box as="main" id="main-content" tabIndex={-1} sx={style.layout.main}>
+                  {children}
+                </Box>
+                <Footer />
+              </BarProvider>
+            </MenuProvider>
           </Provider>
         </NextIntlClientProvider>
       </body>

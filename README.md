@@ -14,7 +14,7 @@ Use Node 22 (`.nvmrc`). Run `npm ci`, copy `.env.example` to `.env.local`, and r
 
 Opening `/` always redirects to `/sr`. Browser-language detection and locale cookies are disabled. Visitors select a language manually; `/sr`, `/en`, `/hu`, `/de` and `/ru` remain directly accessible.
 
-The home, contact and privacy pages use explicit migration snapshots in `src/content`. Menu, bar and order pages currently show localized pending content. Contentful content loading, authenticated preview, webhook invalidation and production deployment have not been completed.
+The home, contact and privacy pages use explicit migration snapshots in `src/content`. The menu loads its active reference graph from Contentful; Bar renders its complete Contentful offer as one continuous page; the order page retains localized pending content. Authenticated preview, webhook invalidation and production deployment have not been completed. See docs/architecture.md for the menu data flow and environment configuration.
 
 ## Separate server pages and translated URLs
 
@@ -33,13 +33,13 @@ src/app/[locale]/
 
 The `[...rest]` route only handles unknown URLs. Do not restore a shared `[page]` dispatcher. The parent layout generates the five locale parameters.
 
-`getPageLocale` in `src/i18n/server.ts` validates locale parameters. `createPageMetadata` in `src/lib/seo/page-metadata.ts` shares canonical, hreflang and robots handling. Titles, descriptions and content loading belong to each individual page. Menu and bar have separate async entry points for future validated Contentful calls. `PendingPage` only shares their temporary presentation.
+`getPageLocale` in `src/i18n/server.ts` validates locale parameters. `createPageMetadata` in `src/lib/seo/page-metadata.ts` shares canonical, hreflang and robots handling. Titles, descriptions and content loading belong to each individual page. The locale layout starts the shared validated menu and Bar loads together. Menu routes consume the menu graph; Bar renders its complete graph through its own server page.
 
 English internal route keys are defined in `src/i18n/pathnames.ts`. next-intl rewrites translated public URLs to these internal routes. For example, internal `/contact` maps to `/sr/kontakt`, `/en/contact`, `/hu/kapcsolat`, `/de/kontakt` and `/ru/kontakty`.
 
 Navigation, metadata and sitemap use this map. Language switching preserves the full query string, including repeated parameters, and the hash. `LanguageSwitcher` uses `getPathname` with the Next router because the typed next-intl href object does not accept a hash.
 
-All eight local pages are included in the sitemap in all five languages, as explicitly requested by the owner: 40 URLs, including current pending pages. Unknown routes remain HTTP 404 with noindex. The order links in the header, footer and mobile menu use the confirmed external order.site URL; that external URL is not included in our sitemap.
+All eight local pages are included in the sitemap in all five languages, as explicitly requested by the owner: 40 static URLs, plus active menu groups, subgroups and products in every available language. Unknown routes remain HTTP 404 with noindex. The order links in the header, footer and mobile menu use the confirmed external order.site URL; that external URL is not included in our sitemap.
 
 ## Layout and shared components
 
@@ -105,9 +105,9 @@ The original favicon is `/wp-content/uploads/2020/09/Petrus-favicon-400x400.png`
 
 `npm run build` prerenders all eight public pages in all five locales, including every homepage. Each public page uses `dynamic = 'error'` to reject request-time APIs or uncached data that would break static rendering. The production routing tests also check the prerender manifest for all 40 pages. Translated public URLs are rewritten to the generated internal paths by next-intl.
 
-The current migration snapshots stay cached until the next deployment; no periodic warmup requests are needed to render these pages. Vercel serves the prerendered output through its CDN. Development mode compiles routes on demand and does not represent production response times. The homepage hero already preloads its responsive Next.js image; image optimization and browser hydration have separate costs from HTML rendering.
+The shared layout now revalidates every 3600 seconds to refresh the global menu graph; no periodic warmup requests are required. Vercel serves the prerendered output through its CDN. Development mode compiles routes on demand and does not represent production response times. The homepage hero already preloads its responsive Next.js image; image optimization and browser hydration have separate costs from HTML rendering.
 
-When Contentful loading is connected, use explicit cached reads and authenticated invalidation so publications refresh the public pages. Revisit the static requirement separately for authenticated draft preview. Do not add public cache headers to preview or personalized responses.
+The menu uses cached Delivery reads with a 3600-second revalidation period. Authenticated webhook invalidation remains to be implemented. Revisit the static requirement separately for authenticated draft preview. Do not add public cache headers to preview or personalized responses.
 
 Credentials must remain in server-only environment variables. The Delivery adapter is `src/lib/contentful/client.ts`; locale mapping is in `src/i18n/routing.ts`. Validate Contentful responses with model-specific Zod schemas before rendering. Read [docs/architecture.md](docs/architecture.md) for the CMS plan and editor requirements.
 

@@ -2,6 +2,13 @@
 export const pathnames = {
   '/': '/',
   '/menu': { sr: '/jelovnik', en: '/menu', hu: '/etlap', de: '/speisekarte', ru: '/menyu' },
+  '/menu/[...segments]': {
+    sr: '/jelovnik/[...segments]',
+    en: '/menu/[...segments]',
+    hu: '/etlap/[...segments]',
+    de: '/speisekarte/[...segments]',
+    ru: '/menyu/[...segments]',
+  },
   '/bar': '/bar',
   '/gallery': { sr: '/galerija', en: '/gallery', hu: '/galeria', de: '/galerie', ru: '/galereya' },
   '/contact': { sr: '/kontakt', en: '/contact', hu: '/kapcsolat', de: '/kontakt', ru: '/kontakty' },
@@ -22,9 +29,11 @@ export const pathnames = {
   },
 } as const;
 
-export type PagePath = keyof typeof pathnames;
-export const pagePaths = Object.keys(pathnames) as PagePath[];
+export type PagePath = Exclude<keyof typeof pathnames, '/menu/[...segments]'>;
+export const pagePaths = Object.keys(pathnames).filter(
+  (path) => !path.includes('[...'),
+) as PagePath[];
 
 export function isPagePath(path: string): path is PagePath {
-  return Object.hasOwn(pathnames, path);
+  return pagePaths.includes(path as PagePath);
 }

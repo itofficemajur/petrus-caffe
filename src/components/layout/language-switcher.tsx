@@ -2,11 +2,15 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { Suspense } from 'react';
 
+import { useMenu } from '@/components/menu/menu-provider';
+import { useMenuRoute } from '@/components/menu/use-menu-route';
 import { Flex, Link, type SystemStyleObject, VisuallyHidden } from '@/components/ui/chakra';
 import { getPathname, Link as LocaleLink, usePathname } from '@/i18n/navigation';
 import { isPagePath } from '@/i18n/pathnames';
 import { type Locale, localeLabels } from '@/i18n/routing';
+import { findMenuPath, resolveMenu } from '@/lib/menu/types';
 
 const languages: { locale: Locale; flag: string }[] = [
   { locale: 'en', flag: 'en_GB' },
@@ -16,9 +20,34 @@ const languages: { locale: Locale; flag: string }[] = [
   { locale: 'sr', flag: 'sr_RS' },
 ];
 export function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
-  const current = useLocale();
+  return (
+    <Suspense fallback={null}>
+      <LanguageSwitcherContent onNavigate={onNavigate} />
+    </Suspense>
+  );
+}
+function LanguageSwitcherContent({ onNavigate }: { onNavigate?: () => void }) {
+  const current = useLocale() as Locale;
+  const menu = useMenu();
   const currentPath = usePathname();
   const pathname = isPagePath(currentPath) ? currentPath : '/';
+  const menuRoute = useMenuRoute();
+  const isMenuEntry = menuRoute.isMenu && menuRoute.segments.length > 0;
+  const resolved = isMenuEntry ? resolveMenu(menu.groups, menuRoute.segments, current) : null;
+  function languageHref(locale: Locale) {
+    const segments = resolved
+      ? findMenuPath(
+          menu.groups,
+          resolved.trail.map((node) => node.id),
+          locale,
+        )
+      : null;
+    if (segments?.length) {
+      return { pathname: '/menu/[...segments]' as const, params: { segments } };
+    }
+
+    return isMenuEntry ? ('/menu' as const) : pathname;
+  }
   const router = useRouter();
   const t = useTranslations('Shell');
 
@@ -27,7 +56,7 @@ export function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
       {languages.map(({ locale, flag }) => (
         <Link key={locale} asChild sx={style.languages.link}>
           <LocaleLink
-            href={pathname}
+            href={languageHref(locale)}
             locale={locale}
             hrefLang={locale}
             lang={locale}
@@ -46,7 +75,7 @@ export function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
               }
               event.preventDefault();
               router.replace(
-                `${getPathname({ locale, href: pathname })}${window.location.search}${window.location.hash}`,
+                `${getPathname({ locale, href: languageHref(locale) })}${window.location.search}${window.location.hash}`,
                 { scroll: false },
               );
               onNavigate?.();

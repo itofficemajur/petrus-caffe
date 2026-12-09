@@ -1,0 +1,26 @@
+import 'server-only';
+
+import { cache } from 'react';
+
+import { getContentfulEntries } from '@/lib/contentful/client';
+
+import { mapBar } from './map-bar';
+import type { BarResult } from './types';
+
+export const getBar = cache(async (): Promise<BarResult> => {
+  if (!process.env.CONTENTFUL_SPACE_ID || !process.env.CONTENTFUL_DELIVERY_TOKEN) {
+    return { status: 'configuration', data: null };
+  }
+  try {
+    return mapBar(
+      await getContentfulEntries('bar', 'sr', {
+        'fields.active': 'true',
+        include: '10',
+        limit: '1000',
+        locale: '*',
+      }),
+    );
+  } catch {
+    return { status: 'error', data: null };
+  }
+});

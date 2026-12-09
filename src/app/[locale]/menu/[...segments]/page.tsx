@@ -1,0 +1,64 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
+
+import { MenuView } from '@/components/menu/menu-view';
+import { siteConfig } from '@/config/site';
+import { getPathname } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
+import { getPageLocale } from '@/i18n/server';
+import { getMenu } from '@/lib/menu/menu.server';
+import { findMenuPath, resolveMenu } from '@/lib/menu/types';
+
+type Props = { params: Promise<{ locale: string; segments: string[] }> };
+export const dynamicParams = true;
+export const revalidate = 3600;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await getPageLocale(params);
+  const { segments } = await params;
+  const menu = await getMenu();
+  const resolved = resolveMenu(menu.groups, segments, locale);
+  if (!resolved?.node) {
+    return { title: 'Petrus Caffe', robots: { index: false, follow: false } };
+  }
+  const ids = resolved.trail.map((node) => node.id);
+
+  return {
+    title: `${resolved.node.titles[locale]} | Petrus Caffe`,
+    description: resolved.node.descriptions[locale],
+    robots: {
+      index: !resolved.node.noIndex && siteConfig.allowIndexing,
+      follow: !resolved.node.noFollow,
+    },
+    alternates: {
+      canonical: `${siteConfig.baseUrl}${getPathname({ locale, href: { pathname: '/menu/[...segments]', params: { segments } } })}`,
+      languages: Object.fromEntries(
+        routing.locales.flatMap((language) => {
+          const path = findMenuPath(menu.groups, ids, language);
+
+          return path
+            ? [
+                [
+                  language,
+                  `${siteConfig.baseUrl}${getPathname({ locale: language, href: { pathname: '/menu/[...segments]', params: { segments: path } } })}`,
+                ],
+              ]
+            : [];
+        }),
+      ),
+    },
+  };
+}
+
+export default async function MenuEntryPage({ params }: Props) {
+  const locale = await getPageLocale(params);
+  setRequestLocale(locale);
+  const { segments } = await params;
+  const menu = await getMenu();
+  if (menu.status === 'ready' && !resolveMenu(menu.groups, segments, locale)) {
+    notFound();
+  }
+
+  return <MenuView segments={segments} />;
+}

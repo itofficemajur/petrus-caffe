@@ -6,12 +6,22 @@ import { contentfulLocales, type Locale } from '@/i18n/routing';
 
 const environmentSchema = z.object({
   CONTENTFUL_SPACE_ID: z.string().trim().min(1),
-  CONTENTFUL_ENVIRONMENT: z.string().trim().min(1).default('master'),
+  CONTENTFUL_ENVIRONMENT: z.string().trim().min(1).default('stage'),
   CONTENTFUL_DELIVERY_TOKEN: z.string().trim().min(1),
 });
 // Delivery only. Draft preview must use a separate authenticated, uncached path.
-export async function getContentfulEntries(contentType: string, locale: Locale): Promise<unknown> {
-  const parsed = environmentSchema.safeParse(process.env);
+export async function getContentfulEntries(
+  contentType: string,
+  locale: Locale,
+  options: Record<string, string> = {},
+): Promise<unknown> {
+  const parsed = environmentSchema.safeParse({
+    ...process.env,
+    CONTENTFUL_ENVIRONMENT:
+      process.env.NODE_ENV === 'development'
+        ? 'stage'
+        : process.env.CONTENTFUL_ENVIRONMENT || process.env.CONTENTFUL_ENVIRONMENT_ID || 'stage',
+  });
   if (!parsed.success) {
     throw new Error('Missing or invalid Contentful server configuration');
   }
@@ -23,10 +33,13 @@ export async function getContentfulEntries(contentType: string, locale: Locale):
     content_type: contentType,
     locale: contentfulLocales[locale],
     include: '2',
+    ...options,
   }).toString();
   const response = await fetch(url, {
     headers: { Authorization: `Bearer ${env.CONTENTFUL_DELIVERY_TOKEN}` },
-    next: { revalidate: 300, tags: ['contentful'] },
+    cache: 'force-cache',
+    signal: AbortSignal.timeout(15000),
+    next: { revalidate: 3600, tags: ['contentful'] },
   });
   if (!response.ok) {
     throw new Error(`Contentful request failed (${response.status})`);

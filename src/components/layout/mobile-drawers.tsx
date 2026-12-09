@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { LuPhone } from 'react-icons/lu';
 
+import { MenuNavigation } from '@/components/menu/menu-navigation';
 import { NavigationLink } from '@/components/shared/navigation-link';
 import {
   Box,
@@ -117,7 +118,7 @@ export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
                 )}
               </Flex>
               {isFood ? (
-                <Text sx={style.drawer.description}>{t('foodPending')}</Text>
+                <MenuNavigation onNavigate={() => setOpen(false)} />
               ) : (
                 <LanguageSwitcher onNavigate={() => setOpen(false)} />
               )}

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Suspense } from 'react';
 
-import { PendingPage } from '@/components/shared/pending-page';
+import MenuLoading from '@/components/menu/menu-loading';
+import { MenuView } from '@/components/menu/menu-view';
 import { getPageLocale, type LocalePageProps } from '@/i18n/server';
 import { createPageMetadata } from '@/lib/seo/page-metadata';
 
@@ -18,7 +20,10 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
 export default async function MenuPage({ params }: LocalePageProps) {
   const locale = await getPageLocale(params);
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: 'Shell' });
 
-  return <PendingPage title={t('food')} />;
+  return (
+    <Suspense fallback={<MenuLoading />}>
+      <MenuView />
+    </Suspense>
+  );
 }

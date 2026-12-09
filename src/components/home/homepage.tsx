@@ -1,23 +1,14 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 
+import { MarbleFeature } from '@/components/sections/marble-feature';
 import { ReservationBanner } from '@/components/sections/reservation-banner';
-import {
-  Box,
-  Grid,
-  Heading,
-  Link,
-  type SystemStyleObject,
-  Text,
-  VisuallyHidden,
-} from '@/components/ui/chakra';
+import { Box, Heading, type SystemStyleObject, Text, VisuallyHidden } from '@/components/ui/chakra';
 import content from '@/content/home.json';
 import { homeMedia } from '@/content/home-media';
-import { Link as LocaleLink } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 
 import { HomeMotion } from './home-motion';
-import { PhotoSlideshow } from './photo-slideshow';
 
 // Explicit migration snapshot; replace with validated Contentful entries after import.
 export async function Homepage({ locale }: { locale: Locale }) {
@@ -88,39 +79,18 @@ export async function Homepage({ locale }: { locale: Locale }) {
         </Box>
       </Box>
       {features.map(({ key, copy: section, images, href, cta, label }, index) => (
-        <Grid
-          as="section"
+        <MarbleFeature
           key={key}
-          sx={index === 1 ? style.feature.reverse : style.feature.root}
-          aria-labelledby={`home-${key}`}
-          data-component="home-feature"
-        >
-          <PhotoSlideshow images={images} label={label} />
-          <Box sx={style.feature.panel} data-slot="panel">
-            <Box sx={style.feature.content} data-reveal={index === 1 ? 'left' : 'right'}>
-              <Heading
-                as="h2"
-                id={`home-${key}`}
-                sx={index === 1 ? style.feature.reverseTitle : style.feature.title}
-              >
-                {section.title}
-              </Heading>
-              {section.paragraphs.map((paragraph) => (
-                <Text key={paragraph} sx={style.feature.paragraph}>
-                  {paragraph}
-                </Text>
-              ))}
-              <Link
-                unstyled={false}
-                variant="feature"
-                asChild
-                sx={index === 1 ? style.feature.reverseAction : style.feature.action}
-              >
-                <LocaleLink href={href}>{cta}</LocaleLink>
-              </Link>
-            </Box>
-          </Box>
-        </Grid>
+          id={`home-${key}`}
+          title={section.title}
+          text={section.paragraphs}
+          images={[images[0], ...images.slice(1)]}
+          imageAlt={label}
+          action={{ text: cta, href }}
+          imagePosition={index === 1 ? 'right' : 'left'}
+          reveal
+          componentName="home-feature"
+        />
       ))}
       <ReservationBanner />
     </HomeMotion>
@@ -194,88 +164,6 @@ const style = {
     paragraph: {
       lineHeight: '1.5',
       marginBottom: '16px',
-    },
-  },
-  feature: {
-    root: {
-      position: 'relative',
-      display: 'grid',
-      gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
-      background: 'var(--petrus-colors-shell-header)',
-      boxShadow: '0 0 10px 3px var(--petrus-colors-shell-shadow)',
-    },
-    reverse: {
-      position: 'relative',
-      display: 'grid',
-      gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
-      background: 'var(--petrus-colors-shell-header)',
-      boxShadow: '0 0 10px 3px var(--petrus-colors-shell-shadow)',
-      '& [data-component="photo-slideshow"]': {
-        gridColumn: '2',
-        gridRow: '1',
-      },
-      '& [data-slot="panel"]': {
-        gridColumn: '1',
-        gridRow: '1',
-      },
-    },
-    panel: {
-      position: 'relative',
-      display: 'flex',
-      alignItems: 'center',
-      minWidth: '0',
-      padding: '5%',
-      background: "url('/images/home/Marble-Seamless-Texture.webp') 0 0 repeat",
-      '@media (max-width: 640px)': {
-        padding: '10%',
-      },
-      _before: {
-        content: '""',
-        position: 'absolute',
-        inset: '0',
-        background: 'var(--petrus-colors-shell-marble-overlay)',
-      },
-    },
-    content: {
-      position: 'relative',
-      width: '100%',
-      padding: '0',
-    },
-    title: {
-      textStyle: 'featureTitle',
-      paddingBlock: '3%',
-      marginBottom: '0',
-      '@media (max-width: 640px)': {
-        paddingBlock: '10%',
-      },
-    },
-    reverseTitle: {
-      textStyle: 'featureTitle',
-      paddingBlock: '3%',
-      marginBottom: '0',
-      '@media (max-width: 640px)': {
-        paddingBlock: '10%',
-      },
-      textAlign: 'right',
-    },
-    paragraph: {
-      textAlign: 'justify',
-      fontSize: '16px',
-      lineHeight: '1.5',
-      marginBottom: '16px',
-      overflowWrap: 'break-word',
-      '@media (max-width: 1024px)': {
-        fontSize: '12px',
-      },
-      '@media (max-width: 640px)': {
-        fontSize: '12px',
-      },
-    },
-    action: { marginTop: '16px', '@media (max-width: 640px)': { marginTop: '0' } },
-    reverseAction: {
-      float: 'right',
-      marginTop: '16px',
-      '@media (max-width: 640px)': { marginTop: '0' },
     },
   },
 } satisfies Record<string, Record<string, SystemStyleObject>>;

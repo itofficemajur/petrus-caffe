@@ -92,5 +92,25 @@
     "invalidTime": "Adja meg az időt HH:mm formátumban, például 19:30.",
     "increaseGuests": "Vendégek számának növelése",
     "decreaseGuests": "Vendégek számának csökkentése"
+  },
+  "Menu": {
+    "navigation": "Étlap navigáció",
+    "toggle": "Alkategóriák megjelenítése vagy elrejtése: {title}",
+    "loading": "Étlap betöltése…",
+    "configuration": "Az étlap még nincs csatlakoztatva.",
+    "missing": "Még nincs közzétett aktív étlap.",
+    "error": "Az étlap jelenleg nem érhető el. Kérjük, próbálja újra később.",
+    "notFound": "A keresett tétel nem található.",
+    "empty": "Ebben a kategóriában még nincsenek tételek.",
+    "unavailable": "Jelenleg nem elérhető"
+  },
+  "Bar": {
+    "heroAlt": "A Petrus bár belső tere",
+    "loading": "Bár betöltése…",
+    "configuration": "A bár még nincs csatlakoztatva.",
+    "missing": "Még nincs közzétett aktív itallap.",
+    "error": "Az itallap jelenleg nem érhető el. Kérjük, próbálja újra később.",
+    "empty": "Még nincsenek közzétett italok.",
+    "unavailable": "Jelenleg nem elérhető"
   }
 }

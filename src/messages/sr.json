@@ -92,5 +92,25 @@
     "invalidTime": "Unesite vreme u formatu HH:mm, na primer 19:30.",
     "increaseGuests": "Povećaj broj osoba",
     "decreaseGuests": "Smanji broj osoba"
+  },
+  "Menu": {
+    "navigation": "Navigacija jelovnika",
+    "toggle": "Prikaži ili sakrij podgrupe: {title}",
+    "loading": "Jelovnik se učitava…",
+    "configuration": "Jelovnik trenutno nije povezan.",
+    "missing": "Aktivni jelovnik još nije objavljen.",
+    "error": "Jelovnik trenutno nije dostupan. Pokušajte ponovo kasnije.",
+    "notFound": "Tražena stavka nije pronađena.",
+    "empty": "U ovoj grupi trenutno nema stavki.",
+    "unavailable": "Trenutno nije dostupno"
+  },
+  "Bar": {
+    "heroAlt": "Enterijer Petrus bara",
+    "loading": "Bar se učitava…",
+    "configuration": "Bar trenutno nije povezan.",
+    "missing": "Aktivna ponuda bara još nije objavljena.",
+    "error": "Ponuda bara trenutno nije dostupna. Pokušajte ponovo kasnije.",
+    "empty": "Trenutno nema objavljenih pića.",
+    "unavailable": "Trenutno nije dostupno"
   }
 }

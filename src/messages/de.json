@@ -92,5 +92,25 @@
     "invalidTime": "Geben Sie die Uhrzeit im Format HH:mm ein, zum Beispiel 19:30.",
     "increaseGuests": "Personenzahl erhöhen",
     "decreaseGuests": "Personenzahl verringern"
+  },
+  "Menu": {
+    "navigation": "Speisekartennavigation",
+    "toggle": "Unterkategorien ein- oder ausblenden: {title}",
+    "loading": "Speisekarte wird geladen…",
+    "configuration": "Die Speisekarte ist noch nicht verbunden.",
+    "missing": "Es wurde noch keine aktive Speisekarte veröffentlicht.",
+    "error": "Die Speisekarte ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.",
+    "notFound": "Eintrag nicht gefunden.",
+    "empty": "Diese Kategorie enthält noch keine Einträge.",
+    "unavailable": "Derzeit nicht verfügbar"
+  },
+  "Bar": {
+    "heroAlt": "Innenraum der Petrus Bar",
+    "loading": "Bar wird geladen…",
+    "configuration": "Die Bar ist noch nicht verbunden.",
+    "missing": "Es wurde noch keine aktive Getränkekarte veröffentlicht.",
+    "error": "Die Getränkekarte ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.",
+    "empty": "Es wurden noch keine Getränke veröffentlicht.",
+    "unavailable": "Derzeit nicht verfügbar"
   }
 }

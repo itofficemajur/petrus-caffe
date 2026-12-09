@@ -66,19 +66,34 @@ test('every public page is prerendered in every locale before the first visit', 
       const entry = manifest.routes[internalPath];
       expect(entry, `${internalPath} must be built ahead of requests`).toBeDefined();
       expect(entry.initialStatus ?? 200, internalPath).toBe(200);
-      expect(entry.initialRevalidateSeconds, internalPath).toBe(false);
+      expect(entry.initialRevalidateSeconds, internalPath).toBe(3600);
     }
   }
 });
 
-test('sitemap lists exactly 40 translated URLs with canonical and hreflang for every page', async ({
+test('sitemap includes static pages and localized menu entries with canonical and hreflang', async ({
   request,
 }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (match) => new URL(match[1]).pathname,
   );
-  expect(locations.sort()).toEqual([...publicPaths].sort());
+  expect(locations).toEqual(expect.arrayContaining(publicPaths));
+  expect(locations.length).toBeGreaterThan(publicPaths.length);
+  expect(new Set(locations).size).toBe(locations.length);
+  for (const [locale, base] of Object.entries({
+    sr: 'jelovnik',
+    en: 'menu',
+    hu: 'etlap',
+    de: 'speisekarte',
+    ru: 'menyu',
+  })) {
+    expect(locations).toContain(`/${locale}/${base}/mesa`);
+    expect(locations).toContain(`/${locale}/${base}/mesa/bela-mesa`);
+    expect(locations.some((path) => path.startsWith(`/${locale}/${base}/mesa/bela-mesa/`))).toBe(
+      true,
+    );
+  }
   await Promise.all(
     publicPaths.map(async (path) => {
       const response = await request.get(path, { maxRedirects: 0 });

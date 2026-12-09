@@ -6,7 +6,7 @@ Chakra supports the custom restaurant identity and accessible interactive primit
 
 ## Current implementation
 
-The project has home, gallery, contact, privacy and reservations content in five languages, a shared header/footer, accessible mobile drawers, localized/global 404s, robots and sitemap routes, local media and fonts, and a server-only Contentful Delivery adapter. Content currently comes from explicit migration snapshots, not from Contentful.
+The project has home, gallery, contact, privacy and reservations content in five languages, a shared header/footer, accessible mobile drawers, localized/global 404s, robots and sitemap routes, local media and fonts, and a server-only Contentful Delivery adapter. The menu graph comes from Contentful; other implemented business pages retain explicit migration snapshots.
 
 Each known page owns an async Server Component and `generateMetadata` in `src/app/[locale]`: the root page plus `menu`, `bar`, `gallery`, `contact`, `order`, `privacy-policy` and `reservations`. The catch-all route only renders 404s. Shared helpers validate locale parameters and generate canonical/hreflang metadata; page-specific loading stays in each page.
 
@@ -14,7 +14,7 @@ English internal route keys map to translated public URLs through `src/i18n/path
 
 All 40 existing public URLs are indexable and included in the sitemap at the owner's explicit request, including pending menu, bar and order content. Do not add nonexistent pages, spam URLs or external ordering services to the sitemap.
 
-The Contentful editor setup, validated content mapping, authenticated preview, webhook invalidation and Vercel deployment remain incomplete. Do not describe these integrations as finished before configuring and verifying them.
+Validated Contentful menu mapping is implemented. Editor setup, authenticated preview, webhook invalidation and Vercel deployment remain incomplete. Do not describe these integrations as finished before configuring and verifying them.
 
 ## Content models
 
@@ -52,7 +52,7 @@ Add independent menu and bar loading through their respective server pages. Do n
 
 Preview must validate its secret and allowed local redirect paths, enable Draft Mode, use the Preview API and bypass public caching. Draft content must never enter the public cache. Consider Live Preview after the protected workflow works.
 
-Webhook requests must validate their secret before invalidation. Changes to referenced entries/assets must invalidate dependent pages too. Verify the installed Next.js revalidateTag API before implementing handlers. The existing 300-second Delivery cache is a fallback, not a substitute for correct invalidation.
+Webhook requests must validate their secret before invalidation. Changes to referenced entries/assets must invalidate dependent pages too. Verify the installed Next.js revalidateTag API before implementing handlers. The existing 3600-second Delivery cache is a fallback, not a substitute for correct invalidation.
 
 ## Implementation and deployment sequence
 
@@ -68,3 +68,111 @@ Architecture references:
 - https://chakra-ui.com/docs/get-started/frameworks/next-app
 - https://next-intl.dev/docs/routing/setup
 - https://www.contentful.com/developers/docs/tutorials/general/setting-locales/
+
+## Reference-based menu
+
+The implemented menu uses `menu.groups` and recursive `category.menuItems` references to
+`category` or `product`. Reference arrays alone define membership and ordering. There are no
+position fields or reverse product/category relationships. Only entries with `active=true`
+are visible; `available=false` products remain visible with an availability label.
+
+The locale layout starts `getMenu()` on every initial route, including non-menu routes.
+Its promise is shared through `MenuProvider`; Suspense lets the rest of the shell render
+while menu consumers load. Layout, route validation and metadata use the same React-cached
+server loader. One Delivery request with `include=10` supplies the graph for all five
+languages; Next's existing fetch Data Cache stores it for 3600 seconds with the `contentful`
+tag. Public layout output revalidates every 3600 seconds. No browser Contentful requests or
+per-category fetches are made. Delivery reference depth is limited to ten; unresolved
+references, cycles, duplicate sibling slugs and ambiguous active menus produce an error
+state rather than a partial menu. Authentication for preview/webhook invalidation remains
+outside this implementation.
+
+Development always uses `stage`. Builds use `CONTENTFUL_ENVIRONMENT`, then the existing
+`CONTENTFUL_ENVIRONMENT_ID` alias, then `stage`. `CONTENTFUL_SPACE_ID` and
+`CONTENTFUL_DELIVERY_TOKEN` are required server credentials. Management credentials are not
+used. Changing credentials requires restarting development/rebuilding prerendered output.
+
+Explicit `titleSR/EN/HU/DE/RU`, `descriptionSR/EN/HU/DE/RU` and `slugSR/EN/HU/DE/RU`
+fields use the single Contentful field locale configured for these models (`locale=*`
+avoids API locale fallbacks). Missing translated titles/slugs do not become generated
+slugs or business content in another language. Language switching follows entry IDs to
+the equivalent localized product slug and preserves query parameters/hash. If a translation
+is unavailable, it opens the target language's menu index.
+
+Public routes keep locale prefixes and translated menu bases (`jelovnik`, `menu`, `etlap`,
+`speisekarte`, `menyu`). Any referenced category depth and products beneath those categories
+are handled by `menu/[...segments]`. Category URL segments always use `category.slug`.
+The sitemap includes the original 40 static URLs and every active, reachable menu category
+and product in each available language, with full parent paths and reciprocal hreflang
+alternates. Missing translations and `noIndex` entries are excluded. It reuses the shared
+menu loader and revalidates hourly. CMS errors fail generation so an existing successful
+sitemap is retained during revalidation. Entry routes have their own canonical/hreflang
+metadata and respect product `noIndex`/`noFollow`. No invented last-modified dates are added.
+
+## Continuous Bar page
+
+`getCatalog()` starts the complete menu and Bar loaders together in the locale layout on
+all initial routes. React request memoization shares those promises with individual pages;
+each consumer resolves independently, so a Bar API failure does not block the food menu.
+The existing MenuProvider and BarProvider retain the graphs within the shared locale shell.
+Both Delivery requests use `include=10`, explicit language fields and the same hourly Next
+Data Cache. There are two collection requests per cold catalog load, not one request per
+category or beverage. Delivery credentials stay on the server.
+
+The Bar Server Component renders every reachable active `drinkGroup` and `drink` through
+ordered `groups`/`menuItems` references, with all three top-level sections on one page.
+There are no category routes, pagination, tabs or accordions. Prices use localized RSD
+formatting; descriptions and quantity/unit fields are rendered when present. Unavailable
+active drinks remain labeled. Invalid graphs fail explicitly rather than rendering a
+partial offer. Missing translations do not become business content in another language.
+
+`bar.heroImage` is an optional image Asset link, described by the versioned migration in
+`migrations/2026-12-09-bar-hero.cjs` and already applied to stage through Contentful MCP.
+The original local bar photograph is now a published Contentful asset linked to Bar.
+The page reads that reference, uses next/image with preload and high fetch priority, and
+reserves a fixed responsive hero height. Optional images below it use lazy loading.
+No WordPress images or scripts are loaded at runtime.
+
+Reference provenance and capture limitations are recorded in `migration/bar-assets.json`.
+The public cached reference supplied SR/EN/HU/DE introductory text; RU retains original
+homepage Bar copy. The owner supplied saved production HTML and styles. Script-free measurements and
+responsive reference screenshots live in `migration/source/bar/saved`, generated by
+`scripts/inspect-saved-bar.mjs`. The page follows the 90vh hero, centered introduction,
+alternating photo/marble feature panels and continuous serif price lists. Feature links
+scroll to stable same-page anchors. The Bar-only variable Libre Baskerville font and
+original outline ornament preserve the captured typography without changing the shell.
+The owner authorized reusing the current Contentful hero photograph in all photo panels
+until the missing production photographs are supplied; exact photo parity is pending. Drink content never comes from those
+snapshots. The existing mixed HU/DE/RU CMS labels are preserved as authorized by the owner.
+
+The production Bar offer uses independent left/right stacks rather than balanced CSS
+columns. `src/content/bar-layout.ts` contains presentation metadata keyed by CMS entry IDs:
+column boundaries, wide bands and plain subheadings. It contains no offer names, prices or
+drink lists. Ordered Contentful references remain authoritative; a wide child starts a new
+band below both columns. Mobile stacks the complete left column before the right column.
+Wine varieties and coffee subheadings have no ornamental divider. Wine serving sizes appear
+beside the title; other servings appear below it, derived from structured CMS fields or
+existing legacy serving text without modifying the stored drink content.
+
+The owner approved publishing the corrected stage hierarchy against the supplied production
+screenshots. `migration/bar-production-hierarchy.json` records the reference changes and
+before-state; `migration/bar-production-published.json` records created IDs and publications.
+By-the-glass wines are separate from bottles, and white/rose/red blends belong to their
+respective categories. The owner-confirmed cocktail import supersedes the initial draft signature collection.
+`migration/cocktail-import.json` records the 41 approved cocktails in six ordered groups.
+Missing drinks are created in stage; existing entries are reused. Entries omitted from the
+approved offer are detached from its references and retained in the CMS. Only supplied Serbian
+descriptions are updated; new other-language descriptions remain absent pending approved copy.
+Cocktail proper names are shared across locales, and existing translations are preserved.
+`migration/cocktail-before.json` and `migration/cocktail-published.json` record the before-state
+and published IDs. The earlier missing-cocktail audit is retained as resolved migration history.
+
+The optional numeric `drink.priceAlternative` stores the second price for a paired offer.
+`migrations/2026-12-09-drink-alternative-price.cjs` adds it without replacing the base price.
+The Bar mapper validates both prices as finite, nonnegative numbers; rendering joins the CMS
+values with a slash and one RSD suffix. No offer names, recipes or prices are hardcoded in the
+application. The one-hour shared catalog cache and initial menu/Bar loading remain unchanged.
+
+### Shared photo and marble feature sections
+
+`MarbleFeature` in `src/components/sections/marble-feature.tsx` renders Home and Bar promotional sections using the original Home marble texture, overlay, typography, spacing and feature-link recipe. Callers supply a unique heading ID, title, one or more text paragraphs, a nonempty image list, image alternative text, optional action and image position. Multiple images use the shared `PhotoSlideshow`; a single image stays server-rendered. Actions distinguish localized page routes, same-page anchors and external destinations (with optional new-tab behavior). The heading level is configurable; Home enables its existing reveal animation through the `reveal` prop.

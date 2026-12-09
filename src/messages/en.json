@@ -92,5 +92,25 @@
     "invalidTime": "Enter a time in HH:mm format, for example 19:30.",
     "increaseGuests": "Increase guest count",
     "decreaseGuests": "Decrease guest count"
+  },
+  "Menu": {
+    "navigation": "Menu navigation",
+    "toggle": "Show or hide subcategories: {title}",
+    "loading": "Loading menu…",
+    "configuration": "The menu is not connected yet.",
+    "missing": "An active menu has not been published yet.",
+    "error": "The menu is currently unavailable. Please try again later.",
+    "notFound": "Menu item not found.",
+    "empty": "There are no items in this category yet.",
+    "unavailable": "Currently unavailable"
+  },
+  "Bar": {
+    "heroAlt": "Petrus bar interior",
+    "loading": "Loading bar…",
+    "configuration": "The bar is not connected yet.",
+    "missing": "An active bar menu has not been published yet.",
+    "error": "The bar menu is currently unavailable. Please try again later.",
+    "empty": "No drinks have been published yet.",
+    "unavailable": "Currently unavailable"
   }
 }
