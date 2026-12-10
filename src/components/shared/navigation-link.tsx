@@ -2,6 +2,7 @@
 
 import type { ComponentProps } from 'react';
 
+import { menuEntryHref } from '@/config/site';
 import { Link as LocaleLink, usePathname } from '@/i18n/navigation';
 import type { PagePath } from '@/i18n/pathnames';
 
@@ -14,5 +15,11 @@ export function NavigationLink({ href, ...props }: NavigationLinkProps) {
   const pathname = usePathname();
   const isCurrent = pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
 
-  return <LocaleLink {...props} href={href} aria-current={isCurrent ? 'page' : undefined} />;
+  return (
+    <LocaleLink
+      {...props}
+      href={href === '/menu' ? menuEntryHref : href}
+      aria-current={isCurrent ? 'page' : undefined}
+    />
+  );
 }

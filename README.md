@@ -101,13 +101,21 @@ The original favicon is `/wp-content/uploads/2020/09/Petrus-favicon-400x400.png`
 
 ## Contentful and deployment
 
-### Public page prebuilding
+### Temporary uncached CMS editing
 
-`npm run build` prerenders all eight public pages in all five locales, including every homepage. Each public page uses `dynamic = 'error'` to reject request-time APIs or uncached data that would break static rendering. The production routing tests also check the prerender manifest for all 40 pages. Translated public URLs are rewritten to the generated internal paths by next-intl.
+At the owner's request, Contentful responses currently use `cache: 'no-store'`.
+The shared locale layout uses `dynamic = 'force-dynamic'` and `revalidate = 0`, so
+all pages that display the shared menu load published CMS changes on a full refresh.
+The sitemap is uncached too. Next's development HMR fetch cache is disabled.
+React request memoization still deduplicates the menu and Bar reads within one request;
+it does not retain data between requests. The browser's shared catalog remains stable
+during navigation; refresh the page after publishing CMS changes.
 
-The shared layout now revalidates every 3600 seconds to refresh the global menu graph; no periodic warmup requests are required. Vercel serves the prerendered output through its CDN. Development mode compiles routes on demand and does not represent production response times. The homepage hero already preloads its responsive Next.js image; image optimization and browser hydration have separate costs from HTML rendering.
-
-The menu uses cached Delivery reads with a 3600-second revalidation period. Authenticated webhook invalidation remains to be implemented. Revisit the static requirement separately for authenticated draft preview. Do not add public cache headers to preview or personalized responses.
+The previous hourly ISR/prerender mode is temporarily disabled. Authenticated draft
+preview and webhook invalidation remain unimplemented. The application still reads
+the Delivery API, so save and publish changes in the configured CMS environment.
+Images continue to use Next image optimization. Translated public routes, metadata,
+locale validation and the shared layout remain in place.
 
 Credentials must remain in server-only environment variables. The Delivery adapter is `src/lib/contentful/client.ts`; locale mapping is in `src/i18n/routing.ts`. Validate Contentful responses with model-specific Zod schemas before rendering. Read [docs/architecture.md](docs/architecture.md) for the CMS plan and editor requirements.
 

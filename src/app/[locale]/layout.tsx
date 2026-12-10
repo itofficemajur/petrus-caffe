@@ -14,7 +14,9 @@ import { routing } from '@/i18n/routing';
 import { getCatalog } from '@/lib/catalog/catalog.server';
 import { petrusSerif } from '@/theme/fonts';
 
-export const revalidate = 3600;
+// Temporary editorial mode: refresh the shared CMS catalog on every request.
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 export const dynamicParams = false;
 export const metadata: Metadata = {
   title: 'Petrus Caffe',

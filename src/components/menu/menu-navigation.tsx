@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { Suspense, useId, useState } from 'react';
-import { LuChevronDown, LuChevronRight } from 'react-icons/lu';
+import { LuChevronDown, LuChevronUp } from 'react-icons/lu';
 
 import {
   Box,
@@ -75,7 +75,7 @@ function CategoryItem({
   }
 
   return (
-    <Box sx={style.navigation.item}>
+    <Box sx={style.navigation.item} data-active={active || undefined}>
       <Flex sx={style.navigation.row}>
         <Link asChild sx={style.navigation.link} data-active={active || undefined}>
           <LocaleLink
@@ -91,11 +91,12 @@ function CategoryItem({
             type="button"
             sx={style.navigation.toggle}
             aria-label={t('toggle', { title: node.titles[locale] })}
+            data-active={active || undefined}
             aria-expanded={open}
             aria-controls={id}
             onClick={() => setExpanded(!open)}
           >
-            <Icon asChild>{open ? <LuChevronDown /> : <LuChevronRight />}</Icon>
+            <Icon asChild>{open ? <LuChevronUp /> : <LuChevronDown />}</Icon>
           </Button>
         )}
       </Flex>
@@ -112,18 +113,30 @@ function CategoryItem({
 
 const style = {
   navigation: {
-    root: { width: '100%', fontFamily: 'heading' },
+    root: { width: '100%', fontFamily: 'heading', textAlign: 'center' },
     item: { width: '100%' },
-    row: { alignItems: 'center', borderBottom: '1px solid', borderColor: 'shell.gold' },
+    row: { alignItems: 'center', position: 'relative' },
     link: {
       flex: '1',
       minWidth: '0',
-      padding: '14px 6px',
+      padding: '5px 32px',
+      fontSize: '16px',
+      lineHeight: '22px',
+      textTransform: 'uppercase',
       overflowWrap: 'anywhere',
       '&[data-active]': { color: 'shell.gold' },
       _hover: { color: 'shell.gold' },
     },
-    toggle: { minWidth: '44px', minHeight: '44px', color: 'shell.gold' },
-    children: { paddingLeft: '16px' },
+    toggle: {
+      position: 'absolute',
+      right: '0',
+      top: '50%',
+      transform: 'translateY(-50%)',
+      minWidth: '44px',
+      minHeight: '44px',
+      color: 'shell.text',
+      '&[data-active]': { color: 'shell.gold' },
+    },
+    children: { paddingBlock: '4px', '& a': { fontSize: '14px' } },
   },
 } satisfies Record<string, Record<string, SystemStyleObject>>;

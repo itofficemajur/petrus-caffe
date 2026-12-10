@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 
+import { BreakfastContent } from '@/components/menu/breakfast-content';
 import { MenuView } from '@/components/menu/menu-view';
 import { siteConfig } from '@/config/site';
+import { breakfastCategoryId } from '@/content/breakfast-layout';
 import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { getPageLocale } from '@/i18n/server';
@@ -12,7 +14,7 @@ import { findMenuPath, resolveMenu } from '@/lib/menu/types';
 
 type Props = { params: Promise<{ locale: string; segments: string[] }> };
 export const dynamicParams = true;
-export const revalidate = 3600;
+export const revalidate = 0;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await getPageLocale(params);
@@ -58,6 +60,11 @@ export default async function MenuEntryPage({ params }: Props) {
   const menu = await getMenu();
   if (menu.status === 'ready' && !resolveMenu(menu.groups, segments, locale)) {
     notFound();
+  }
+
+  const resolved = resolveMenu(menu.groups, segments, locale);
+  if (menu.status === 'ready' && resolved?.node?.id === breakfastCategoryId) {
+    return <BreakfastContent locale={locale} node={resolved.node} segments={segments} />;
   }
 
   return <MenuView segments={segments} />;

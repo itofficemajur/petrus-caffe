@@ -102,7 +102,14 @@
     "error": "Die Speisekarte ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.",
     "notFound": "Eintrag nicht gefunden.",
     "empty": "Diese Kategorie enthält noch keine Einträge.",
-    "unavailable": "Derzeit nicht verfügbar"
+    "unavailable": "Derzeit nicht verfügbar",
+    "openPhoto": "Foto vergrößern: {title}",
+    "closePhoto": "Foto schließen",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "view": "Menüansicht",
+    "listView": "Listenansicht",
+    "gridView": "Rasteransicht"
   },
   "Bar": {
     "heroAlt": "Innenraum der Petrus Bar",

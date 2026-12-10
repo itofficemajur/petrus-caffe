@@ -1,0 +1,662 @@
+{
+  "sr": {
+    "heading": "doručak",
+    "notice": "Doručak i sendviče služimo do 12:00h",
+    "omelette": {
+      "title": "Omlet, jaja na oko ili kajgana",
+      "paragraphs": [
+        "Tri jaja pripremljena po Vašoj želji, poslužena sa pomfritom i salatom od krastavca i paradajza",
+        "350 RSD"
+      ]
+    },
+    "additionsTitle": "Po Vašoj želji možemo dodati:",
+    "additions": [
+      {
+        "title": "Povrće:",
+        "items": [
+          {
+            "title": "Šampinjoni",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Bukovače",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Paradajz",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Paprika",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Praziluk",
+            "price": "50 RSD",
+            "description": ""
+          },
+          {
+            "title": "Tikvice cukini",
+            "price": "80 RSD",
+            "description": ""
+          },
+          {
+            "title": "Miks povrća",
+            "price": "100 RSD",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "title": "Delikatese:",
+        "items": [
+          {
+            "title": "Pršuta",
+            "price": "160 RSD",
+            "description": ""
+          },
+          {
+            "title": "Pančeta",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Dimljena šunka",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Kulen",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Dimljeni losos",
+            "price": "200 RSD",
+            "description": ""
+          },
+          {
+            "title": "Dimljena kobasica",
+            "price": "200 RSD",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "title": "Sireve:",
+        "items": [
+          {
+            "title": "Miks sireva",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Feta sir",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Parmezan rendani",
+            "price": "110 RSD",
+            "description": ""
+          },
+          {
+            "title": "Mocarela",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Gorgonzola",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Dimljeni sir",
+            "price": "120 RSD",
+            "description": ""
+          }
+        ]
+      }
+    ],
+    "sandwiches": {
+      "title": "Sendviči",
+      "notice": "Sendviče služimo do 12:00h"
+    },
+    "sweet": {
+      "title": "SLATKI Doručak",
+      "notice": "Slatki doručak služimo do 12:00h"
+    }
+  },
+  "en": {
+    "heading": "Breakfast",
+    "notice": "We serve breakfast and sandwiches until 12:00",
+    "omelette": {
+      "title": "Omelette, fried eggs or scrambled eggs",
+      "paragraphs": [
+        "Three eggs prepared to your liking, served with french fries and cucumber and tomato salad",
+        "350 RSD"
+      ]
+    },
+    "additionsTitle": "At your request we can add:",
+    "additions": [
+      {
+        "title": "Vegetables:",
+        "items": [
+          {
+            "title": "Champignons",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Oyster mushrooms",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Tomato",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Pepper",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Leek",
+            "price": "50 RSD",
+            "description": ""
+          },
+          {
+            "title": "Zucchini",
+            "price": "80 RSD",
+            "description": ""
+          },
+          {
+            "title": "Mixed vegetables",
+            "price": "100 RSD",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "title": "Delicatessen:",
+        "items": [
+          {
+            "title": "Prosciutto",
+            "price": "160 RSD",
+            "description": ""
+          },
+          {
+            "title": "Pancetta",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Smoked ham",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Kulen (spicy sausage)",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Smoked salmon",
+            "price": "200 RSD",
+            "description": ""
+          },
+          {
+            "title": "Smoked sausage",
+            "price": "200 RSD",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "title": "Cheese:",
+        "items": [
+          {
+            "title": "Cheese mix",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Feta cheese",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Grated Parmesan",
+            "price": "110 RSD",
+            "description": ""
+          },
+          {
+            "title": "Mozzarella",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Gorgonzola",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Smoked cheese",
+            "price": "120 RSD",
+            "description": ""
+          }
+        ]
+      }
+    ],
+    "sandwiches": {
+      "title": "Sandwiches",
+      "notice": "We serve sandwiches until 12:00."
+    },
+    "sweet": {
+      "title": "SWEET BREAKFAST",
+      "notice": "Sweet breakfast is served until 12:00."
+    }
+  },
+  "de": {
+    "heading": "Frühstück",
+    "notice": "Wir servieren Frühstück und Sandwiches bis 12:00 Uhr.",
+    "omelette": {
+      "title": "Omelett, Spiegelei oder Rührei",
+      "paragraphs": [
+        "Drei Eier nach Wunsch zubereitet, dazu Pommes Frites und Gurken-Tomaten-Salat",
+        "350 RSD"
+      ]
+    },
+    "additionsTitle": "Auf Ihren Wunsch können wir Folgendes hinzufügen:",
+    "additions": [
+      {
+        "title": "Gemüse:",
+        "items": [
+          {
+            "title": "Champignons",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Austernpilze",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Tomate",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Paprika",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Lauch",
+            "price": "50 RSD",
+            "description": ""
+          },
+          {
+            "title": "Zucchini",
+            "price": "80 RSD",
+            "description": ""
+          },
+          {
+            "title": "Gemüsemischung",
+            "price": "100 RSD",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "title": "Delikatessen:",
+        "items": [
+          {
+            "title": "Prosciutto",
+            "price": "160 RSD",
+            "description": ""
+          },
+          {
+            "title": "Pancetta",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Geräucherter Schinken",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Kulen",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Geräucherter Lachs",
+            "price": "200 RSD",
+            "description": ""
+          },
+          {
+            "title": "Geräucherte Wurst",
+            "price": "200 RSD",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "title": "Käse:",
+        "items": [
+          {
+            "title": "Käsemischung",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Feta-Käse",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Geriebener Parmesan",
+            "price": "110 RSD",
+            "description": ""
+          },
+          {
+            "title": "Mozzarella",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Gorgonzola",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Geräucherter Käse",
+            "price": "120 RSD",
+            "description": ""
+          }
+        ]
+      }
+    ],
+    "sandwiches": {
+      "title": "Sandwiches",
+      "notice": "Wir servieren Sandwiches bis 12:00 Uhr."
+    },
+    "sweet": {
+      "title": "SÜSSES FRÜHSTÜCK",
+      "notice": "Süßes Frühstück wird bis 12:00 Uhr serviert."
+    }
+  },
+  "hu": {
+    "heading": "Reggeli",
+    "notice": "Reggelit és szendvicseket 12:00 óráig szolgálunk fel.",
+    "omelette": {
+      "title": "Omlett, tükörtojás vagy rántotta",
+      "paragraphs": [
+        "Három, ízlés szerint elkészített tojás, sült krumplival és uborka-paradicsomsalátával tálalva",
+        "350 RSD"
+      ]
+    },
+    "additionsTitle": "Kérésére hozzáadjuk:",
+    "additions": [
+      {
+        "title": "Zöldségek:",
+        "items": [
+          {
+            "title": "Csiperkegomba",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Laskagomba",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Paradicsom",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Paprika",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Póréhagyma",
+            "price": "50 RSD",
+            "description": ""
+          },
+          {
+            "title": "Cukkini",
+            "price": "80 RSD",
+            "description": ""
+          },
+          {
+            "title": "Zöldségkeverék",
+            "price": "100 RSD",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "title": "Csemege:",
+        "items": [
+          {
+            "title": "Prosciutto",
+            "price": "160 RSD",
+            "description": ""
+          },
+          {
+            "title": "Pancetta",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Füstölt sonka",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Kulen",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Füstölt lazac",
+            "price": "200 RSD",
+            "description": ""
+          },
+          {
+            "title": "Füstölt kolbász",
+            "price": "200 RSD",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "title": "Sajt:",
+        "items": [
+          {
+            "title": "Sajtkombináció",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Feta sajt",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Reszelt parmezán",
+            "price": "110 RSD",
+            "description": ""
+          },
+          {
+            "title": "Mozzarella",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Gorgonzola",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Füstölt sajt",
+            "price": "120 RSD",
+            "description": ""
+          }
+        ]
+      }
+    ],
+    "sandwiches": {
+      "title": "Szendvicsek",
+      "notice": "Szendvicseket 12:00 óráig szolgálunk fel."
+    },
+    "sweet": {
+      "title": "ÉDES REGGELI",
+      "notice": "Édes reggelit 12:00 óráig szolgálnak fel."
+    }
+  },
+  "ru": {
+    "heading": "Завтрак",
+    "notice": "Мы подаем завтраки и сэндвичи до 12:00.",
+    "omelette": {
+      "title": "Омлет, яичница или яичница-болтунья",
+      "paragraphs": [
+        "Три яйца, приготовленные по вашему вкусу, подаются с картофелем фри и салатом из огурцов и помидоров.",
+        "350 RSD"
+      ]
+    },
+    "additionsTitle": "По вашему желанию мы можем добавить:",
+    "additions": [
+      {
+        "title": "Овощи:",
+        "items": [
+          {
+            "title": "Шампиньоны",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Вёшенки",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Помидор",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Перец",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Лук-порей",
+            "price": "50 RSD",
+            "description": ""
+          },
+          {
+            "title": "Цуккини",
+            "price": "80 RSD",
+            "description": ""
+          },
+          {
+            "title": "Овощная смесь",
+            "price": "100 RSD",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "title": "Гастроном:",
+        "items": [
+          {
+            "title": "Прошутто",
+            "price": "160 RSD",
+            "description": ""
+          },
+          {
+            "title": "Панчетта",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Копчёная ветчина",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Кулен",
+            "price": "150 RSD",
+            "description": ""
+          },
+          {
+            "title": "Копчёный лосось",
+            "price": "200 RSD",
+            "description": ""
+          },
+          {
+            "title": "Копчёная колбаса",
+            "price": "200 RSD",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "title": "Сыр:",
+        "items": [
+          {
+            "title": "Сырная смесь",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Сыр Фета",
+            "price": "100 RSD",
+            "description": ""
+          },
+          {
+            "title": "Тёртый пармезан",
+            "price": "110 RSD",
+            "description": ""
+          },
+          {
+            "title": "Моцарелла",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Горгонзола",
+            "price": "120 RSD",
+            "description": ""
+          },
+          {
+            "title": "Копченый сыр",
+            "price": "120 RSD",
+            "description": ""
+          }
+        ]
+      }
+    ],
+    "sandwiches": {
+      "title": "Сэндвичи",
+      "notice": "Мы подаем сэндвичи до 12:00."
+    },
+    "sweet": {
+      "title": "Сладкий завтрак",
+      "notice": "Сладкий завтрак подается до 12:00."
+    }
+  }
+}

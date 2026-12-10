@@ -102,7 +102,14 @@
     "error": "Az étlap jelenleg nem érhető el. Kérjük, próbálja újra később.",
     "notFound": "A keresett tétel nem található.",
     "empty": "Ebben a kategóriában még nincsenek tételek.",
-    "unavailable": "Jelenleg nem elérhető"
+    "unavailable": "Jelenleg nem elérhető",
+    "openPhoto": "Fénykép nagyítása: {title}",
+    "closePhoto": "Fénykép bezárása",
+    "zoomIn": "Nagyítás",
+    "zoomOut": "Kicsinyítés",
+    "view": "Étlap nézet",
+    "listView": "Lista nézet",
+    "gridView": "Rács nézet"
   },
   "Bar": {
     "heroAlt": "A Petrus bár belső tere",

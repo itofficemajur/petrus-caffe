@@ -19,6 +19,11 @@ export const restaurant = {
   hours: { week: '08:00 – 00:00', weekend: '08:00 – 01:00' },
 } as const;
 
+export const menuEntryHref = {
+  pathname: '/menu/[...segments]' as const,
+  params: { segments: ['dorucak'] },
+};
+
 export const navigation = [
   { key: 'food', href: '/menu' },
   { key: 'bar', href: '/bar' },
@@ -27,7 +32,7 @@ export const navigation = [
   { key: 'order', href: '/order' },
 ] as const;
 
-export const indexablePaths = pagePaths;
+export const indexablePaths = pagePaths.filter((path) => path !== '/menu');
 
 export function getSiteUrl() {
   const deploymentUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined;

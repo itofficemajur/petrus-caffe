@@ -102,7 +102,14 @@
     "error": "The menu is currently unavailable. Please try again later.",
     "notFound": "Menu item not found.",
     "empty": "There are no items in this category yet.",
-    "unavailable": "Currently unavailable"
+    "unavailable": "Currently unavailable",
+    "openPhoto": "Enlarge photo: {title}",
+    "closePhoto": "Close photo",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "view": "Menu view",
+    "listView": "List view",
+    "gridView": "Grid view"
   },
   "Bar": {
     "heroAlt": "Petrus bar interior",

@@ -28,6 +28,8 @@ export const palette = {
     contact: '#171717',
     required: '#ff0000',
     gallery: '#efe9e6',
+    menuCard: '#fbf9f9',
+    menuBorder: '#d4d5d5',
     galleryHover: '#00000080',
     lightbox: '#000000cc',
     footer: '#153c3a',

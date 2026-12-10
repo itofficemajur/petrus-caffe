@@ -52,7 +52,7 @@ Add independent menu and bar loading through their respective server pages. Do n
 
 Preview must validate its secret and allowed local redirect paths, enable Draft Mode, use the Preview API and bypass public caching. Draft content must never enter the public cache. Consider Live Preview after the protected workflow works.
 
-Webhook requests must validate their secret before invalidation. Changes to referenced entries/assets must invalidate dependent pages too. Verify the installed Next.js revalidateTag API before implementing handlers. The existing 3600-second Delivery cache is a fallback, not a substitute for correct invalidation.
+Webhook requests must validate their secret before invalidation. Changes to referenced entries/assets must invalidate dependent pages too. Verify the installed Next.js revalidateTag API before implementing handlers. Delivery and page caching are temporarily disabled while the owner edits the CMS; restore a revalidation policy only when requested.
 
 ## Implementation and deployment sequence
 
@@ -80,8 +80,7 @@ The locale layout starts `getMenu()` on every initial route, including non-menu 
 Its promise is shared through `MenuProvider`; Suspense lets the rest of the shell render
 while menu consumers load. Layout, route validation and metadata use the same React-cached
 server loader. One Delivery request with `include=10` supplies the graph for all five
-languages; Next's existing fetch Data Cache stores it for 3600 seconds with the `contentful`
-tag. Public layout output revalidates every 3600 seconds. No browser Contentful requests or
+languages. Contentful uses `cache: 'no-store'`, and the shared locale layout is dynamically rendered with `revalidate = 0` in the current temporary editorial mode. No browser Contentful requests or
 per-category fetches are made. Delivery reference depth is limited to ten; unresolved
 references, cycles, duplicate sibling slugs and ambiguous active menus produce an error
 state rather than a partial menu. Authentication for preview/webhook invalidation remains
@@ -105,8 +104,7 @@ are handled by `menu/[...segments]`. Category URL segments always use `category.
 The sitemap includes the original 40 static URLs and every active, reachable menu category
 and product in each available language, with full parent paths and reciprocal hreflang
 alternates. Missing translations and `noIndex` entries are excluded. It reuses the shared
-menu loader and revalidates hourly. CMS errors fail generation so an existing successful
-sitemap is retained during revalidation. Entry routes have their own canonical/hreflang
+menu loader and currently renders without caching. CMS errors fail the request rather than emitting an incomplete sitemap. Entry routes have their own canonical/hreflang
 metadata and respect product `noIndex`/`noFollow`. No invented last-modified dates are added.
 
 ## Continuous Bar page
@@ -115,8 +113,7 @@ metadata and respect product `noIndex`/`noFollow`. No invented last-modified dat
 all initial routes. React request memoization shares those promises with individual pages;
 each consumer resolves independently, so a Bar API failure does not block the food menu.
 The existing MenuProvider and BarProvider retain the graphs within the shared locale shell.
-Both Delivery requests use `include=10`, explicit language fields and the same hourly Next
-Data Cache. There are two collection requests per cold catalog load, not one request per
+Both Delivery requests use `include=10`, explicit language fields and uncached Delivery requests. There are two collection requests per cold catalog load, not one request per
 category or beverage. Delivery credentials stay on the server.
 
 The Bar Server Component renders every reachable active `drinkGroup` and `drink` through
@@ -141,9 +138,13 @@ responsive reference screenshots live in `migration/source/bar/saved`, generated
 alternating photo/marble feature panels and continuous serif price lists. Feature links
 scroll to stable same-page anchors. The Bar-only variable Libre Baskerville font and
 original outline ornament preserve the captured typography without changing the shell.
-The owner authorized reusing the current Contentful hero photograph in all photo panels
-until the missing production photographs are supplied; exact photo parity is pending. Drink content never comes from those
-snapshots. The existing mixed HU/DE/RU CMS labels are preserved as authorized by the owner.
+The three promotional blocks now use the seven original production photographs, captured in
+`migration/bar-feature-assets.json` and stored locally in `public/images/bar`.
+`src/content/bar-media.ts` maps the original photo sequences to CMS group IDs. `MarbleFeature`
+uses the shared `PhotoSlideshow`, with the owner-requested 3-second interval, existing fade
+and gentle zoom-out, hover/focus pause, visibility suspension and reduced-motion behavior.
+The hero remains a separate CMS asset. No product photograph is replaced by these
+presentation assets. The existing mixed HU/DE/RU CMS labels remain as authorized by the owner.
 
 The production Bar offer uses independent left/right stacks rather than balanced CSS
 columns. `src/content/bar-layout.ts` contains presentation metadata keyed by CMS entry IDs:
@@ -171,8 +172,17 @@ The optional numeric `drink.priceAlternative` stores the second price for a pair
 `migrations/2026-12-09-drink-alternative-price.cjs` adds it without replacing the base price.
 The Bar mapper validates both prices as finite, nonnegative numbers; rendering joins the CMS
 values with a slash and one RSD suffix. No offer names, recipes or prices are hardcoded in the
-application. The one-hour shared catalog cache and initial menu/Bar loading remain unchanged.
+application. Initial menu/Bar loading remains shared within one request. Cross-request catalog caching is temporarily disabled at the owner's request.
 
 ### Shared photo and marble feature sections
 
 `MarbleFeature` in `src/components/sections/marble-feature.tsx` renders Home and Bar promotional sections using the original Home marble texture, overlay, typography, spacing and feature-link recipe. Callers supply a unique heading ID, title, one or more text paragraphs, a nonempty image list, image alternative text, optional action and image position. Multiple images use the shared `PhotoSlideshow`; a single image stays server-rendered. Actions distinguish localized page routes, same-page anchors and external destinations (with optional new-tab behavior). The heading level is configurable; Home enables its existing reveal animation through the `reveal` prop.
+
+### Menu entry route
+
+The owner removed the standalone menu index. `menuEntryHref` in `src/config/site.ts`
+points to `/menu/[...segments]` with the breakfast category slug. `NavigationLink`
+retains `/menu` as its active-state key while resolving its public destination to
+breakfast. Home promotional links and language fallback use the same destination.
+The localized menu base permanently redirects to breakfast and is excluded from the
+static sitemap entries. Category/product sitemap entries remain CMS-driven.

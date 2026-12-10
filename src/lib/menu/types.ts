@@ -7,6 +7,8 @@ export type MenuNode = {
   slugs: Partial<Record<Locale, string>>;
   descriptions: Partial<Record<Locale, string>>;
   price?: number;
+  priceAlternative?: number;
+  menuPresentation?: 'feature' | 'list' | 'notice';
   available?: boolean;
   noIndex?: boolean;
   noFollow?: boolean;

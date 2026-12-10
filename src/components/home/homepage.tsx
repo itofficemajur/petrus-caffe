@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { MarbleFeature } from '@/components/sections/marble-feature';
 import { ReservationBanner } from '@/components/sections/reservation-banner';
 import { Box, Heading, type SystemStyleObject, Text, VisuallyHidden } from '@/components/ui/chakra';
+import { menuEntryHref } from '@/config/site';
 import content from '@/content/home.json';
 import { homeMedia } from '@/content/home-media';
 import type { Locale } from '@/i18n/routing';
@@ -20,7 +21,7 @@ export async function Homepage({ locale }: { locale: Locale }) {
       key: 'food',
       copy: copy.food,
       images: homeMedia.food,
-      href: '/menu' as const,
+      href: menuEntryHref,
       cta: shell('food'),
       label: t('foodPhotos'),
     },

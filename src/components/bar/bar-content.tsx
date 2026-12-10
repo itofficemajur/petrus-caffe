@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/chakra';
 import copy from '@/content/bar.json';
 import { barLayout } from '@/content/bar-layout';
+import { barFeatureMedia } from '@/content/bar-media';
 import type { Locale } from '@/i18n/routing';
 import type { BarNode, BarResult } from '@/lib/bar/types';
 import { barSerif } from '@/theme/bar-font';
@@ -69,28 +70,32 @@ export async function BarContent({ locale, bar }: { locale: Locale; bar: BarResu
               <Text>{t('empty')}</Text>
             </Box>
           )}
-          {data?.groups.map(
-            (group, index) =>
-              data.heroImage && (
-                <MarbleFeature
-                  key={group.id}
-                  id={`bar-feature-${group.id}`}
-                  title={group.titles[locale] || ''}
-                  text={
-                    group.descriptions[locale] || copy[locale].features[index]?.description || ''
-                  }
-                  images={[data.heroImage.url]}
-                  imageAlt=""
-                  action={{
-                    kind: 'anchor',
-                    href: `#bar-group-${group.id}`,
-                    text: copy[locale].features[index]?.action || group.titles[locale] || '',
-                  }}
-                  imagePosition={index % 2 ? 'right' : 'left'}
-                  componentName="bar-feature"
-                />
-              ),
-          )}
+          {data?.groups.map((group, index) => {
+            const images =
+              barFeatureMedia[group.id] ?? (group.image ? ([group.image.url] as const) : undefined);
+            if (!images) {
+              return null;
+            }
+
+            return (
+              <MarbleFeature
+                key={group.id}
+                id={`bar-feature-${group.id}`}
+                title={group.titles[locale] || ''}
+                text={group.descriptions[locale] || copy[locale].features[index]?.description || ''}
+                images={images}
+                imageAlt={group.titles[locale] || ''}
+                action={{
+                  kind: 'anchor',
+                  href: `#bar-group-${group.id}`,
+                  text: copy[locale].features[index]?.action || group.titles[locale] || '',
+                }}
+                imagePosition={index % 2 ? 'right' : 'left'}
+                paragraphAlign={index % 2 ? 'right' : 'justify'}
+                componentName="bar-feature"
+              />
+            );
+          })}
           {data?.groups.map((group, index) => (
             <BarSection
               key={group.id}

@@ -37,9 +37,8 @@ export async function getContentfulEntries(
   }).toString();
   const response = await fetch(url, {
     headers: { Authorization: `Bearer ${env.CONTENTFUL_DELIVERY_TOKEN}` },
-    cache: 'force-cache',
+    cache: 'no-store',
     signal: AbortSignal.timeout(15000),
-    next: { revalidate: 3600, tags: ['contentful'] },
   });
   if (!response.ok) {
     throw new Error(`Contentful request failed (${response.status})`);

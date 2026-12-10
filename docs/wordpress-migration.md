@@ -54,3 +54,84 @@ The original reservation `background-attachment: fixed` caused continuous painti
 `scripts/profile-scroll.mjs` measures 240 scrolling frames in local production Chrome and compares the current implementation with a temporarily restored fixed background, without changing application source. Traces/results are ignored under `test-results/scroll-profile`.
 
 The recorded local A/B run observed 0 paint operations with the new parallax and 482 with the old fixed background. The longest sampled frame interval was 17 ms versus 83 ms. These are diagnostic headless Chrome observations, not universal device FPS guarantees.
+
+## Breakfast UI
+
+The breakfast category uses `BreakfastContent` with the original full-width 25%/75%
+menu layout and reusable `MenuSidebar`. The sidebar shares the existing CMS category
+navigation and mobile drawer; it retains local background artwork, gold dividers,
+active links and expandable child categories. The shared `src/app/[locale]/menu/layout.tsx` owns this wrapper for the menu index, every category depth and every product route. Child pages render only their content; the dynamic entry layout retains direct-URL validation and HTTP 404 behavior.
+
+As explicitly requested by the owner, only the egg dish and its three groups of
+additions are hardcoded from the original five-language snapshot in
+`src/content/breakfast.json`. Original service notices and section headings are
+preserved there too. All other products, descriptions, availability and prices
+come from Contentful. Source/CMS offer discrepancies are intentionally left for
+later CMS editing. The initial breakfast UI migration did not write or publish CMS entries; subsequent owner-authorized hierarchy changes are documented below.
+
+`src/content/breakfast-layout.ts` contains presentation metadata keyed by existing
+entry IDs: section membership, featured-card selection and alternating photo order. Product photographs now come exclusively from Contentful; historical local captures are retained only as source evidence.
+Unmapped products remain visible in the breakfast section. New categories/products
+continue to use CMS navigation and localized product links.
+
+Source HTML, structured extraction, desktop/mobile references and measurements are
+in `migration/source/breakfast`; asset provenance is in `migration/breakfast-assets.json`.
+`scripts/capture-breakfast.mjs` captures the script-free reference, and
+`scripts/extract-breakfast.mjs` extracts the original translations and photographs.
+Captured WordPress scripts are never executed or included in the application.
+
+## Complete menu category UI
+
+`scripts/capture-menu-pages.mjs` captures every category linked from the production
+food sidebar, including the continuous dessert page and Asian Bistro. Original HTML,
+CSS, structured widgets, and representative script-free desktop/mobile measurements
+are in `migration/source/menu`. Product photograph requests are blocked during these
+reference captures; no new product photographs are downloaded or added to Contentful.
+
+Every existing category now uses `MenuCategoryContent` under the shared route layout.
+Photo card categories follow the original alternating 45%/55% geometry, 300px desktop
+and 240px mobile crops, overlapping bordered text panels and serif typography.
+Sides, salads and sauces retain their original dotted-leader price lists. Pancakes
+preserve their mixture of featured cards and filling lists. Soup view controls switch
+between alternating cards and a responsive grid. The shared `MenuProductCard` is also
+used by breakfast. All product images come exclusively from the validated Contentful
+image field; the previous local breakfast photo fallback has been removed. Desktop
+cards reserve the photograph area until the owner supplies an image; mobile omits
+empty image areas. The hardcoded egg dish and additions remain as previously authorized.
+
+`MenuProductImage` opens CMS photographs in an accessible Chakra dialog. It provides
+full-image viewing, a further zoom toggle, Escape/outside dismissal, focus trapping,
+scroll locking and focus restoration. It does not create or upload CMS media.
+
+At the owner's explicit request, the stage CMS hierarchy was updated and published:
+`Deserti` contains the four existing dessert categories, while `Asian Bistro` contains
+existing ramen/noodles products plus the new `Bao Buns` subgroup. Existing miso/kai
+ramen references were moved out of soups, and the duck noodles reference was moved
+out of pasta. Bao Buns is empty pending the owner's missing products. Root navigation
+order now follows production. No products were deleted and no product names, prices,
+availability or images were changed. Before/after references and created IDs are in
+`migration/dessert-hierarchy.json` and `migration/asian-hierarchy.json`.
+
+The sidebar exposes the CMS category tree as expandable groups, with gold active
+ancestors and the current category. Previous local dessert category URLs and the
+moved ramen/noodles product URLs redirect permanently to their new CMS paths.
+
+## Bar feature photographs and temporary CMS cache removal
+
+The owner requested the exact production photographs in the three promotional blocks
+below the Bar hero. `scripts/capture-bar-feature-assets.mjs` extracts the original
+Elementor slide order and background URLs without executing WordPress scripts, downloads
+seven decorative photographs, and records provenance in `migration/bar-feature-assets.json`.
+Raw HTML/CSS and widget settings are in `migration/source/bar/features`. Captured production
+widgets used 10-second autoplay; the owner's explicit 3-second timing takes precedence.
+`src/content/bar-media.ts` binds the 3/2/2 photographs to existing CMS group IDs.
+`MarbleFeature` and `PhotoSlideshow` are reused without changing their animation or pause
+behavior. The CMS hero and all product photograph fields remain independent.
+
+At the owner's request, Contentful fetches now use `no-store`, the shared locale layout
+is dynamic with zero revalidation, and the sitemap is dynamic too. The former page-level
+static-rendering restrictions are removed because every page shares CMS menu navigation.
+Development HMR fetch caching is disabled in Next configuration. React memoization still
+shares a single menu/Bar read within each request. Full refreshes read published Delivery
+content again; client navigation intentionally retains the mounted shared catalog until
+refresh. Draft preview and automatic CMS push updates are not implemented.

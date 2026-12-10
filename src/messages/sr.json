@@ -102,7 +102,14 @@
     "error": "Jelovnik trenutno nije dostupan. Pokušajte ponovo kasnije.",
     "notFound": "Tražena stavka nije pronađena.",
     "empty": "U ovoj grupi trenutno nema stavki.",
-    "unavailable": "Trenutno nije dostupno"
+    "unavailable": "Trenutno nije dostupno",
+    "openPhoto": "Uvećaj fotografiju: {title}",
+    "closePhoto": "Zatvori fotografiju",
+    "zoomIn": "Uvećaj fotografiju",
+    "zoomOut": "Umanji fotografiju",
+    "view": "Prikaz jelovnika",
+    "listView": "Prikaz u listi",
+    "gridView": "Prikaz u mreži"
   },
   "Bar": {
     "heroAlt": "Enterijer Petrus bara",

@@ -21,6 +21,7 @@ type MarbleFeatureProps = {
   imageAlt: string;
   action?: FeatureAction;
   imagePosition?: 'left' | 'right';
+  paragraphAlign?: 'justify' | 'right';
   headingAs?: 'h2' | 'h3';
   reveal?: boolean;
   componentName?: string;
@@ -34,6 +35,7 @@ export function MarbleFeature({
   imageAlt,
   action,
   imagePosition = 'left',
+  paragraphAlign = 'justify',
   headingAs = 'h2',
   reveal = false,
   componentName = 'marble-feature',
@@ -70,7 +72,7 @@ export function MarbleFeature({
             {title}
           </Heading>
           {paragraphs.map((paragraph, index) => (
-            <Text key={index} sx={style.feature.paragraph}>
+            <Text key={index} sx={style.feature.paragraph} data-align={paragraphAlign}>
               {paragraph}
             </Text>
           ))}
@@ -178,6 +180,7 @@ const style = {
     },
     paragraph: {
       textAlign: 'justify',
+      '&[data-align="right"]': { textAlign: 'right' },
       fontSize: '16px',
       lineHeight: '1.5',
       marginBottom: '16px',

@@ -7,6 +7,7 @@ import { Suspense } from 'react';
 import { useMenu } from '@/components/menu/menu-provider';
 import { useMenuRoute } from '@/components/menu/use-menu-route';
 import { Flex, Link, type SystemStyleObject, VisuallyHidden } from '@/components/ui/chakra';
+import { menuEntryHref } from '@/config/site';
 import { getPathname, Link as LocaleLink, usePathname } from '@/i18n/navigation';
 import { isPagePath } from '@/i18n/pathnames';
 import { type Locale, localeLabels } from '@/i18n/routing';
@@ -46,7 +47,7 @@ function LanguageSwitcherContent({ onNavigate }: { onNavigate?: () => void }) {
       return { pathname: '/menu/[...segments]' as const, params: { segments } };
     }
 
-    return isMenuEntry ? ('/menu' as const) : pathname;
+    return isMenuEntry || pathname === '/menu' ? menuEntryHref : pathname;
   }
   const router = useRouter();
   const t = useTranslations('Shell');
