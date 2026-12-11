@@ -14,6 +14,8 @@ for (const [locale, base, gridLabel, listLabel] of routes) {
     const category = page.locator('[data-component="menu-category-page"]');
     const sidebar = page.locator('[data-component="menu-sidebar"]');
     await expect(category).toBeVisible();
+    await expect(page).toHaveTitle(/ \| (Petrus|Ресторан Petrus)/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
     await page.evaluate(() => document.fonts.ready);
     const groupTriggers = sidebar.locator('button[aria-controls]:not([aria-label])');
     await expect(groupTriggers).toHaveCount(2);
@@ -173,4 +175,22 @@ test('Asian Bistro is a direct link with three inline Bao dishes and separate no
   await expect(noodles).toBeVisible();
   await expect(noodles).toHaveAttribute('data-image-first', 'true');
   await expect(noodles.locator('a')).toHaveAttribute('href', /\/asian-bistro\/[^/]+$/);
+});
+
+test('menu metadata follows language and cards stack with the mobile header', async ({ page }) => {
+  await page.goto('/sr/jelovnik/supe-i-corbe');
+  await expect(page).toHaveTitle('Supe & čorbe | Petrus Restoran | Novi sad');
+  const description = await page.locator('meta[name="description"]').getAttribute('content');
+  expect(description).toBeTruthy();
+  await page.setViewportSize({ width: 1199, height: 900 });
+  const card = page.locator('[data-component="menu-product-card"]').first();
+  const photo = await card.locator('[data-slot="menu-image"]').boundingBox();
+  const copy = await card.locator('[data-slot="menu-card-copy"]').boundingBox();
+  expect(photo).not.toBeNull();
+  expect(copy).not.toBeNull();
+  expect(copy!.y).toBeGreaterThanOrEqual(photo!.y + photo!.height);
+  await page.getByRole('button', { name: 'Otvori jelovnik', exact: true }).click();
+  const drawer = page.getByRole('dialog');
+  await expect(drawer.locator('a[href="/sr/bar"]')).toHaveCount(0);
+  await expect(drawer.locator('a[href="/sr/jelovnik/dorucak"]')).toBeVisible();
 });

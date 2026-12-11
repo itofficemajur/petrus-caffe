@@ -89,10 +89,7 @@ export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
                 sx={style.drawer.navigation}
                 aria-label={t(isFood ? 'food' : 'navigation')}
               >
-                {(isFood
-                  ? navigation.filter((item) => item.key === 'food' || item.key === 'bar')
-                  : navigation
-                ).map((item) =>
+                {(isFood ? [] : navigation).map((item) =>
                   item.key === 'order' ? (
                     <Link
                       key={item.key}

@@ -109,7 +109,9 @@
     "zoomOut": "Umanji fotografiju",
     "view": "Prikaz jelovnika",
     "listView": "Prikaz u listi",
-    "gridView": "Prikaz u mreži"
+    "gridView": "Prikaz u mreži",
+    "seoTitle": "{title} | Petrus Restoran | Novi sad",
+    "seoDescription": "{title} u restoranu Petrus u Novom Sadu. Pogledajte ponudu i cene u našem jelovniku."
   },
   "Bar": {
     "heroAlt": "Enterijer Petrus bara",

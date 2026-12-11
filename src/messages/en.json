@@ -109,7 +109,9 @@
     "zoomOut": "Zoom out",
     "view": "Menu view",
     "listView": "List view",
-    "gridView": "Grid view"
+    "gridView": "Grid view",
+    "seoTitle": "{title} | Petrus Restaurant | Novi Sad",
+    "seoDescription": "{title} at Petrus Restaurant in Novi Sad. Explore our menu and prices."
   },
   "Bar": {
     "heroAlt": "Petrus bar interior",

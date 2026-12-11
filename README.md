@@ -101,21 +101,13 @@ The original favicon is `/wp-content/uploads/2020/09/Petrus-favicon-400x400.png`
 
 ## Contentful and deployment
 
-### Temporary uncached CMS editing
+### CMS caching
 
-At the owner's request, Contentful responses currently use `cache: 'no-store'`.
-The shared locale layout uses `dynamic = 'force-dynamic'` and `revalidate = 0`, so
-all pages that display the shared menu load published CMS changes on a full refresh.
-The sitemap is uncached too. Next's development HMR fetch cache is disabled.
-React request memoization still deduplicates the menu and Bar reads within one request;
-it does not retain data between requests. The browser's shared catalog remains stable
-during navigation; refresh the page after publishing CMS changes.
-
-The previous hourly ISR/prerender mode is temporarily disabled. Authenticated draft
-preview and webhook invalidation remain unimplemented. The application still reads
-the Delivery API, so save and publish changes in the configured CMS environment.
-Images continue to use Next image optimization. Translated public routes, metadata,
-locale validation and the shared layout remain in place.
+Contentful Delivery responses use `force-cache` with a 3600-second revalidation
+interval. The shared locale layout, menu pages and sitemap use hourly revalidation.
+React request memoization deduplicates catalog reads within one request. Published
+changes become available after cache revalidation; the browser catalog refreshes
+on a full page load. Authenticated preview and webhook invalidation remain unimplemented.
 
 Credentials must remain in server-only environment variables. The Delivery adapter is `src/lib/contentful/client.ts`; locale mapping is in `src/i18n/routing.ts`. Validate Contentful responses with model-specific Zod schemas before rendering. Read [docs/architecture.md](docs/architecture.md) for the CMS plan and editor requirements.
 

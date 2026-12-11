@@ -109,7 +109,9 @@
     "zoomOut": "Уменьшить",
     "view": "Вид меню",
     "listView": "Список",
-    "gridView": "Сетка"
+    "gridView": "Сетка",
+    "seoTitle": "{title} | Ресторан Petrus | Нови-Сад",
+    "seoDescription": "{title} в ресторане Petrus в Нови-Саде. Ознакомьтесь с нашим меню и ценами."
   },
   "Bar": {
     "heroAlt": "Интерьер бара Petrus",

@@ -52,7 +52,7 @@ Add independent menu and bar loading through their respective server pages. Do n
 
 Preview must validate its secret and allowed local redirect paths, enable Draft Mode, use the Preview API and bypass public caching. Draft content must never enter the public cache. Consider Live Preview after the protected workflow works.
 
-Webhook requests must validate their secret before invalidation. Changes to referenced entries/assets must invalidate dependent pages too. Verify the installed Next.js revalidateTag API before implementing handlers. Delivery and page caching are temporarily disabled while the owner edits the CMS; restore a revalidation policy only when requested.
+Webhook requests must validate their secret before invalidation. Changes to referenced entries/assets must invalidate dependent pages too. Verify the installed Next.js revalidateTag API before implementing handlers. Delivery fetches and public routes use hourly (3600-second) revalidation.
 
 ## Implementation and deployment sequence
 
@@ -80,7 +80,7 @@ The locale layout starts `getMenu()` on every initial route, including non-menu 
 Its promise is shared through `MenuProvider`; Suspense lets the rest of the shell render
 while menu consumers load. Layout, route validation and metadata use the same React-cached
 server loader. One Delivery request with `include=10` supplies the graph for all five
-languages. Contentful uses `cache: 'no-store'`, and the shared locale layout is dynamically rendered with `revalidate = 0` in the current temporary editorial mode. No browser Contentful requests or
+languages. Contentful uses `cache: 'force-cache'` with `next.revalidate = 3600`, and the shared locale layout uses `revalidate = 3600`. No browser Contentful requests or
 per-category fetches are made. Delivery reference depth is limited to ten; unresolved
 references, cycles, duplicate sibling slugs and ambiguous active menus produce an error
 state rather than a partial menu. Authentication for preview/webhook invalidation remains
@@ -113,7 +113,7 @@ metadata and respect product `noIndex`/`noFollow`. No invented last-modified dat
 all initial routes. React request memoization shares those promises with individual pages;
 each consumer resolves independently, so a Bar API failure does not block the food menu.
 The existing MenuProvider and BarProvider retain the graphs within the shared locale shell.
-Both Delivery requests use `include=10`, explicit language fields and uncached Delivery requests. There are two collection requests per cold catalog load, not one request per
+Both Delivery requests use `include=10`, explicit language fields and hourly cached Delivery requests. There are two collection requests per cold catalog load, not one request per
 category or beverage. Delivery credentials stay on the server.
 
 The Bar Server Component renders every reachable active `drinkGroup` and `drink` through

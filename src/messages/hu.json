@@ -109,7 +109,9 @@
     "zoomOut": "Kicsinyítés",
     "view": "Étlap nézet",
     "listView": "Lista nézet",
-    "gridView": "Rács nézet"
+    "gridView": "Rács nézet",
+    "seoTitle": "{title} | Petrus Étterem | Újvidék",
+    "seoDescription": "{title} a Petrus étteremben, Újvidéken. Tekintse meg étlapunkat és árainkat."
   },
   "Bar": {
     "heroAlt": "A Petrus bár belső tere",

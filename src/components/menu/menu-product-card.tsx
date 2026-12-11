@@ -224,7 +224,7 @@ const style = {
         padding: '10px 20px',
         '& > [data-slot="menu-card-copy"]': { margin: '0', minHeight: '0' },
       },
-      '@media (max-width: 640px)': {
+      '@media (max-width: 1199px)': {
         gridTemplateColumns: 'minmax(0, 1fr)',
         minHeight: 'auto',
         padding: '20px 10px',
@@ -235,7 +235,7 @@ const style = {
         },
       },
     },
-    imageSpace: { height: '300px', '@media (max-width: 640px)': { display: 'none' } },
+    imageSpace: { height: '300px', '@media (max-width: 1199px)': { display: 'none' } },
     card: {
       flexDirection: 'column',
       alignItems: 'center',
@@ -248,7 +248,7 @@ const style = {
       border: '1px solid',
       borderColor: 'shell.menuBorder',
       minHeight: '250px',
-      '@media (max-width: 640px)': { margin: '0', minHeight: 'auto', paddingBlock: '25px' },
+      '@media (max-width: 1199px)': { margin: '0', minHeight: 'auto', paddingBlock: '25px' },
     },
     title: {
       width: '100%',

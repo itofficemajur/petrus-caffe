@@ -37,7 +37,8 @@ export async function getContentfulEntries(
   }).toString();
   const response = await fetch(url, {
     headers: { Authorization: `Bearer ${env.CONTENTFUL_DELIVERY_TOKEN}` },
-    cache: 'no-store',
+    cache: 'force-cache',
+    next: { revalidate: 3600 },
     signal: AbortSignal.timeout(15000),
   });
   if (!response.ok) {

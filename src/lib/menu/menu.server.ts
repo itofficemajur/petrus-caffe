@@ -7,7 +7,7 @@ import { getContentfulEntries } from '@/lib/contentful/client';
 import { mapMenu } from './map-menu';
 import type { MenuResult } from './types';
 
-// Deduplicate layout, page and metadata reads within one request; CMS responses are not cached across requests.
+// Deduplicate layout, page and metadata reads within one request; Delivery fetches cache for one hour.
 export const getMenu = cache(async (): Promise<MenuResult> => {
   if (!process.env.CONTENTFUL_SPACE_ID || !process.env.CONTENTFUL_DELIVERY_TOKEN) {
     return { status: 'configuration', groups: [] };

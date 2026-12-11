@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { BreakfastContent } from '@/components/menu/breakfast-content';
 import { MenuView } from '@/components/menu/menu-view';
@@ -14,7 +14,7 @@ import { findMenuPath, resolveMenu } from '@/lib/menu/types';
 
 type Props = { params: Promise<{ locale: string; segments: string[] }> };
 export const dynamicParams = true;
-export const revalidate = 0;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await getPageLocale(params);
@@ -25,10 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: 'Petrus Caffe', robots: { index: false, follow: false } };
   }
   const ids = resolved.trail.map((node) => node.id);
+  const t = await getTranslations({ locale, namespace: 'Menu' });
+  const name = (resolved.node.titles[locale] ?? '').toLocaleLowerCase(locale);
+  const title = name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
 
   return {
-    title: `${resolved.node.titles[locale]} | Petrus Caffe`,
-    description: resolved.node.descriptions[locale],
+    title: t('seoTitle', { title }),
+    description: resolved.node.descriptions[locale]?.trim() || t('seoDescription', { title }),
     robots: {
       index: !resolved.node.noIndex && siteConfig.allowIndexing,
       follow: !resolved.node.noFollow,
