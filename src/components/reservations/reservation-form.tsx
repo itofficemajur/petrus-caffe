@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { LuChevronDown, LuChevronUp } from 'react-icons/lu';
 
 import {
@@ -26,6 +26,7 @@ import {
 import { restaurant } from '@/config/site';
 import content from '@/content/reservations.json';
 import type { Locale } from '@/i18n/routing';
+import { reservationSchema } from '@/lib/reservations/validation';
 
 import { ReservationDatePicker } from './reservation-date-picker';
 import { ReservationTimePicker } from './reservation-time-picker';
@@ -44,17 +45,64 @@ const fieldNames = [
 export function ReservationForm({ locale }: { locale: Locale }) {
   const copy = content[locale];
   const t = useTranslations('Reservations');
-  const [showNotice, setShowNotice] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'accepted' | 'invalid' | 'error'>(
+    'idle',
+  );
+  const submitting = useRef(false);
+  const lastAccepted = useRef<string | null>(null);
+
+  async function submit(event: FormEvent<HTMLElement>) {
+    event.preventDefault();
+    if (submitting.current || !(event.currentTarget instanceof HTMLFormElement)) {
+      return;
+    }
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    const parsed = reservationSchema.safeParse({ ...data, locale });
+    if (!parsed.success) {
+      setStatus('invalid');
+
+      return;
+    }
+    const body = JSON.stringify(parsed.data);
+    if (body === lastAccepted.current) {
+      setStatus('accepted');
+
+      return;
+    }
+    submitting.current = true;
+    setStatus('sending');
+    try {
+      const response = await fetch('/api/reservations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        signal: AbortSignal.timeout(20000),
+      });
+      const result: unknown = await response.json();
+      if (
+        response.ok &&
+        typeof result === 'object' &&
+        result !== null &&
+        'code' in result &&
+        result.code === 'accepted'
+      ) {
+        lastAccepted.current = body;
+        setStatus('accepted');
+      } else {
+        setStatus(response.status === 400 ? 'invalid' : 'error');
+      }
+    } catch {
+      setStatus('error');
+    } finally {
+      submitting.current = false;
+    }
+  }
 
   return (
-    <Box
-      as="form"
-      aria-label={copy.heading}
-      onSubmit={(event) => {
-        event.preventDefault();
-        setShowNotice(true);
-      }}
-    >
+    <Box as="form" aria-label={copy.heading} onSubmit={submit} aria-busy={status === 'sending'}>
+      <Box aria-hidden="true" sx={style.form.honeypot}>
+        <Input name="website" tabIndex={-1} autoComplete="off" aria-label="Website" />
+      </Box>
       <Grid sx={style.form.grid}>
         {copy.fields.map((field, index) => {
           const name = fieldNames[index];
@@ -80,13 +128,20 @@ export function ReservationForm({ locale }: { locale: Locale }) {
                   <NativeSelectField
                     id={id}
                     name={name}
-                    aria-required="true"
+                    aria-required={field.required}
                     sx={style.form.select}
                   >
                     {field.options
                       .filter((option, position) => position === 0 || option !== '-')
                       .map((option, position) => (
-                        <Option key={position} value={position === 0 ? '' : option}>
+                        <Option
+                          key={position}
+                          value={
+                            position === 0
+                              ? ''
+                              : ['no-preference', 'smoking', 'non-smoking'][position - 1]
+                          }
+                        >
                           {option}
                         </Option>
                       ))}
@@ -172,16 +227,21 @@ export function ReservationForm({ locale }: { locale: Locale }) {
             </FieldRoot>
           );
         })}
-        <Button type="submit" sx={style.form.submit}>
-          {copy.submit}
+        <Button type="submit" disabled={status === 'sending'} sx={style.form.submit}>
+          {status === 'sending' ? t('sending') : copy.submit}
         </Button>
       </Grid>
-      {showNotice && (
-        <Text role="status" sx={style.form.notice}>
-          {t('notConnected')}{' '}
-          <Link href={restaurant.phoneHref} sx={style.form.phone}>
-            {restaurant.phone}
-          </Link>
+      {status !== 'idle' && status !== 'sending' && (
+        <Text role={status === 'accepted' ? 'status' : 'alert'} sx={style.form.notice}>
+          {t(status)}
+          {status === 'error' && (
+            <>
+              {' '}
+              <Link href={restaurant.phoneHref} sx={style.form.phone}>
+                {restaurant.phone}
+              </Link>
+            </>
+          )}
         </Text>
       )}
     </Box>
@@ -190,6 +250,7 @@ export function ReservationForm({ locale }: { locale: Locale }) {
 
 const style = {
   form: {
+    honeypot: { display: 'none' },
     grid: {
       display: 'grid',
       gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',

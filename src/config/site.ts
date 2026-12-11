@@ -4,6 +4,11 @@ import { pagePaths } from '@/i18n/pathnames';
 // Replace with validated Contentful siteSettings when the CMS is connected.
 export const restaurant = {
   name: 'Petrus Caffe Gallery Bar',
+  reservations: {
+    sender: 'rezervacije@petruscaffe.com',
+    production: 'rezervacije@petruscaffe.com',
+    stage: 'igorbezanovic@gmail.com',
+  },
   phone: '+381 66 323 424',
   phoneHref: 'tel:+38166323424',
   orderUrl: 'https://order.site/restoran-petrus/en/srb/novi_sad/restaurant/restoran-petrus-sf',

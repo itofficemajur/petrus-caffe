@@ -18,7 +18,7 @@ The contact page has snapshots in `src/content/contact.json`, original sources i
 
 The privacy page preserves all existing language versions in `src/content/privacy.json`, with original HTML in `migration/source/privacy`. Its presentation was redesigned using the Petrus palette, readable sections and stable table-of-contents anchors. Do not invent policy clauses or revision dates.
 
-The homepage retains Ken Burns zoom, 10-second fade transitions and scroll reveals. Slides support manual controls, hover/focus pause, offscreen/hidden-tab suspension and reduced motion. The footer remains visible on mobile as requested by the owner, even though the original site hid it. Reservation actions link to the dedicated localized reservations page. Its eight-field form reproduces the original layout; email or booking submission remains unconnected and reports that no request was sent. The hidden original new-offerings section remains excluded.
+The homepage retains Ken Burns zoom, 10-second fade transitions and scroll reveals. Slides support manual controls, hover/focus pause, offscreen/hidden-tab suspension and reduced motion. The footer remains visible on mobile as requested by the owner, even though the original site hid it. Reservation actions link to the dedicated localized reservations page. Its eight-field form reproduces the original layout; email submission now uses the server-side Brevo integration described in reservation-email.md; reservation confirmation still requires the restaurant. The hidden original new-offerings section remains excluded.
 
 No WordPress JS, PHP, plugin code or arbitrary captured HTML is included in the application. Ignore goods.php and suspicious item/query URLs.
 

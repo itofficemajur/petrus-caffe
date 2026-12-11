@@ -74,7 +74,6 @@
     "fullscreenUnavailable": "Fullscreen is unavailable."
   },
   "Reservations": {
-    "notConnected": "Your request has not been sent because online submission is not available yet. To reserve a table, call",
     "datePlaceholder": "dd/mm/yyyy",
     "timePlaceholder": "HH:mm",
     "chooseDate": "Choose a date",
@@ -91,7 +90,11 @@
     "applyTime": "Set time",
     "invalidTime": "Enter a time in HH:mm format, for example 19:30.",
     "increaseGuests": "Increase guest count",
-    "decreaseGuests": "Decrease guest count"
+    "decreaseGuests": "Decrease guest count",
+    "sending": "Sending…",
+    "accepted": "Your reservation request has been sent. Your booking is valid only after the restaurant confirms it.",
+    "invalid": "Check your details: complete all required fields, select an area and enter a valid date, time, contact details and number of guests.",
+    "error": "We could not confirm that your request was sent. Your details remain in the form. Please call us to check your reservation:"
   },
   "Menu": {
     "navigation": "Menu navigation",

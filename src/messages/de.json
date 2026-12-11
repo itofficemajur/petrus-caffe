@@ -74,7 +74,6 @@
     "fullscreenUnavailable": "Vollbild ist nicht verfügbar."
   },
   "Reservations": {
-    "notConnected": "Ihre Anfrage wurde nicht gesendet, da die Online-Übermittlung noch nicht verfügbar ist. Für eine Reservierung rufen Sie bitte an:",
     "datePlaceholder": "TT.MM.JJJJ",
     "timePlaceholder": "HH:mm",
     "chooseDate": "Datum auswählen",
@@ -91,7 +90,11 @@
     "applyTime": "Uhrzeit bestätigen",
     "invalidTime": "Geben Sie die Uhrzeit im Format HH:mm ein, zum Beispiel 19:30.",
     "increaseGuests": "Personenzahl erhöhen",
-    "decreaseGuests": "Personenzahl verringern"
+    "decreaseGuests": "Personenzahl verringern",
+    "sending": "Wird gesendet…",
+    "accepted": "Ihre Reservierungsanfrage wurde gesendet. Die Reservierung gilt erst nach Bestätigung durch das Restaurant.",
+    "invalid": "Prüfen Sie Ihre Angaben: Füllen Sie alle Pflichtfelder aus, wählen Sie einen Bereich und geben Sie ein gültiges Datum, eine Uhrzeit, Kontaktdaten und die Gästezahl ein.",
+    "error": "Der Versand Ihrer Anfrage konnte nicht bestätigt werden. Ihre Angaben bleiben im Formular erhalten. Bitte rufen Sie uns an, um Ihre Reservierung zu prüfen:"
   },
   "Menu": {
     "navigation": "Speisekartennavigation",

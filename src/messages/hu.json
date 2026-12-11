@@ -74,7 +74,6 @@
     "fullscreenUnavailable": "A teljes képernyős mód nem érhető el."
   },
   "Reservations": {
-    "notConnected": "A kérést nem küldtük el, mert az online beküldés még nem érhető el. Asztalfoglaláshoz hívja a következő számot:",
     "datePlaceholder": "yyyy. mm. dd.",
     "timePlaceholder": "HH:mm",
     "chooseDate": "Válasszon dátumot",
@@ -91,7 +90,11 @@
     "applyTime": "Időpont beállítása",
     "invalidTime": "Adja meg az időt HH:mm formátumban, például 19:30.",
     "increaseGuests": "Vendégek számának növelése",
-    "decreaseGuests": "Vendégek számának csökkentése"
+    "decreaseGuests": "Vendégek számának csökkentése",
+    "sending": "Küldés…",
+    "accepted": "Az asztalfoglalási kérelmet elküldtük. A foglalás csak az étterem visszaigazolása után érvényes.",
+    "invalid": "Ellenőrizze az adatokat: töltsön ki minden kötelező mezőt, válasszon zónát, és adjon meg érvényes dátumot, időpontot, elérhetőséget és létszámot.",
+    "error": "A kérelem elküldését nem tudtuk megerősíteni. Az adatok az űrlapon maradtak. A foglalás ellenőrzéséhez hívjon minket:"
   },
   "Menu": {
     "navigation": "Étlap navigáció",

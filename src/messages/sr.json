@@ -74,7 +74,6 @@
     "fullscreenUnavailable": "Prikaz preko celog ekrana nije dostupan."
   },
   "Reservations": {
-    "notConnected": "Zahtev nije poslat jer onlajn slanje još nije dostupno. Za rezervaciju pozovite",
     "datePlaceholder": "dd. mm. yyyy.",
     "timePlaceholder": "HH:mm",
     "chooseDate": "Izaberite datum",
@@ -91,7 +90,11 @@
     "applyTime": "Potvrdi vreme",
     "invalidTime": "Unesite vreme u formatu HH:mm, na primer 19:30.",
     "increaseGuests": "Povećaj broj osoba",
-    "decreaseGuests": "Smanji broj osoba"
+    "decreaseGuests": "Smanji broj osoba",
+    "sending": "Slanje…",
+    "accepted": "Zahtev za rezervaciju je poslat. Rezervacija važi tek kada je restoran potvrdi.",
+    "invalid": "Proverite podatke: popunite sva obavezna polja, izaberite zonu i unesite ispravan datum, vreme, kontakt i broj osoba.",
+    "error": "Slanje zahteva nije potvrđeno. Podaci su sačuvani u formi. Za proveru rezervacije pozovite nas:"
   },
   "Menu": {
     "navigation": "Navigacija jelovnika",
