@@ -32,6 +32,7 @@ export function ReservationsPage({ locale }: { locale: Locale }) {
                 width={26}
                 height={30}
                 alt=""
+                loading="eager"
                 unoptimized
               />
             </Box>

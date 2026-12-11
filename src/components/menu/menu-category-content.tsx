@@ -1,22 +1,10 @@
-'use client';
-
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
-import { LuGrid3X3, LuPanelsTopLeft } from 'react-icons/lu';
 
-import {
-  Box,
-  Flex,
-  Heading,
-  Icon,
-  IconButton,
-  Link,
-  type SystemStyleObject,
-  Text,
-} from '@/components/ui/chakra';
+import { Box, Heading, Link, type SystemStyleObject, Text } from '@/components/ui/chakra';
 import { menuCategoryLayout, menuListProductIds } from '@/content/menu-layout';
 import { Link as LocaleLink } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
+import { getProductPresentation } from '@/lib/menu/product-presentation';
 import type { MenuNode } from '@/lib/menu/types';
 
 import { MenuDivider } from './menu-divider';
@@ -32,9 +20,8 @@ export function MenuCategoryContent({
   locale: Locale;
   segments: string[];
 }) {
-  const t = useTranslations('Menu');
   const presentation = menuCategoryLayout[node.id];
-  const [grid, setGrid] = useState(false);
+  const priorityImageId = findFirstFeaturedImageId(node, locale);
 
   return (
     <Box
@@ -49,67 +36,78 @@ export function MenuCategoryContent({
         <Text sx={style.page.description}>{node.descriptions[locale]}</Text>
       )}
       <MenuDivider flush />
-      {presentation?.viewSwitch && (
-        <Flex sx={style.page.toolbar} role="group" aria-label={t('view')}>
-          <IconButton
-            type="button"
-            sx={style.page.viewButton}
-            aria-label={t('listView')}
-            aria-pressed={!grid}
-            onClick={() => setGrid(false)}
-          >
-            <Icon asChild>
-              <LuPanelsTopLeft />
-            </Icon>
-          </IconButton>
-          <IconButton
-            type="button"
-            sx={style.page.viewButton}
-            aria-label={t('gridView')}
-            aria-pressed={grid}
-            onClick={() => setGrid(true)}
-          >
-            <Icon asChild>
-              <LuGrid3X3 />
-            </Icon>
-          </IconButton>
-        </Flex>
-      )}
-      <MenuCategoryItems node={node} locale={locale} segments={segments} grid={grid} />
+      <MenuCategoryItems
+        node={node}
+        locale={locale}
+        segments={segments}
+        priorityImageId={priorityImageId}
+      />
     </Box>
   );
+}
+
+function findFirstFeaturedImageId(node: MenuNode, locale: Locale): string | undefined {
+  const presentation = menuCategoryLayout[node.id];
+  const variant = presentation?.variant || 'feature';
+  const items = node.items.filter((item) => item.slugs[locale] && item.titles[locale]);
+
+  if (node.id === '7KjhmXYwW8AIzLxorBQBvv' && node.image) {
+    const sharedPhotoItems = items
+      .slice(0, 4)
+      .filter((item) => getProductPresentation(item, variant) === 'feature');
+    if (sharedPhotoItems.length > 0) {
+      return node.id;
+    }
+  }
+
+  for (const item of items) {
+    if (item.kind === 'category') {
+      const nested = findFirstFeaturedImageId(item, locale);
+      if (nested) {
+        return nested;
+      }
+      continue;
+    }
+    const itemVariant = menuListProductIds.has(item.id) ? 'list' : variant;
+    if (item.image && getProductPresentation(item, itemVariant) === 'feature') {
+      return item.id;
+    }
+  }
+
+  return undefined;
 }
 
 function MenuCategoryItems({
   node,
   locale,
   segments,
-  grid = false,
   depth = 0,
+  priorityImageId,
 }: {
   node: MenuNode;
   locale: Locale;
   segments: string[];
-  grid?: boolean;
   depth?: number;
+  priorityImageId?: string;
 }) {
   const t = useTranslations('Menu');
-  const variant = menuCategoryLayout[node.id]?.variant || 'feature';
+  const presentation = menuCategoryLayout[node.id];
+  const variant = presentation?.variant || 'feature';
   const items = node.items.filter((item) => item.slugs[locale] && item.titles[locale]);
-  const sharedPhotoItems = node.id === '7KjhmXYwW8AIzLxorBQBvv' ? items.slice(0, 4) : [];
+  const sharedPhotoItems =
+    node.id === '7KjhmXYwW8AIzLxorBQBvv'
+      ? items.slice(0, 4).filter((item) => getProductPresentation(item, variant) === 'feature')
+      : [];
   const featuredItems = items.filter(
     (item) =>
       item.kind === 'product' &&
-      (item.menuPresentation
-        ? item.menuPresentation !== 'list' && Boolean(item.image)
-        : item.image || (variant === 'feature' && !menuListProductIds.has(item.id))),
+      Boolean(item.image) &&
+      getProductPresentation(item, menuListProductIds.has(item.id) ? 'list' : variant) ===
+        'feature',
   );
 
   return (
-    <Box
-      sx={variant === 'list' ? style.page.priceList : style.page.items}
-      data-menu-view={grid ? 'grid' : 'list'}
-    >
+    <Box sx={variant === 'list' ? style.page.priceList : undefined}>
       {items.length === 0 && <Text sx={style.page.empty}>{t('empty')}</Text>}
       {items.map((item) => {
         if (sharedPhotoItems.some((shared) => shared.id === item.id)) {
@@ -120,7 +118,11 @@ function MenuCategoryItems({
           return (
             <Box key="shared-pancakes" sx={style.page.pancakes}>
               {node.image && (
-                <MenuProductImage image={node.image} title={node.titles[locale] || ''} />
+                <MenuProductImage
+                  image={node.image}
+                  title={node.titles[locale] || ''}
+                  priority={priorityImageId === node.id}
+                />
               )}
               <Box sx={style.page.pancakeCards}>
                 {sharedPhotoItems.map((dish) => (
@@ -153,24 +155,43 @@ function MenuCategoryItems({
                 id={`menu-group-${item.id}`}
                 sx={style.page.groupTitle}
               >
-                <Link asChild sx={style.page.groupLink}>
-                  <LocaleLink
-                    href={{ pathname: '/menu/[...segments]', params: { segments: path } }}
-                  >
-                    {item.titles[locale]}
-                  </LocaleLink>
-                </Link>
+                {presentation?.inlineCategories ? (
+                  item.titles[locale]
+                ) : (
+                  <Link asChild sx={style.page.groupLink}>
+                    <LocaleLink
+                      href={{ pathname: '/menu/[...segments]', params: { segments: path } }}
+                    >
+                      {item.titles[locale]}
+                    </LocaleLink>
+                  </Link>
+                )}
               </Heading>
               {item.descriptions[locale] && (
                 <Text sx={style.page.description}>{item.descriptions[locale]}</Text>
               )}
               <MenuDivider flush />
-              <MenuCategoryItems node={item} locale={locale} segments={path} depth={depth + 1} />
+              <MenuCategoryItems
+                node={item}
+                locale={locale}
+                segments={path}
+                depth={depth + 1}
+                priorityImageId={priorityImageId}
+              />
+              {presentation?.inlineCategories && <MenuDivider flush />}
             </Box>
           );
         }
         const itemVariant = menuListProductIds.has(item.id) ? 'list' : variant;
-        const imageFirst = featuredItems.findIndex((feature) => feature.id === item.id) % 2 === 0;
+        const sectionStart = presentation?.inlineCategories
+          ? items
+              .slice(0, items.indexOf(item))
+              .findLastIndex((candidate) => candidate.kind === 'category')
+          : -1;
+        const sectionFeatures = featuredItems.filter(
+          (feature) => items.indexOf(feature) > sectionStart,
+        );
+        const imageFirst = sectionFeatures.findIndex((feature) => feature.id === item.id) % 2 === 0;
 
         return (
           <MenuProductCard
@@ -181,6 +202,7 @@ function MenuCategoryItems({
             variant={itemVariant}
             imageFirst={imageFirst}
             headingLevel={depth === 0 ? 'h2' : 'h3'}
+            priority={priorityImageId === item.id}
           />
         );
       })}
@@ -209,30 +231,6 @@ const style = {
       whiteSpace: 'pre-line',
       '@media (max-width: 640px)': { paddingInline: '10px' },
     },
-    items: {
-      '&[data-menu-view="grid"]': {
-        display: 'grid',
-        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-        padding: '20px',
-        gap: '20px',
-        '& > article': {
-          display: 'flex',
-          flexDirection: 'column',
-          padding: '0',
-          minHeight: '0',
-          '& > button': { width: '100%', height: '220px' },
-          '& > [data-placeholder]': { display: 'none' },
-          '& > [data-slot="menu-card-copy"]': {
-            width: '100%',
-            flex: '1',
-            margin: '0',
-            minHeight: '0',
-          },
-        },
-        '@media (max-width: 1024px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
-        '@media (max-width: 640px)': { gridTemplateColumns: 'minmax(0, 1fr)' },
-      },
-    },
     pancakes: {
       display: 'grid',
       gridTemplateColumns: '1fr 1fr',
@@ -245,24 +243,12 @@ const style = {
       gridTemplateColumns: '1fr 1fr',
       '@media (max-width: 900px)': { gridTemplateColumns: '1fr' },
     },
-    priceList: { padding: '30px 11% 0', '@media (max-width: 640px)': { padding: '30px 20px 0' } },
-    toolbar: {
-      justifyContent: 'flex-end',
-      alignItems: 'center',
-      gap: '28px',
-      padding: '12px 20px 22px',
-    },
-    viewButton: {
-      display: 'inline-flex',
-      width: '44px',
-      height: '44px',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontSize: '22px',
-      color: 'shell.gold',
-      opacity: '0.65',
-      '&[aria-pressed="true"]': { opacity: '1' },
-      _hover: { color: 'shell.hover' },
+    priceList: {
+      width: '79.333333%',
+      marginLeft: '10%',
+      padding: '30px 10px 0',
+      '& > article:last-child': { marginBottom: '0' },
+      '@media (max-width: 640px)': { width: '100%', marginLeft: '0', padding: '30px 20px 0' },
     },
     group: { marginBottom: '30px' },
     groupTitle: {

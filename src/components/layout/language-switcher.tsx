@@ -20,14 +20,26 @@ const languages: { locale: Locale; flag: string }[] = [
   { locale: 'ru', flag: 'ru_RU' },
   { locale: 'sr', flag: 'sr_RS' },
 ];
-export function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
+export function LanguageSwitcher({
+  onNavigate,
+  desktop = false,
+}: {
+  onNavigate?: () => void;
+  desktop?: boolean;
+}) {
   return (
     <Suspense fallback={null}>
-      <LanguageSwitcherContent onNavigate={onNavigate} />
+      <LanguageSwitcherContent onNavigate={onNavigate} desktop={desktop} />
     </Suspense>
   );
 }
-function LanguageSwitcherContent({ onNavigate }: { onNavigate?: () => void }) {
+function LanguageSwitcherContent({
+  onNavigate,
+  desktop,
+}: {
+  onNavigate?: () => void;
+  desktop: boolean;
+}) {
   const current = useLocale() as Locale;
   const menu = useMenu();
   const currentPath = usePathname();
@@ -53,7 +65,11 @@ function LanguageSwitcherContent({ onNavigate }: { onNavigate?: () => void }) {
   const t = useTranslations('Shell');
 
   return (
-    <Flex as="nav" sx={style.languages.root} aria-label={t('languages')}>
+    <Flex
+      as="nav"
+      sx={desktop ? style.languages.desktop : style.languages.root}
+      aria-label={t('languages')}
+    >
       {languages.map(({ locale, flag }) => (
         <Link key={locale} asChild sx={style.languages.link}>
           <LocaleLink
@@ -100,6 +116,14 @@ function LanguageSwitcherContent({ onNavigate }: { onNavigate?: () => void }) {
 
 const style = {
   languages: {
+    desktop: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '10px',
+      width: '100%',
+      '& > a': { flex: '1', minWidth: '0' },
+    },
     root: {
       display: 'flex',
       alignItems: 'center',

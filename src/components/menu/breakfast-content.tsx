@@ -2,8 +2,9 @@ import { Box, Flex, Grid, Heading, type SystemStyleObject, Text } from '@/compon
 import copy from '@/content/breakfast.json';
 import { breakfastLayout, eggDishId } from '@/content/breakfast-layout';
 import type { Locale } from '@/i18n/routing';
+import { getProductPresentation } from '@/lib/menu/product-presentation';
 import type { MenuNode } from '@/lib/menu/types';
-import { barSerif } from '@/theme/bar-font';
+import { menuSerif } from '@/theme/menu-font';
 
 import { MenuDivider as Divider } from './menu-divider';
 import { MenuProductCard } from './menu-product-card';
@@ -22,6 +23,13 @@ export async function BreakfastContent({
     (item) => item.id !== eggDishId && item.titles[locale] && item.slugs[locale],
   );
 
+  const featuredItems = items.filter(
+    (item) =>
+      Boolean(item.image) &&
+      getProductPresentation(item, breakfastLayout[item.id]?.featured ? 'feature' : 'list') ===
+        'feature',
+  );
+
   function dish(item: MenuNode) {
     const presentation = breakfastLayout[item.id];
 
@@ -32,14 +40,39 @@ export async function BreakfastContent({
         locale={locale}
         segments={segments}
         variant={presentation?.featured ? 'feature' : 'list'}
-        imageFirst={presentation?.imageFirst !== false}
+        imageFirst={featuredItems.findIndex((feature) => feature.id === item.id) % 2 === 0}
         headingLevel="h3"
+        priority={featuredItems[0]?.id === item.id}
       />
     );
   }
 
+  function renderDishes(
+    sectionItems: MenuNode[],
+    listStyle: SystemStyleObject = style.page.priceList,
+  ) {
+    const groups: { list: boolean; items: MenuNode[] }[] = [];
+    for (const item of sectionItems) {
+      const list =
+        getProductPresentation(item, breakfastLayout[item.id]?.featured ? 'feature' : 'list') ===
+        'list';
+      const previous = groups.at(-1);
+      if (previous && previous.list === list) {
+        previous.items.push(item);
+      } else {
+        groups.push({ list, items: [item] });
+      }
+    }
+
+    return groups.map((group) => (
+      <Box key={group.items[0].id} sx={group.list ? listStyle : style.page.dishes}>
+        {group.items.map(dish)}
+      </Box>
+    ));
+  }
+
   return (
-    <Box sx={style.page.root} className={barSerif.variable} data-component="breakfast-page">
+    <Box sx={style.page.root} className={menuSerif.variable} data-component="breakfast-page">
       <Box sx={style.page.intro}>
         <Heading as="h1" sx={style.section.title}>
           {node.titles[locale]}
@@ -72,28 +105,29 @@ export async function BreakfastContent({
           ))}
         </Grid>
       </Box>
-      <Box sx={style.page.dishes}>
-        {items
-          .filter((item) => (breakfastLayout[item.id]?.section || 'breakfast') === 'breakfast')
-          .map(dish)}
-      </Box>
+      {renderDishes(
+        items.filter((item) => (breakfastLayout[item.id]?.section || 'breakfast') === 'breakfast'),
+      )}
       {(['sandwiches', 'sweet'] as const).map((section) => {
         const sectionItems = items.filter((item) => breakfastLayout[item.id]?.section === section);
 
         return (
           sectionItems.length > 0 && (
             <Box as="section" key={section} aria-labelledby={`breakfast-${section}`}>
-              <Divider />
-              <Box sx={style.section.heading}>
-                <Heading as="h2" id={`breakfast-${section}`} sx={style.section.title}>
-                  {data[section].title}
-                </Heading>
-                <Text sx={style.section.notice}>{data[section].notice}</Text>
+              <Box sx={style.section.intro}>
+                <Divider section />
+                <Box sx={style.section.heading}>
+                  <Heading as="h2" id={`breakfast-${section}`} sx={style.section.title}>
+                    {data[section].title}
+                  </Heading>
+                </Box>
+                <Text sx={style.section.sectionNotice}>{data[section].notice}</Text>
+                <Divider section />
               </Box>
-              <Divider />
-              <Box sx={section === 'sandwiches' ? style.section.sandwiches : style.page.dishes}>
-                {sectionItems.map(dish)}
-              </Box>
+              {renderDishes(
+                sectionItems,
+                section === 'sandwiches' ? style.section.sandwiches : style.page.priceList,
+              )}
             </Box>
           )
         );
@@ -105,7 +139,7 @@ export async function BreakfastContent({
 const style = {
   page: {
     root: {
-      fontFamily: 'var(--font-petrus-bar-serif), Georgia, serif',
+      fontFamily: 'var(--font-petrus-menu-serif), Georgia, serif',
       paddingBottom: '30px',
       '& h1, & h2, & h3, & h4': { fontFamily: 'inherit' },
       '@media (max-width: 1199px)': { padding: '20px 20px 30px' },
@@ -113,6 +147,7 @@ const style = {
     },
     intro: { padding: '20px 20px 0 50px', '@media (max-width: 1199px)': { padding: '20px 0 0' } },
     dishes: { padding: '0 10px' },
+    priceList: { padding: '32px', '& > article:last-child': { marginBottom: '0' } },
   },
   section: {
     title: {
@@ -130,12 +165,21 @@ const style = {
       color: 'shell.gold',
       marginTop: '6px',
     },
-    heading: {
-      padding: '20px 38px 0',
-      marginBlock: '20px',
-      '@media (max-width: 640px)': { paddingInline: '10px' },
+    intro: { display: 'flex', flexDirection: 'column', gap: '20px', padding: '10px' },
+    heading: { padding: '20px 0 0 28px', '@media (max-width: 640px)': { paddingLeft: '0' } },
+    sectionNotice: {
+      fontSize: '18px',
+      lineHeight: '27px',
+      fontStyle: 'italic',
+      color: 'shell.gold',
+      padding: '5px 0 14.4px 28px',
+      '@media (max-width: 640px)': { paddingLeft: '0' },
     },
-    sandwiches: { padding: '32px 42px', '@media (max-width: 640px)': { padding: '32px' } },
+    sandwiches: {
+      padding: '42px',
+      '& > article:last-child': { marginBottom: '0' },
+      '@media (max-width: 640px)': { padding: '32px' },
+    },
   },
   eggs: {
     root: { padding: '10px 30px 40px', '@media (max-width: 640px)': { padding: '10px 10px 30px' } },

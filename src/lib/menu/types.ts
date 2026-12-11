@@ -8,6 +8,7 @@ export type MenuNode = {
   descriptions: Partial<Record<Locale, string>>;
   price?: number;
   priceAlternative?: number;
+  showImage?: boolean;
   menuPresentation?: 'feature' | 'list' | 'notice';
   available?: boolean;
   noIndex?: boolean;

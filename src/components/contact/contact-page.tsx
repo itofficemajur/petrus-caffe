@@ -34,6 +34,7 @@ export async function ContactPage({ locale }: { locale: Locale }) {
             fill
             sizes="100vw"
             preload
+            fetchPriority="high"
           />
         </Box>
         <Link href="#contact-details" sx={style.hero.scroll} aria-label={t('scrollToContact')}>

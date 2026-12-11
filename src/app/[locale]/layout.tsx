@@ -7,6 +7,7 @@ import { BarProvider } from '@/components/bar/bar-provider';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { MenuProvider } from '@/components/menu/menu-provider';
+import { CatalogImagePreloader } from '@/components/shared/catalog-image-preloader';
 import { Box, type SystemStyleObject } from '@/components/ui/chakra';
 import { Provider } from '@/components/ui/provider';
 import { siteIcons } from '@/config/icons';
@@ -48,6 +49,7 @@ export default async function LocaleLayout({
           <Provider>
             <MenuProvider value={menu}>
               <BarProvider value={bar}>
+                <CatalogImagePreloader />
                 <Header />
                 <Box as="main" id="main-content" tabIndex={-1} sx={style.layout.main}>
                   {children}

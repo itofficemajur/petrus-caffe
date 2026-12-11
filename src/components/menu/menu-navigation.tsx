@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { Suspense, useId, useState } from 'react';
-import { LuChevronDown, LuChevronUp } from 'react-icons/lu';
+import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 
 import {
   Box,
@@ -13,6 +13,7 @@ import {
   type SystemStyleObject,
   Text,
 } from '@/components/ui/chakra';
+import { menuCategoryLayout } from '@/content/menu-layout';
 import { Link as LocaleLink } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import type { MenuNode } from '@/lib/menu/types';
@@ -69,7 +70,15 @@ function CategoryItem({
     setExpanded(null);
   }
   const open = expanded ?? active;
-  const children = node.items.filter((item) => item.kind === 'category');
+  const children = menuCategoryLayout[node.id]?.inlineCategories
+    ? []
+    : node.items.filter((item) => item.kind === 'category');
+  const accordionOnly = node.id === '3l53VNTZbLxu2CUguwMXn7' || node.slugs.sr === 'deserti';
+  const title = node.titles[locale];
+  const navigationTitle =
+    locale === 'sr' && /^burgeri i klub$/i.test(title ?? '')
+      ? title?.replace(/ i /i, ' & ')
+      : title;
   if (!node.slugs[locale] || !node.titles[locale]) {
     return null;
   }
@@ -77,26 +86,42 @@ function CategoryItem({
   return (
     <Box sx={style.navigation.item} data-active={active || undefined}>
       <Flex sx={style.navigation.row}>
-        <Link asChild sx={style.navigation.link} data-active={active || undefined}>
-          <LocaleLink
-            href={{ pathname: '/menu/[...segments]', params: { segments } }}
-            aria-current={pathname === path ? 'page' : undefined}
-            onClick={onNavigate}
-          >
-            {node.titles[locale]}
-          </LocaleLink>
-        </Link>
-        {children.length > 0 && (
+        {accordionOnly ? (
           <Button
             type="button"
-            sx={style.navigation.toggle}
-            aria-label={t('toggle', { title: node.titles[locale] })}
+            sx={style.navigation.groupTrigger}
             data-active={active || undefined}
             aria-expanded={open}
             aria-controls={id}
             onClick={() => setExpanded(!open)}
           >
-            <Icon asChild>{open ? <LuChevronUp /> : <LuChevronDown />}</Icon>
+            {navigationTitle}
+            <Icon sx={style.navigation.groupIcon} aria-hidden="true" asChild>
+              {open ? <FaChevronUp /> : <FaChevronDown />}
+            </Icon>
+          </Button>
+        ) : (
+          <Link asChild sx={style.navigation.link} data-active={active || undefined}>
+            <LocaleLink
+              href={{ pathname: '/menu/[...segments]', params: { segments } }}
+              aria-current={pathname === path ? 'page' : undefined}
+              onClick={onNavigate}
+            >
+              {navigationTitle}
+            </LocaleLink>
+          </Link>
+        )}
+        {children.length > 0 && !accordionOnly && (
+          <Button
+            type="button"
+            sx={style.navigation.toggle}
+            aria-label={t('toggle', { title: navigationTitle ?? '' })}
+            data-active={active || undefined}
+            aria-expanded={open}
+            aria-controls={id}
+            onClick={() => setExpanded(!open)}
+          >
+            <Icon asChild>{open ? <FaChevronUp /> : <FaChevronDown />}</Icon>
           </Button>
         )}
       </Flex>
@@ -113,19 +138,45 @@ function CategoryItem({
 
 const style = {
   navigation: {
-    root: { width: '100%', fontFamily: 'heading', textAlign: 'center' },
+    root: {
+      width: '100%',
+      fontFamily: 'var(--font-petrus-menu-serif), var(--font-petrus-serif), Georgia, serif',
+      textAlign: 'center',
+    },
     item: { width: '100%' },
     row: { alignItems: 'center', position: 'relative' },
     link: {
       flex: '1',
       minWidth: '0',
-      padding: '5px 32px',
+      padding: '8px',
       fontSize: '16px',
-      lineHeight: '22px',
+      fontWeight: '400',
+      lineHeight: '16px',
       textTransform: 'uppercase',
       overflowWrap: 'anywhere',
       '&[data-active]': { color: 'shell.gold' },
       _hover: { color: 'shell.gold' },
+    },
+    groupTrigger: {
+      width: '100%',
+      position: 'relative',
+      padding: '6px 8px 6px 20px',
+      minHeight: '28px',
+      fontFamily: 'inherit',
+      fontSize: '16px',
+      lineHeight: '16px',
+      fontWeight: '400',
+      textTransform: 'uppercase',
+      color: 'inherit',
+      '&[data-active]': { color: 'shell.gold' },
+      _hover: { color: 'shell.gold' },
+    },
+    groupIcon: {
+      position: 'absolute',
+      right: '9px',
+      top: '50%',
+      boxSize: '12px',
+      transform: 'translateY(-50%)',
     },
     toggle: {
       position: 'absolute',
@@ -135,8 +186,12 @@ const style = {
       minWidth: '44px',
       minHeight: '44px',
       color: 'shell.text',
+      '& svg': { width: '12px', height: '12px' },
       '&[data-active]': { color: 'shell.gold' },
     },
-    children: { paddingBlock: '4px', '& a': { fontSize: '14px' } },
+    children: {
+      paddingBlock: '2px',
+      '& a': { fontSize: '14px', lineHeight: '14px', padding: '7px 8px' },
+    },
   },
 } satisfies Record<string, Record<string, SystemStyleObject>>;

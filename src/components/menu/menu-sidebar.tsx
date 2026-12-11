@@ -30,7 +30,15 @@ function SidebarDivider() {
   return (
     <Flex sx={style.sidebar.divider} aria-hidden="true">
       <Box sx={style.sidebar.line} />
-      <Image src="/images/home/petrus-ornament.svg" alt="" width={18} height={18} />
+      <Box asChild sx={style.sidebar.ornament}>
+        <Image
+          src="/images/menu/sidebar-ornament.svg"
+          alt=""
+          width={18}
+          height={18}
+          loading="eager"
+        />
+      </Box>
       <Box sx={style.sidebar.line} />
     </Flex>
   );
@@ -41,9 +49,9 @@ const style = {
     root: {
       position: 'sticky',
       top: '90px',
-      padding: '28px 10px 36px',
+      padding: '30px 10px 0',
       textAlign: 'center',
-      fontFamily: 'var(--font-petrus-bar-serif), var(--font-petrus-serif), Georgia, serif',
+      fontFamily: 'var(--font-petrus-menu-serif), var(--font-petrus-serif), Georgia, serif',
     },
     title: {
       fontSize: '30px',
@@ -53,13 +61,16 @@ const style = {
       textTransform: 'uppercase',
       color: 'shell.gold',
     },
-    divider: { alignItems: 'center', gap: '8px', paddingBlock: '8px' },
+    divider: { alignItems: 'center', gap: '8px', paddingBlock: '5px' },
+    ornament: { width: '18px', height: '18px', objectFit: 'contain', flexShrink: '0' },
     line: { flex: '1', height: '1px', background: 'shell.gold' },
     order: {
       display: 'block',
       fontSize: '16px',
+      lineHeight: '16px',
+      fontWeight: '400',
       textTransform: 'uppercase',
-      padding: '4px 8px',
+      padding: '8px',
       _hover: { color: 'shell.gold' },
     },
   },

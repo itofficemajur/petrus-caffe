@@ -1,5 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
+
 import { chromium } from '@playwright/test';
+
 const directory = 'migration/menu-sync/screenshots';
 await mkdir(directory, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });

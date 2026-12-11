@@ -57,7 +57,14 @@ export async function Homepage({ locale }: { locale: Locale }) {
           </Heading>
         </VisuallyHidden>
         <Box asChild sx={style.hero.image}>
-          <Image src={homeMedia.hero} alt={t('heroAlt')} fill sizes="100vw" preload />
+          <Image
+            src={homeMedia.hero}
+            alt={t('heroAlt')}
+            fill
+            sizes="100vw"
+            preload
+            fetchPriority="high"
+          />
         </Box>
         <Box asChild sx={style.hero.emblem}>
           <Image
@@ -65,6 +72,7 @@ export async function Homepage({ locale }: { locale: Locale }) {
             alt=""
             width={400}
             height={400}
+            loading="eager"
             unoptimized
             aria-hidden="true"
           />

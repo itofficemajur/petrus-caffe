@@ -196,7 +196,7 @@ function BarSection({
               alt={title}
               width={node.image.width}
               height={node.image.height}
-              loading="lazy"
+              loading="eager"
               sizes="(max-width: 767px) 90vw, 500px"
             />
           </Box>
@@ -264,7 +264,7 @@ function BarSection({
             alt={title}
             width={node.image.width}
             height={node.image.height}
-            loading="lazy"
+            loading="eager"
             sizes="(max-width: 767px) 100vw, 1200px"
           />
         </Box>
@@ -279,7 +279,13 @@ function BarSection({
       {depth === 0 && (
         <Flex sx={style.divider.separator} aria-hidden="true">
           <Box sx={style.divider.goldLine} />
-          <Image src="/images/home/petrus-ornament.svg" alt="" width={50} height={50} />
+          <Image
+            src="/images/home/petrus-ornament.svg"
+            alt=""
+            width={50}
+            height={50}
+            loading="eager"
+          />
           <Box sx={style.divider.goldLine} />
         </Flex>
       )}

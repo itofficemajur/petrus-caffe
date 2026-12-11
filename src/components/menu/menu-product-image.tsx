@@ -16,20 +16,29 @@ import {
   type SystemStyleObject,
   VisuallyHidden,
 } from '@/components/ui/chakra';
+import { warmImage } from '@/lib/media/preload-images';
 import type { MenuNode } from '@/lib/menu/types';
 
 export function MenuProductImage({
   image,
   title,
+  priority = false,
 }: {
   image: NonNullable<MenuNode['image']>;
   title: string;
+  priority?: boolean;
 }) {
   const t = useTranslations('Menu');
   const [open, setOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
+  const warmLightbox = () => {
+    void warmImage(
+      { src: image.url, width: image.width, height: image.height, sizes: '95vw' },
+      'auto',
+    );
+  };
 
   return (
     <>
@@ -39,6 +48,8 @@ export function MenuProductImage({
         sx={style.photo.trigger}
         aria-label={t('openPhoto', { title })}
         onClick={() => setOpen(true)}
+        onPointerEnter={warmLightbox}
+        onFocus={warmLightbox}
         data-component="menu-product-image"
         data-slot="menu-image"
       >
@@ -48,6 +59,8 @@ export function MenuProductImage({
             alt={title || image.alt}
             width={image.width}
             height={image.height}
+            loading="eager"
+            fetchPriority={priority ? 'high' : undefined}
             sizes="(max-width: 640px) 90vw, (max-width: 1199px) 43vw, 34vw"
           />
         </Box>
@@ -102,6 +115,7 @@ export function MenuProductImage({
                     alt={title || image.alt}
                     width={image.width}
                     height={image.height}
+                    loading="eager"
                     sizes="95vw"
                   />
                 </Box>

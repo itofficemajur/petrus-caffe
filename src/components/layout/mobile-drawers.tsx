@@ -60,6 +60,7 @@ export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
                 src={`/images/home/Petrus-mobile-${isFood ? 'jelovnik' : 'meni'}.png`}
                 width={isFood ? 188 : 189}
                 height={263}
+                loading="eager"
                 alt=""
                 aria-hidden="true"
               />

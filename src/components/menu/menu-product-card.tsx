@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/chakra';
 import { Link as LocaleLink } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
+import { getProductPresentation } from '@/lib/menu/product-presentation';
 import type { MenuNode } from '@/lib/menu/types';
 
 import { MenuDivider } from './menu-divider';
@@ -24,6 +25,7 @@ export function MenuProductCard({
   imageFirst = true,
   headingLevel = 'h2',
   compact = false,
+  priority = false,
 }: {
   item: MenuNode;
   locale: Locale;
@@ -32,9 +34,11 @@ export function MenuProductCard({
   imageFirst?: boolean;
   headingLevel?: 'h2' | 'h3';
   compact?: boolean;
+  priority?: boolean;
 }) {
   const t = useTranslations('Menu');
-  const featured = (item.menuPresentation || variant) !== 'list';
+  const presentation = getProductPresentation(item, variant);
+  const featured = presentation !== 'list';
   const compactLayout = compact || Boolean(item.menuPresentation && !item.image);
   const title = item.titles[locale];
   const parts =
@@ -48,7 +52,7 @@ export function MenuProductCard({
   const price = item.price !== undefined && (
     <Text sx={featured ? style.feature.price : style.dish.price}>
       {item.priceAlternative !== undefined && (
-        <Text as="span" sx={style.dish.amount}>
+        <Text as="span" sx={featured ? style.dish.amount : style.dish.listAmount}>
           {new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(item.price!)} /{' '}
         </Text>
       )}
@@ -63,7 +67,17 @@ export function MenuProductCard({
         <Text
           as="span"
           key={`${index}-${part.type}`}
-          sx={part.type === 'currency' ? style.dish.currency : style.dish.amount}
+          sx={
+            part.type === 'literal' && !featured
+              ? style.dish.listSpacing
+              : part.type === 'currency'
+                ? featured
+                  ? style.dish.currency
+                  : style.dish.listCurrency
+                : featured
+                  ? style.dish.amount
+                  : style.dish.listAmount
+          }
         >
           {part.value}
         </Text>
@@ -93,18 +107,32 @@ export function MenuProductCard({
     <Text sx={style.dish.unavailable}>{t('unavailable')}</Text>
   );
 
-  if (item.menuPresentation === 'notice' && !item.image) {
+  if (presentation === 'notice' && !item.image) {
     return (
-      <Box as="article" sx={style.feature.notice} data-component="menu-notice">
-        {heading}
-        {description}
+      <Box as="article" data-component="menu-notice">
+        <Box sx={style.notice.content}>
+          <Heading as={headingLevel} sx={style.notice.title}>
+            {title}
+          </Heading>
+          {item.descriptions[locale]?.split(/\n\s*\n/).map((paragraph, index) => (
+            <Text key={index} sx={index === 0 ? style.notice.lead : style.notice.details}>
+              {paragraph}
+            </Text>
+          ))}
+        </Box>
+        <MenuDivider flush />
       </Box>
     );
   }
 
   if (!featured) {
     return (
-      <Box as="article" sx={style.dish.root} data-component="menu-price-item">
+      <Box
+        as="article"
+        sx={style.dish.root}
+        data-component="menu-price-item"
+        data-has-description={Boolean(item.descriptions[locale])}
+      >
         <Flex sx={style.dish.row}>
           {heading}
           <Box sx={style.dish.dots} />
@@ -126,7 +154,7 @@ export function MenuProductCard({
       data-compact={compactLayout}
     >
       {item.image ? (
-        <MenuProductImage image={item.image} title={title || ''} />
+        <MenuProductImage image={item.image} title={title || ''} priority={priority} />
       ) : compactLayout ? null : (
         <Box
           sx={style.feature.imageSpace}
@@ -148,8 +176,38 @@ export function MenuProductCard({
 }
 
 const style = {
+  notice: {
+    content: {
+      padding: '20px 0 14.4px 50px',
+      '@media (max-width: 1199px)': { paddingInline: '20px' },
+      '@media (max-width: 640px)': { paddingInline: '10px' },
+    },
+    title: {
+      fontFamily: 'inherit',
+      fontSize: '30px',
+      lineHeight: '36px',
+      fontWeight: '400',
+      textTransform: 'uppercase',
+      textAlign: 'center',
+      marginBottom: '20px',
+      '@media (max-width: 640px)': { fontSize: '24px', lineHeight: '32px' },
+    },
+    lead: {
+      fontSize: '22px',
+      lineHeight: '1.5',
+      marginBottom: '19.4px',
+      '@media (max-width: 640px)': { fontSize: '18px' },
+    },
+    details: {
+      fontSize: '18px',
+      lineHeight: '1.5',
+      color: 'shell.gold',
+      fontStyle: 'italic',
+      whiteSpace: 'pre-line',
+      '@media (max-width: 640px)': { fontSize: '16px' },
+    },
+  },
   feature: {
-    notice: { padding: '20px 50px', '@media (max-width: 640px)': { paddingInline: '10px' } },
     row: {
       gridTemplateColumns: 'calc(45% - 12px) calc(55% + 12px)',
       alignItems: 'center',
@@ -180,6 +238,7 @@ const style = {
     imageSpace: { height: '300px', '@media (max-width: 640px)': { display: 'none' } },
     card: {
       flexDirection: 'column',
+      alignItems: 'center',
       justifyContent: 'center',
       textAlign: 'center',
       padding: '15px',
@@ -192,6 +251,7 @@ const style = {
       '@media (max-width: 640px)': { margin: '0', minHeight: 'auto', paddingBlock: '25px' },
     },
     title: {
+      width: '100%',
       fontFamily: 'inherit',
       fontSize: '20px',
       fontWeight: '600',
@@ -201,34 +261,46 @@ const style = {
       paddingBottom: '5px',
       '@media (max-width: 1024px)': { fontSize: '18px' },
     },
-    description: { fontSize: '16px', lineHeight: '24px', marginTop: '3px', whiteSpace: 'pre-line' },
+    description: {
+      width: '100%',
+      textAlign: 'center',
+      fontSize: '16px',
+      lineHeight: '24px',
+      marginTop: '5px',
+      whiteSpace: 'pre-line',
+    },
     priceLine: { width: '70%', height: '1px', background: 'shell.menuBorder', margin: '5px auto' },
     price: {
       fontSize: '20px',
       fontWeight: '700',
       letterSpacing: '1.3px',
-      paddingTop: '5px',
       lineHeight: '30px',
     },
   },
   dish: {
-    root: { marginBottom: '30px' },
-    row: { alignItems: 'baseline', gap: '10px' },
+    root: {
+      marginBottom: '30px',
+      '&[data-has-description="false"]': { paddingBottom: '10px' },
+    },
+    row: { alignItems: 'center', gap: '10px' },
     title: {
       fontFamily: 'inherit',
       fontSize: '22px',
       fontWeight: '600',
-      lineHeight: '1.2',
+      lineHeight: '1',
       '@media (max-width: 640px)': { fontSize: '18px' },
     },
     dots: { flex: '1', minWidth: '12px', borderBottom: '2px dotted', borderColor: 'shell.gold' },
-    price: { fontSize: '18px', whiteSpace: 'nowrap', lineHeight: '1.2' },
+    price: { fontSize: '24px', whiteSpace: 'nowrap', lineHeight: '24px' },
     amount: { fontWeight: '700' },
     currency: { fontSize: '0.9em', fontWeight: '400' },
+    listAmount: { fontSize: '18px', fontWeight: '600', lineHeight: '24px' },
+    listSpacing: { fontSize: '24px', fontWeight: '600', lineHeight: '24px' },
+    listCurrency: { fontSize: '16px', fontWeight: '400', lineHeight: '24px' },
     description: {
       fontSize: '18px',
-      lineHeight: '1.2',
-      marginTop: '8px',
+      lineHeight: '1',
+      marginTop: '10px',
       whiteSpace: 'pre-line',
       '@media (max-width: 640px)': { fontSize: '16px' },
     },

@@ -20,7 +20,7 @@ export async function ReservationBanner({
     >
       <Box sx={style.reservation.media} aria-hidden="true" data-slot="media">
         <Box asChild sx={style.reservation.image}>
-          <Image src={imageSrc} alt="" fill sizes="100vw" />
+          <Image src={imageSrc} alt="" fill loading="eager" sizes="100vw" />
         </Box>
       </Box>
       {showAction && (

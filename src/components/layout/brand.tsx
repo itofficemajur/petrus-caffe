@@ -12,7 +12,7 @@ export function Brand({ large = false }: { large?: boolean }) {
             src="/images/home/Petrus-logo-yellow.png"
             width={1181}
             height={530}
-            loading={large ? 'lazy' : 'eager'}
+            loading="eager"
             sizes={
               large
                 ? '(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 20vw'
@@ -34,7 +34,14 @@ export function Ornament({
     <Flex as="span" sx={style.ornament[variant]} aria-hidden="true">
       <Box as="span" sx={style.ornament.line} />
       <Box asChild sx={variant === 'default' ? style.ornament.icon : style.ornament.footerIcon}>
-        <Image src="/images/home/petrus-ornament.svg" width={22} height={26} alt="" unoptimized />
+        <Image
+          src="/images/home/petrus-ornament.svg"
+          width={22}
+          height={26}
+          alt=""
+          loading="eager"
+          unoptimized
+        />
       </Box>
       <Box as="span" sx={style.ornament.line} />
     </Flex>

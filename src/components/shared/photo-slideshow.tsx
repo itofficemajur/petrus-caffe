@@ -83,6 +83,8 @@ export function PhotoSlideshow({ images, label }: { images: readonly string[]; l
               src={src}
               alt={active === index ? label : ''}
               fill
+              loading="eager"
+              fetchPriority={index > 0 ? 'low' : undefined}
               sizes="(max-width: 640px) 100vw, 50vw"
             />
           </Box>

@@ -37,7 +37,9 @@ export function MenuView({ segments = [] }: { segments?: string[] }) {
           {node?.descriptions[locale] && (
             <Text sx={style.menu.description}>{node.descriptions[locale]}</Text>
           )}
-          {node?.image && <MenuProductImage image={node.image} title={node.titles[locale] || ''} />}
+          {node?.image && node.showImage !== false && (
+            <MenuProductImage image={node.image} title={node.titles[locale] || ''} priority />
+          )}
           {node?.kind === 'product' && (
             <>
               {node.price !== undefined && (

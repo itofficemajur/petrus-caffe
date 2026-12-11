@@ -55,7 +55,7 @@ export function MarbleFeature({
           <PhotoSlideshow images={images} label={imageAlt} />
         ) : (
           <Box asChild sx={style.feature.image}>
-            <Image src={images[0]} alt={imageAlt} fill sizes="50vw" />
+            <Image src={images[0]} alt={imageAlt} fill loading="eager" sizes="50vw" />
           </Box>
         )}
       </Box>

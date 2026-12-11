@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { NavigationLink } from '@/components/shared/navigation-link';
 import { Box, Flex, Link, type SystemStyleObject } from '@/components/ui/chakra';
 import { navigation, restaurant } from '@/config/site';
+import { barSerif } from '@/theme/bar-font';
 
 import { Brand } from './brand';
 import { LanguageSwitcher } from './language-switcher';
@@ -16,7 +17,7 @@ export async function Header() {
       <Link href="#main-content" sx={style.header.skip}>
         {t('skip')}
       </Link>
-      <Box as="header" sx={style.header.root}>
+      <Box as="header" sx={style.header.root} className={barSerif.variable}>
         <Flex sx={style.header.inner}>
           <Box sx={style.header.mobile}>
             <MobileDrawer kind="food" />
@@ -36,7 +37,7 @@ export async function Header() {
                 ),
               )}
             </Flex>
-            <LanguageSwitcher />
+            <LanguageSwitcher desktop />
             <Link asChild sx={style.header.reservation}>
               <NavigationLink href="/reservations">{t('reservations')}</NavigationLink>
             </Link>
@@ -62,21 +63,19 @@ const style = {
     },
     inner: {
       minHeight: '90px',
-      maxWidth: '1400px',
+      maxWidth: '1440px',
       margin: 'auto',
-      padding: '11px 28px',
-      display: 'flex',
+      paddingBottom: '2.625px',
+      display: 'grid',
+      gridTemplateColumns: '17% 45.7315% 19.5986% 17%',
       alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: '32px',
-      '@media (min-width: 1200px) and (max-width: 1279px)': { gap: '16px' },
+      '& > a': { justifySelf: 'center' },
       '@media (max-width: 1199px)': {
+        display: 'flex',
+        justifyContent: 'space-between',
         minHeight: '74px',
         padding: '10px 18px',
         gap: '12px',
-      },
-      '@media (max-width: 599px)': {
-        paddingInline: '18px',
       },
     },
     mobile: {
@@ -86,19 +85,13 @@ const style = {
       },
     },
     desktop: {
-      flex: '1',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: '24px',
-      marginLeft: 'clamp(0px, calc(30vw - 360px), 72px)',
-      '@media (min-width: 1200px) and (max-width: 1279px)': { gap: '8px' },
-      '@media (max-width: 1199px)': {
-        display: 'none',
-      },
+      display: 'contents',
+      '@media (max-width: 1199px)': { display: 'none' },
     },
     navigation: {
       display: 'flex',
+      justifyContent: 'center',
+      padding: '10px',
       alignItems: 'center',
       gap: '0',
     },
@@ -106,8 +99,9 @@ const style = {
       position: 'relative',
       display: 'block',
       padding: '13px 15px',
-      fontFamily: 'var(--petrus-fonts-heading)',
+      fontFamily: 'var(--font-petrus-bar-serif), Georgia, serif',
       fontSize: '14px',
+      fontWeight: '400',
       lineHeight: '14px',
       letterSpacing: '1px',
       textTransform: 'uppercase',
@@ -129,14 +123,17 @@ const style = {
       '&[aria-current="page"]': { color: 'shell.gold', _after: { opacity: '1' } },
     },
     reservation: {
+      justifySelf: 'center',
+      marginTop: '2px',
       display: 'inline-flex',
       alignItems: 'center',
       justifyContent: 'center',
       padding: '5px 24px',
       border: '1px solid transparent',
       background: 'transparent',
-      fontFamily: 'var(--petrus-fonts-heading)',
+      fontFamily: 'var(--font-petrus-bar-serif), Georgia, serif',
       fontSize: '14px',
+      fontWeight: '400',
       lineHeight: '14px',
       letterSpacing: '1px',
       textTransform: 'uppercase',

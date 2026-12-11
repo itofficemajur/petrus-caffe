@@ -1,9 +1,11 @@
 // Presentation only. Product names, descriptions, images and prices come from Contentful.
 export const menuCategoryLayout: Record<
   string,
-  { variant: 'feature' | 'list'; viewSwitch?: boolean }
+  { variant: 'feature' | 'list'; inlineCategories?: boolean }
 > = {
-  '2EPh8jo5qpUFY9CfS0l4Lr': { variant: 'feature', viewSwitch: true },
+  mxGI3xdrjoiElRJspGeWs: { variant: 'feature', inlineCategories: true },
+  '4Rlk1r8OYRUds1JnhVObxN': { variant: 'feature' },
+  '2EPh8jo5qpUFY9CfS0l4Lr': { variant: 'feature' },
   '3uoCEabQ55Fo0LoUGfCrF8': { variant: 'list' },
   '3Y8m5GyWHAcyfkgm7xFGvx': { variant: 'list' },
   '2XRujpFngIa2VdTwXcQ3jm': { variant: 'list' },
