@@ -25,7 +25,11 @@ export function createMenuSitemap(
       }
       if (!node.noIndex) {
         for (const url of Object.values(languages)) {
-          entries.set(url, { url, alternates: { languages } });
+          entries.set(url, {
+            url,
+            alternates: { languages },
+            ...(node.image ? { images: [node.image.url] } : {}),
+          });
         }
       }
       visit(node.items, paths);

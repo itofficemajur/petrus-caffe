@@ -11,13 +11,16 @@ import { CatalogImagePreloader } from '@/components/shared/catalog-image-preload
 import { Box, type SystemStyleObject } from '@/components/ui/chakra';
 import { Provider } from '@/components/ui/provider';
 import { siteIcons } from '@/config/icons';
+import { siteConfig } from '@/config/site';
 import { routing } from '@/i18n/routing';
 import { getCatalog } from '@/lib/catalog/catalog.server';
+import { serializeJsonLd, siteJsonLd } from '@/lib/seo/structured-data';
 import { petrusSerif } from '@/theme/fonts';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.baseUrl),
   title: 'Petrus Caffe',
   icons: siteIcons,
   manifest: '/manifest.webmanifest',
@@ -43,6 +46,10 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={petrusSerif.variable} data-scroll-behavior="smooth">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd()) }}
+        />
         <NextIntlClientProvider>
           <Provider>
             <MenuProvider value={menu}>

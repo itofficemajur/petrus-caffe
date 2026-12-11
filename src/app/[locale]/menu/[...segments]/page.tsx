@@ -11,6 +11,7 @@ import { routing } from '@/i18n/routing';
 import { getPageLocale } from '@/i18n/server';
 import { getMenu } from '@/lib/menu/menu.server';
 import { findMenuPath, resolveMenu } from '@/lib/menu/types';
+import { defaultSeoImage, menuJsonLd, ogLocales, serializeJsonLd } from '@/lib/seo/structured-data';
 
 type Props = { params: Promise<{ locale: string; segments: string[] }> };
 export const dynamicParams = true;
@@ -29,7 +30,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = (resolved.node.titles[locale] ?? '').toLocaleLowerCase(locale);
   const title = name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
 
+  const image = resolved.node.image?.url || defaultSeoImage;
+  const canonical = `${siteConfig.baseUrl}${getPathname({ locale, href: { pathname: '/menu/[...segments]', params: { segments } } })}`;
+  const description = resolved.node.descriptions[locale]?.trim() || t('seoDescription', { title });
+
   return {
+    openGraph: {
+      type: 'website',
+      title: t('seoTitle', { title }),
+      description,
+      url: canonical,
+      locale: ogLocales[locale],
+      images: [{ url: image, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: t('seoTitle', { title }),
+      description,
+      images: [image],
+    },
     title: t('seoTitle', { title }),
     description: resolved.node.descriptions[locale]?.trim() || t('seoDescription', { title }),
     robots: {
@@ -66,9 +85,25 @@ export default async function MenuEntryPage({ params }: Props) {
   }
 
   const resolved = resolveMenu(menu.groups, segments, locale);
+  const structuredData = resolved ? (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(menuJsonLd(resolved.trail, locale)) }}
+    />
+  ) : null;
   if (menu.status === 'ready' && resolved?.node?.id === breakfastCategoryId) {
-    return <BreakfastContent locale={locale} node={resolved.node} segments={segments} />;
+    return (
+      <>
+        {structuredData}
+        <BreakfastContent locale={locale} node={resolved.node} segments={segments} />
+      </>
+    );
   }
 
-  return <MenuView segments={segments} />;
+  return (
+    <>
+      {structuredData}
+      <MenuView segments={segments} />
+    </>
+  );
 }
