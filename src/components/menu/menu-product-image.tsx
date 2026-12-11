@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
-import { LuX, LuZoomIn, LuZoomOut } from 'react-icons/lu';
+import { LuMaximize, LuShare2, LuX, LuZoomIn, LuZoomOut } from 'react-icons/lu';
 
 import {
   Box,
@@ -14,6 +14,7 @@ import {
   IconButton,
   Portal,
   type SystemStyleObject,
+  Text,
   VisuallyHidden,
 } from '@/components/ui/chakra';
 import { warmImage } from '@/lib/media/preload-images';
@@ -29,16 +30,43 @@ export function MenuProductImage({
   priority?: boolean;
 }) {
   const t = useTranslations('Menu');
+  const gallery = useTranslations('Gallery');
   const [open, setOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [notice, setNotice] = useState('');
   const trigger = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const warmLightbox = () => {
     void warmImage(
       { src: image.url, width: image.width, height: image.height, sizes: '95vw' },
       'auto',
     );
   };
+
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement === content.current) {
+        await document.exitFullscreen();
+      } else if (document.fullscreenEnabled && content.current && !document.fullscreenElement) {
+        await content.current.requestFullscreen();
+      } else {
+        setNotice(gallery('fullscreenUnavailable'));
+      }
+    } catch {
+      setNotice(gallery('fullscreenUnavailable'));
+    }
+  }
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(image.url);
+      setNotice(gallery('copied'));
+    } catch {
+      setNotice(gallery('copyUnavailable'));
+    }
+  }
 
   return (
     <>
@@ -70,7 +98,14 @@ export function MenuProductImage({
         onOpenChange={(details) => {
           setOpen(details.open);
           if (!details.open) {
+            if (document.fullscreenElement === content.current) {
+              void document.exitFullscreen().catch(() => {
+                console.error('Unable to exit photo fullscreen');
+              });
+            }
             setZoomed(false);
+            setSharing(false);
+            setNotice('');
           }
         }}
         initialFocusEl={() => close.current}
@@ -81,11 +116,21 @@ export function MenuProductImage({
         <Portal>
           <Dialog.Backdrop sx={style.lightbox.backdrop} />
           <Dialog.Positioner sx={style.lightbox.positioner}>
-            <Dialog.Content sx={style.lightbox.content} aria-describedby={undefined}>
+            <Dialog.Content ref={content} sx={style.lightbox.content} aria-describedby={undefined}>
               <VisuallyHidden asChild>
                 <Dialog.Title>{title}</Dialog.Title>
               </VisuallyHidden>
               <Flex sx={style.lightbox.toolbar}>
+                <IconButton
+                  type="button"
+                  sx={style.lightbox.action}
+                  aria-label={gallery('fullscreen')}
+                  onClick={toggleFullscreen}
+                >
+                  <Icon asChild>
+                    <LuMaximize />
+                  </Icon>
+                </IconButton>
                 <IconButton
                   type="button"
                   sx={style.lightbox.action}
@@ -94,6 +139,17 @@ export function MenuProductImage({
                   onClick={() => setZoomed(!zoomed)}
                 >
                   <Icon asChild>{zoomed ? <LuZoomOut /> : <LuZoomIn />}</Icon>
+                </IconButton>
+                <IconButton
+                  type="button"
+                  sx={style.lightbox.action}
+                  aria-label={gallery('share')}
+                  aria-expanded={sharing}
+                  onClick={() => setSharing(!sharing)}
+                >
+                  <Icon asChild>
+                    <LuShare2 />
+                  </Icon>
                 </IconButton>
                 <Dialog.CloseTrigger asChild>
                   <IconButton
@@ -108,6 +164,13 @@ export function MenuProductImage({
                   </IconButton>
                 </Dialog.CloseTrigger>
               </Flex>
+              {sharing && (
+                <Flex sx={style.lightbox.sharePanel}>
+                  <Button type="button" sx={style.lightbox.shareAction} onClick={copyLink}>
+                    {gallery('copyLink')}
+                  </Button>
+                </Flex>
+              )}
               <Box sx={style.lightbox.viewport} data-zoomed={zoomed}>
                 <Box asChild sx={style.lightbox.image}>
                   <Image
@@ -120,6 +183,9 @@ export function MenuProductImage({
                   />
                 </Box>
               </Box>
+              <Text sx={style.lightbox.notice} role="status">
+                {notice}
+              </Text>
             </Dialog.Content>
           </Dialog.Positioner>
         </Portal>
@@ -137,37 +203,40 @@ const style = {
       position: 'relative',
       zIndex: '1',
       padding: '0',
-      cursor: 'zoom-in',
+      cursor: 'pointer',
       background: 'transparent',
-      transition: 'box-shadow 0.3s ease',
-      _hover: { boxShadow: '0 0 10px 5px var(--petrus-colors-shell-shadowStrong)' },
+      transition: 'box-shadow 0.6s ease',
+      _hover: { boxShadow: '0 2px 10px {colors.shell.shadow}' },
       '@media (max-width: 640px)': { height: '240px' },
     },
     image: { width: '100%', height: '100%', objectFit: 'cover' },
   },
   lightbox: {
     backdrop: { position: 'fixed', inset: '0', background: 'shell.lightbox', zIndex: '1400' },
-    positioner: {
-      position: 'fixed',
-      inset: '0',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '20px',
-      zIndex: '1401',
-      '@media (max-width: 640px)': { padding: '8px' },
-    },
+    positioner: { position: 'fixed', inset: '0', padding: '0', zIndex: '1401' },
     content: {
-      width: 'fit-content',
-      maxWidth: '95vw',
-      maxHeight: '95dvh',
-      background: 'shell.header',
+      position: 'relative',
+      width: '100vw',
+      maxWidth: 'none',
+      height: '100dvh',
+      minHeight: '0',
+      margin: '0',
+      padding: '0',
+      background: 'transparent',
       color: 'shell.text',
       borderRadius: '0',
       overflow: 'hidden',
-      boxShadow: '0 0 20px var(--petrus-colors-shell-shadowStrong)',
+      boxShadow: 'none',
+      _fullscreen: { background: 'shell.header' },
     },
-    toolbar: { justifyContent: 'flex-end', alignItems: 'center', padding: '4px 8px' },
+    toolbar: {
+      position: 'absolute',
+      inset: '0 8px auto auto',
+      height: '60px',
+      justifyContent: 'flex-end',
+      alignItems: 'center',
+      zIndex: '2',
+    },
     action: {
       position: 'static',
       flexShrink: '0',
@@ -179,24 +248,46 @@ const style = {
       alignItems: 'center',
       _hover: { color: 'shell.gold' },
     },
+    sharePanel: {
+      position: 'absolute',
+      top: '56px',
+      right: '50px',
+      padding: '20px',
+      background: 'shell.header',
+      border: '1px solid {colors.shell.gold}',
+      zIndex: '3',
+    },
+    shareAction: {
+      background: 'transparent',
+      color: 'shell.text',
+      fontSize: '14px',
+      cursor: 'pointer',
+      _hover: { color: 'shell.gold' },
+    },
     viewport: {
+      display: 'grid',
+      placeItems: 'center',
+      width: '100%',
+      height: '100%',
       overflow: 'auto',
-      maxHeight: 'calc(95dvh - 52px)',
+      padding: '60px 16px',
       '&[data-zoomed="true"] img': {
         maxWidth: 'none',
         maxHeight: 'none',
         width: 'max(140vw, 1200px)',
         height: 'auto',
       },
+      '&[data-zoomed="true"]': { display: 'block' },
     },
     image: {
       display: 'block',
       width: 'auto',
       height: 'auto',
-      maxWidth: '95vw',
-      maxHeight: 'calc(95dvh - 52px)',
+      maxWidth: '100%',
+      maxHeight: 'calc(100dvh - 120px)',
       objectFit: 'contain',
       margin: 'auto',
     },
+    notice: { position: 'absolute', bottom: '12px', left: '20px', fontSize: '14px', zIndex: '2' },
   },
 } satisfies Record<string, Record<string, SystemStyleObject>>;

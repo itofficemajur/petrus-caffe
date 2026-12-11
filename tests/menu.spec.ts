@@ -14,6 +14,20 @@ for (const [locale, base, gridLabel, listLabel] of routes) {
     const category = page.locator('[data-component="menu-category-page"]');
     const sidebar = page.locator('[data-component="menu-sidebar"]');
     await expect(category).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const groupTriggers = sidebar.locator('button[aria-controls]:not([aria-label])');
+    await expect(groupTriggers).toHaveCount(2);
+    for (const trigger of await groupTriggers.all()) {
+      const offset = await trigger.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element.firstChild!);
+        const text = range.getBoundingClientRect();
+        const button = element.getBoundingClientRect();
+
+        return Math.abs(text.left + text.width / 2 - (button.left + button.width / 2));
+      });
+      expect(offset).toBeLessThanOrEqual(1);
+    }
     await expect(category.locator('[data-component="menu-product-card"]')).toHaveCount(2);
     await expect(sidebar.locator('a[aria-current="page"]')).toHaveCSS('color', 'rgb(171, 122, 43)');
     await expect(page.getByRole('button', { name: gridLabel, exact: true })).toHaveCount(0);
@@ -82,10 +96,36 @@ test('published CMS photos alternate, open enlarged and preserve variant prices'
     expect(photograph!.x < copy!.x).toBe(index === 0);
   }
   const trigger = cards.first().getByRole('button');
+  await trigger.hover();
+  await expect(trigger).toHaveCSS('cursor', 'pointer');
+  await expect(trigger).not.toHaveCSS('box-shadow', 'none');
   await trigger.click();
-  await expect(page.getByRole('dialog')).toBeVisible();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  const photo = dialog.locator('img');
+  const box = await photo.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box).not.toBeNull();
+  expect(viewport).not.toBeNull();
+  expect(Math.abs(box!.x + box!.width / 2 - viewport!.width / 2)).toBeLessThanOrEqual(1);
+  expect(Math.abs(box!.y + box!.height / 2 - viewport!.height / 2)).toBeLessThanOrEqual(1);
+  const share = dialog.getByRole('button', { name: 'Podeli fotografiju' });
+  await share.click();
+  await expect(dialog.getByRole('button', { name: 'Kopiraj link' })).toBeVisible();
+  await share.click();
+  const fullscreen = dialog.getByRole('button', { name: 'Ceo ekran' });
+  await fullscreen.click();
+  await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
+  await fullscreen.click();
+  await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(false);
+  const zoom = dialog.getByRole('button', { name: 'Uvećaj fotografiju' });
+  await zoom.click();
+  await expect(dialog.getByRole('button', { name: 'Umanji fotografiju' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
   await page.goto('/sr/jelovnik/dorucak');
   const variants = page

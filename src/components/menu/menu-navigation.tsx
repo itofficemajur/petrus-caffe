@@ -160,7 +160,7 @@ const style = {
     groupTrigger: {
       width: '100%',
       position: 'relative',
-      padding: '6px 8px 6px 20px',
+      padding: '6px 8px',
       minHeight: '28px',
       fontFamily: 'inherit',
       fontSize: '16px',
