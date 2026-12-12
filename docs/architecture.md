@@ -52,7 +52,7 @@ Add independent menu and bar loading through their respective server pages. Do n
 
 Preview must validate its secret and allowed local redirect paths, enable Draft Mode, use the Preview API and bypass public caching. Draft content must never enter the public cache. Consider Live Preview after the protected workflow works.
 
-Webhook requests must validate their secret before invalidation. Changes to referenced entries/assets must invalidate dependent pages too. Verify the installed Next.js revalidateTag API before implementing handlers. Delivery fetches and public routes use hourly (3600-second) revalidation.
+Webhook requests must validate their secret before invalidation. Changes to referenced entries/assets must invalidate dependent pages too. Verify the installed Next.js revalidateTag API before implementing handlers. Production Delivery fetches use hourly (3600-second) revalidation; stage, local development and Vercel Preview/Development use no-store.
 
 ## Implementation and deployment sequence
 
@@ -80,7 +80,7 @@ The locale layout starts `getMenu()` on every initial route, including non-menu 
 Its promise is shared through `MenuProvider`; Suspense lets the rest of the shell render
 while menu consumers load. Layout, route validation and metadata use the same React-cached
 server loader. One Delivery request with `include=10` supplies the graph for all five
-languages. Contentful uses `cache: 'force-cache'` with `next.revalidate = 3600`, and the shared locale layout uses `revalidate = 3600`. No browser Contentful requests or
+languages. Production Contentful requests use `cache: 'force-cache'` with `next.revalidate = 3600`; stage and preview requests use `cache: 'no-store'`. The shared locale layout keeps `revalidate = 3600` as the production ceiling; uncached CMS fetches disable the full route cache for consuming routes. No browser Contentful requests or
 per-category fetches are made. Delivery reference depth is limited to ten; unresolved
 references, cycles, duplicate sibling slugs and ambiguous active menus produce an error
 state rather than a partial menu. Authentication for preview/webhook invalidation remains
@@ -104,7 +104,7 @@ are handled by `menu/[...segments]`. Category URL segments always use `category.
 The sitemap includes the original 40 static URLs and every active, reachable menu category
 and product in each available language, with full parent paths and reciprocal hreflang
 alternates. Missing translations and `noIndex` entries are excluded. It reuses the shared
-menu loader and currently renders without caching. CMS errors fail the request rather than emitting an incomplete sitemap. Entry routes have their own canonical/hreflang
+menu loader and follows its environment-specific caching policy. CMS errors fail the request rather than emitting an incomplete sitemap. Entry routes have their own canonical/hreflang
 metadata and respect product `noIndex`/`noFollow`. No invented last-modified dates are added.
 
 ## Continuous Bar page
@@ -113,7 +113,7 @@ metadata and respect product `noIndex`/`noFollow`. No invented last-modified dat
 all initial routes. React request memoization shares those promises with individual pages;
 each consumer resolves independently, so a Bar API failure does not block the food menu.
 The existing MenuProvider and BarProvider retain the graphs within the shared locale shell.
-Both Delivery requests use `include=10`, explicit language fields and hourly cached Delivery requests. There are two collection requests per cold catalog load, not one request per
+Both Delivery requests use `include=10`, explicit language fields and environment-specific Delivery caching. There are two collection requests per cold catalog load, not one request per
 category or beverage. Delivery credentials stay on the server.
 
 The Bar Server Component renders every reachable active `drinkGroup` and `drink` through
@@ -172,7 +172,7 @@ The optional numeric `drink.priceAlternative` stores the second price for a pair
 `migrations/2026-12-09-drink-alternative-price.cjs` adds it without replacing the base price.
 The Bar mapper validates both prices as finite, nonnegative numbers; rendering joins the CMS
 values with a slash and one RSD suffix. No offer names, recipes or prices are hardcoded in the
-application. Initial menu/Bar loading remains shared within one request. Cross-request catalog caching is temporarily disabled at the owner's request.
+application. Initial menu/Bar loading remains shared within one request. Cross-request catalog caching is enabled for one hour in production and disabled for stage, local development and Vercel Preview/Development.
 
 ### Shared photo and marble feature sections
 

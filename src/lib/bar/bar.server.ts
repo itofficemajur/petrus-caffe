@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { unstable_rethrow } from 'next/navigation';
 import { cache } from 'react';
 
 import { getContentfulEntries } from '@/lib/contentful/client';
@@ -20,7 +21,9 @@ export const getBar = cache(async (): Promise<BarResult> => {
         locale: '*',
       }),
     );
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
+
     return { status: 'error', data: null };
   }
 });

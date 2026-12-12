@@ -4,6 +4,8 @@ import { z } from 'zod';
 
 import { contentfulLocales, type Locale } from '@/i18n/routing';
 
+import { getContentfulCacheOptions } from './cache-policy';
+
 const environmentSchema = z.object({
   CONTENTFUL_SPACE_ID: z.string().trim().min(1),
   CONTENTFUL_ENVIRONMENT: z.string().trim().min(1).default('stage'),
@@ -37,8 +39,7 @@ export async function getContentfulEntries(
   }).toString();
   const response = await fetch(url, {
     headers: { Authorization: `Bearer ${env.CONTENTFUL_DELIVERY_TOKEN}` },
-    cache: 'force-cache',
-    next: { revalidate: 3600 },
+    ...getContentfulCacheOptions(env.CONTENTFUL_ENVIRONMENT),
     signal: AbortSignal.timeout(15000),
   });
   if (!response.ok) {

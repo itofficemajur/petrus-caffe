@@ -103,8 +103,13 @@ The original favicon is `/wp-content/uploads/2020/09/Petrus-favicon-400x400.png`
 
 ### CMS caching
 
-Contentful Delivery responses use `force-cache` with a 3600-second revalidation
-interval. The shared locale layout, menu pages and sitemap use hourly revalidation.
+Production Contentful Delivery responses use `force-cache` with a 3600-second
+revalidation interval. The `stage` CMS environment, local development and Vercel
+Preview/Development use `no-store`, including when running a production build.
+Outside Vercel, `NODE_ENV=production` with a non-stage CMS environment enables
+hourly caching. The shared locale layout, menu pages and sitemap retain their
+hourly revalidation ceiling; uncached CMS fetches opt consuming routes out of
+the full route cache on stage.
 React request memoization deduplicates catalog reads within one request. Published
 changes become available after cache revalidation; the browser catalog refreshes
 on a full page load. Authenticated preview and webhook invalidation remain unimplemented.
