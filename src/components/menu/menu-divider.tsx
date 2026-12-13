@@ -1,6 +1,5 @@
-import Image from 'next/image';
-
-import { Box, Flex, type SystemStyleObject } from '@/components/ui/chakra';
+import { OrnamentalDivider } from '@/components/shared/ornamental-divider';
+import { Box, type SystemStyleObject } from '@/components/ui/chakra';
 
 export function MenuDivider({
   compact = false,
@@ -12,7 +11,7 @@ export function MenuDivider({
   section?: boolean;
 }) {
   return (
-    <Flex
+    <Box
       sx={
         compact
           ? style.divider.compact
@@ -22,46 +21,33 @@ export function MenuDivider({
               ? style.divider.flush
               : style.divider.root
       }
+      data-component="menu-divider"
+      data-compact={compact}
       aria-hidden="true"
     >
-      <Box sx={style.divider.line} />
-      <Image
-        src="/images/breakfast/breakfast-ornament.svg"
-        width={20}
-        height={25}
-        alt=""
-        loading="eager"
-      />
-      <Box sx={style.divider.line} />
-    </Flex>
+      <OrnamentalDivider />
+    </Box>
   );
 }
 
 const style = {
   divider: {
     root: {
-      alignItems: 'center',
-      gap: '12px',
-      padding: '10px 20px',
-      margin: '13px 0 20px 30px',
-      '@media (max-width: 640px)': { marginInline: '0', paddingInline: '10px' },
+      paddingBlock: '10px',
+      marginBlock: '13px 20px',
+      paddingLeft: '30px',
+      '@media (max-width: 1199px)': { paddingLeft: '0' },
     },
     flush: {
       minHeight: '45px',
-      alignItems: 'center',
-      gap: '12px',
-      padding: '10px 20px 10px 50px',
-      '@media (max-width: 1199px)': { paddingInline: '20px' },
-      '@media (max-width: 640px)': { paddingInline: '10px' },
+      padding: '10px 0 10px 30px',
+      '@media (max-width: 1199px)': { paddingInline: '0' },
     },
     section: {
       minHeight: '45px',
-      alignItems: 'center',
-      gap: '12px',
       padding: '10px 0 10px 28px',
       '@media (max-width: 640px)': { paddingLeft: '0' },
     },
-    compact: { alignItems: 'center', gap: '12px', width: '70%', height: '26px', margin: '0 auto' },
-    line: { flex: '1', height: '1px', background: 'currentColor', opacity: '0.5' },
+    compact: { width: '70%', height: '26px', margin: '0 auto' },
   },
 } satisfies Record<string, Record<string, SystemStyleObject>>;

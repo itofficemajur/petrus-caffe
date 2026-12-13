@@ -85,7 +85,10 @@ export function MenuProductCard({
     </Text>
   );
   const heading = (
-    <Heading as={headingLevel} sx={featured ? style.feature.title : style.dish.title}>
+    <Heading
+      as={headingLevel}
+      sx={compact ? style.shared.title : featured ? style.feature.title : style.dish.title}
+    >
       <Link asChild sx={style.dish.link}>
         <LocaleLink
           href={{
@@ -99,13 +102,57 @@ export function MenuProductCard({
     </Heading>
   );
   const description = item.descriptions[locale] && (
-    <Text sx={featured ? style.feature.description : style.dish.description}>
+    <Text
+      sx={
+        compact
+          ? style.shared.description
+          : featured
+            ? style.feature.description
+            : style.dish.description
+      }
+    >
       {item.descriptions[locale]}
     </Text>
   );
   const unavailable = item.available === false && (
     <Text sx={style.dish.unavailable}>{t('unavailable')}</Text>
   );
+
+  if (item.id === '3ZheGRBfyM0uWHRtvjP7t9') {
+    return (
+      <Box as="article" data-component="menu-artisan-cakes">
+        <Box sx={style.artisan.content}>
+          <Heading as={headingLevel} sx={style.artisan.title}>
+            <Link asChild sx={style.dish.link}>
+              <LocaleLink
+                href={{
+                  pathname: '/menu/[...segments]',
+                  params: { segments: [...segments, item.slugs[locale]!] },
+                }}
+              >
+                {title}
+              </LocaleLink>
+            </Link>
+          </Heading>
+          {item.descriptions[locale] && (
+            <Text sx={style.artisan.description}>{item.descriptions[locale]}</Text>
+          )}
+          {unavailable}
+        </Box>
+        <MenuDivider flush />
+        {item.image && featured && (
+          <Box sx={style.artisan.photo}>
+            <MenuProductImage
+              image={item.image}
+              title={title || ''}
+              priority={priority}
+              fullWidth
+            />
+          </Box>
+        )}
+      </Box>
+    );
+  }
 
   if (presentation === 'notice' && !item.image) {
     return (
@@ -147,13 +194,13 @@ export function MenuProductCard({
   return (
     <Grid
       as="article"
-      sx={style.feature.row}
+      sx={compact ? style.shared.root : style.feature.row}
       data-component="menu-product-card"
       data-image-first={imageFirst}
       data-has-image={Boolean(item.image)}
       data-compact={compactLayout}
     >
-      {item.image ? (
+      {!compact && item.image ? (
         <MenuProductImage image={item.image} title={title || ''} priority={priority} />
       ) : compactLayout ? null : (
         <Box
@@ -163,11 +210,14 @@ export function MenuProductCard({
           aria-hidden="true"
         />
       )}
-      <Flex sx={style.feature.card} data-slot="menu-card-copy">
+      <Flex sx={compact ? style.shared.card : style.feature.card} data-slot="menu-card-copy">
         {heading}
         <MenuDivider compact />
         {description}
-        <Box sx={style.feature.priceLine} />
+        <Box
+          sx={compact ? style.shared.priceLine : style.feature.priceLine}
+          data-slot="menu-price-divider"
+        />
         {item.menuPresentation !== 'notice' && price}
         {unavailable}
       </Flex>
@@ -176,11 +226,75 @@ export function MenuProductCard({
 }
 
 const style = {
+  shared: {
+    root: { display: 'flex', minWidth: '0' },
+    card: {
+      width: '100%',
+      flexDirection: 'column',
+      alignItems: 'center',
+      textAlign: 'center',
+      padding: '0 5px',
+    },
+    title: {
+      width: '100%',
+      fontFamily: 'inherit',
+      fontSize: '24px',
+      fontWeight: '600',
+      textTransform: 'uppercase',
+      lineHeight: '1.3',
+      letterSpacing: '1.2px',
+      marginBottom: '10px',
+    },
+    description: {
+      width: '100%',
+      fontSize: '18px',
+      lineHeight: '1.5',
+      whiteSpace: 'pre-line',
+      marginTop: '10px',
+      marginBottom: '20px',
+    },
+    priceLine: {
+      width: '70%',
+      height: '1px',
+      background: 'shell.menuBorder',
+      marginTop: 'auto',
+      marginBottom: '10px',
+    },
+  },
+  artisan: {
+    content: {
+      padding: '20px 0 20px 30px',
+      '@media (max-width: 1199px)': { paddingInline: '0' },
+      '@media (max-width: 640px)': { paddingInline: '0' },
+    },
+    title: {
+      fontFamily: 'inherit',
+      fontSize: '30px',
+      lineHeight: '36px',
+      fontWeight: '400',
+      textTransform: 'uppercase',
+      marginBottom: '5px',
+      '@media (max-width: 640px)': { fontSize: '24px', lineHeight: '32px' },
+    },
+    description: {
+      color: 'shell.gold',
+      fontStyle: 'italic',
+      fontSize: '18px',
+      lineHeight: '1.5',
+      whiteSpace: 'pre-line',
+      '@media (max-width: 640px)': { fontSize: '16px' },
+    },
+    photo: {
+      margin: '0 45px 20px',
+      '@media (max-width: 1199px)': { marginInline: '0' },
+      '@media (max-width: 640px)': { marginInline: '0' },
+    },
+  },
   notice: {
     content: {
-      padding: '20px 0 14.4px 50px',
-      '@media (max-width: 1199px)': { paddingInline: '20px' },
-      '@media (max-width: 640px)': { paddingInline: '10px' },
+      padding: '20px 0 14.4px 30px',
+      '@media (max-width: 1199px)': { paddingInline: '0' },
+      '@media (max-width: 640px)': { paddingInline: '0' },
     },
     title: {
       fontFamily: 'inherit',
@@ -211,7 +325,7 @@ const style = {
     row: {
       gridTemplateColumns: 'calc(45% - 12px) calc(55% + 12px)',
       alignItems: 'center',
-      padding: '20px',
+      padding: '20px 0',
       minHeight: '340px',
       '&[data-image-first="false"]': {
         gridTemplateColumns: 'calc(55% + 12px) calc(45% - 12px)',
@@ -221,13 +335,13 @@ const style = {
       '&[data-compact="true"][data-has-image="false"]': {
         display: 'block',
         minHeight: '0',
-        padding: '10px 20px',
+        padding: '10px 0',
         '& > [data-slot="menu-card-copy"]': { margin: '0', minHeight: '0' },
       },
       '@media (max-width: 1199px)': {
         gridTemplateColumns: 'minmax(0, 1fr)',
         minHeight: 'auto',
-        padding: '20px 10px',
+        padding: '20px 0',
         '&[data-image-first="false"]': {
           gridTemplateColumns: 'minmax(0, 1fr)',
           '& > [data-slot="menu-image"]': { order: '1' },

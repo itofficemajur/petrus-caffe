@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { ContentWrapper } from '@/components/shared/content-wrapper';
 import { Box, Grid, type SystemStyleObject } from '@/components/ui/chakra';
 import { menuSerif } from '@/theme/menu-font';
 
@@ -13,7 +14,7 @@ export function MenuLayout({ children }: { children: ReactNode }) {
           <MenuSidebar />
         </Box>
         <Box as="section" sx={style.menu.content}>
-          {children}
+          <ContentWrapper>{children}</ContentWrapper>
         </Box>
       </Grid>
     </Box>

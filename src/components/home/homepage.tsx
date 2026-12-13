@@ -69,6 +69,7 @@ export async function Homepage({ locale }: { locale: Locale }) {
         <Box asChild sx={style.hero.emblem}>
           <Image
             src={homeMedia.emblem}
+            data-slot="hero-emblem"
             alt=""
             width={400}
             height={400}
@@ -125,23 +126,12 @@ const style = {
     emblem: {
       position: 'absolute',
       left: '50%',
-      // Match the source's width-relative offset while keeping the ornament inside short viewports.
-      top: 'clamp(0px, calc(100% - 35vw), calc(100% - 400px))',
-      transform: 'translateX(-50%)',
-      width: '400px',
-      height: '400px',
+      top: '50%',
+      transform: 'translate(-50%, -50%)',
+      width: 'min(clamp(180px, 30vw, 400px), 60svh)',
+      height: 'min(clamp(180px, 30vw, 400px), 60svh)',
       objectFit: 'contain',
       animation: 'petrusEmblemAppear 1.2s ease both',
-      '@media (max-width: 1024px)': {
-        width: '300px',
-        height: '300px',
-        top: 'clamp(0px, calc(100% - 80vw), calc(100% - 300px))',
-      },
-      '@media (max-width: 640px)': {
-        width: '200px',
-        height: '200px',
-        top: 'clamp(0px, calc(100% - 130vw), calc(100% - 200px))',
-      },
       '@media (prefers-reduced-motion: reduce)': {
         animation: 'none !important',
       },

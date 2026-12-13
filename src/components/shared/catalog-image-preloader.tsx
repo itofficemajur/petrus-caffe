@@ -55,7 +55,6 @@ const STATIC_DECORATIVE_TARGETS: readonly PreloadImageTarget[] = [
   { src: '/images/home/petrus-ornament.svg', width: 50, height: 50, unoptimized: true },
   { src: '/images/menu/sidebar-ornament.svg', width: 18, height: 18, unoptimized: true },
   { src: '/images/breakfast/breakfast-ornament.svg', width: 20, height: 25, unoptimized: true },
-  { src: '/images/bar/divider-ornament.svg', width: 35, height: 35, unoptimized: true },
 ];
 
 const MENU_IMAGE_SIZES = '(max-width: 640px) 90vw, (max-width: 1199px) 43vw, 34vw';

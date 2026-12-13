@@ -6,6 +6,7 @@ import { LuPhone } from 'react-icons/lu';
 
 import { MenuNavigation } from '@/components/menu/menu-navigation';
 import { NavigationLink } from '@/components/shared/navigation-link';
+import { OrnamentalDivider } from '@/components/shared/ornamental-divider';
 import {
   Box,
   Button,
@@ -51,6 +52,8 @@ export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
       <Drawer.Trigger asChild>
         <Button
           type="button"
+          data-component="mobile-drawer-trigger"
+          data-drawer-kind={kind}
           sx={style.drawer.trigger}
           aria-label={t(isFood ? 'openFood' : 'openNavigation')}
         >
@@ -74,8 +77,8 @@ export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
       <Portal>
         <Drawer.Backdrop sx={style.drawer.backdrop} />
         <Drawer.Positioner>
-          <Drawer.Content sx={style.drawer.content}>
-            <Drawer.Header sx={style.drawer.header}>
+          <Drawer.Content sx={style.drawer.content} data-component="mobile-drawer">
+            <Drawer.Header sx={style.drawer.header} data-slot="mobile-drawer-header">
               <Drawer.Title sx={style.drawer.title}>
                 {t(isFood ? 'food' : 'navigation')}
               </Drawer.Title>
@@ -83,7 +86,10 @@ export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
                 <CloseButton type="button" sx={style.drawer.close} aria-label={t('close')} />
               </Drawer.CloseTrigger>
             </Drawer.Header>
-            <Drawer.Body>
+            <Box sx={style.drawer.separator}>
+              <OrnamentalDivider tone="gold" />
+            </Box>
+            <Drawer.Body sx={style.drawer.body} data-slot="mobile-drawer-body">
               <Flex
                 as="nav"
                 sx={style.drawer.navigation}
@@ -121,7 +127,10 @@ export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
                 <LanguageSwitcher onNavigate={() => setOpen(false)} />
               )}
             </Drawer.Body>
-            <Drawer.Footer>
+            <Box sx={style.drawer.separator}>
+              <OrnamentalDivider tone="gold" />
+            </Box>
+            <Drawer.Footer sx={style.drawer.footer} data-slot="mobile-drawer-footer">
               <Link sx={style.drawer.phone} href={restaurant.phoneHref}>
                 <Icon asChild sx={style.drawer.phoneIcon} aria-hidden="true">
                   <LuPhone />
@@ -179,6 +188,7 @@ const style = {
       },
     },
     content: {
+      '--drawer-inset': 'clamp(16px, 4vw, 24px)',
       fontFamily: 'var(--petrus-fonts-heading)',
       fontSize: '16px',
       lineHeight: '1.5',
@@ -191,10 +201,23 @@ const style = {
       },
     },
     header: {
+      padding: '16px var(--drawer-inset) 8px',
+      flexShrink: '0',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: '16px',
+    },
+    separator: { padding: '8px var(--drawer-inset)', flexShrink: '0' },
+    body: {
+      paddingInline: 'var(--drawer-inset)',
+      minHeight: '0',
+      overflowY: 'auto',
+      flex: '1',
+    },
+    footer: {
+      padding: '16px var(--drawer-inset) max(16px, env(safe-area-inset-bottom))',
+      flexShrink: '0',
     },
     title: {
       flex: '1',
@@ -263,7 +286,7 @@ const style = {
       alignItems: 'center',
       gap: '12px',
       minHeight: '48px',
-      fontSize: '18px',
+      fontSize: 'clamp(16px, 4vw, 18px)',
       fontWeight: '400',
       lineHeight: '1.3',
       whiteSpace: 'nowrap',

@@ -24,10 +24,12 @@ export function MenuProductImage({
   image,
   title,
   priority = false,
+  fullWidth = false,
 }: {
   image: NonNullable<MenuNode['image']>;
   title: string;
   priority?: boolean;
+  fullWidth?: boolean;
 }) {
   const t = useTranslations('Menu');
   const gallery = useTranslations('Gallery');
@@ -78,6 +80,7 @@ export function MenuProductImage({
         onClick={() => setOpen(true)}
         onPointerEnter={warmLightbox}
         onFocus={warmLightbox}
+        data-full-width={fullWidth}
         data-component="menu-product-image"
         data-slot="menu-image"
       >
@@ -89,7 +92,11 @@ export function MenuProductImage({
             height={image.height}
             loading="eager"
             fetchPriority={priority ? 'high' : undefined}
-            sizes="(max-width: 640px) 90vw, (max-width: 1199px) 43vw, 34vw"
+            sizes={
+              fullWidth
+                ? '(max-width: 1199px) 95vw, (max-width: 1440px) 65vw, 950px'
+                : '(max-width: 640px) 90vw, (max-width: 1199px) 43vw, 34vw'
+            }
           />
         </Box>
       </Button>
@@ -208,6 +215,11 @@ const style = {
       transition: 'box-shadow 0.3s ease',
       _hover: { boxShadow: '0 4px 16px 2px {colors.shell.shadowStrong}' },
       '@media (max-width: 640px)': { height: '240px' },
+      '&[data-full-width="true"]': {
+        height: 'auto',
+        boxShadow: '0 0 10px 3px {colors.shell.shadowStrong}',
+        '& img': { height: 'auto', objectFit: 'contain' },
+      },
     },
     image: { width: '100%', height: '100%', objectFit: 'cover' },
   },

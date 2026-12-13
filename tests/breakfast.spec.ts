@@ -16,6 +16,29 @@ for (const [locale, menu] of routes) {
     const breakfast = page.locator('[data-component="breakfast-page"]');
     await expect(breakfast).toBeVisible();
     await expect(breakfast.getByRole('heading', { level: 1 })).toBeVisible();
+    for (const width of [1440, 900, 390]) {
+      await page.setViewportSize({ width, height: 1000 });
+      const dividers = breakfast.locator('[data-component="menu-divider"][data-compact="false"]');
+      expect(await dividers.count()).toBeGreaterThan(1);
+      for (const divider of await dividers.all()) {
+        const offset = await divider.evaluate((element) => {
+          const section = element.closest('section[aria-labelledby]');
+          const heading =
+            section?.querySelector('h2') ??
+            document.querySelector('[data-component="breakfast-page"] h1');
+
+          return Math.abs(
+            element
+              .querySelector('[data-component="ornamental-divider"]')!
+              .firstElementChild!.getBoundingClientRect().left -
+              heading!.getBoundingClientRect().left,
+          );
+        });
+        expect(offset).toBeLessThanOrEqual(1);
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+
     await expect(page.locator('[data-component="breakfast-eggs"]')).toBeVisible();
     await expect(breakfast.locator('[data-component="menu-product-card"]')).toHaveCount(4);
     await expect(

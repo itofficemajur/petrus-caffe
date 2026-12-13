@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 
+import { ContentWrapper } from '@/components/shared/content-wrapper';
 import { Box, Heading, Link, type SystemStyleObject, Text } from '@/components/ui/chakra';
 import { menuCategoryLayout, menuListProductIds } from '@/content/menu-layout';
 import { Link as LocaleLink } from '@/i18n/navigation';
@@ -107,7 +108,7 @@ function MenuCategoryItems({
   );
 
   return (
-    <Box sx={variant === 'list' ? style.page.priceList : undefined}>
+    <Box>
       {items.length === 0 && <Text sx={style.page.empty}>{t('empty')}</Text>}
       {items.map((item) => {
         if (sharedPhotoItems.some((shared) => shared.id === item.id)) {
@@ -116,13 +117,16 @@ function MenuCategoryItems({
           }
 
           return (
-            <Box key="shared-pancakes" sx={style.page.pancakes}>
+            <Box key="shared-pancakes" sx={style.page.pancakes} data-component="menu-pancakes">
               {node.image && (
-                <MenuProductImage
-                  image={node.image}
-                  title={node.titles[locale] || ''}
-                  priority={priorityImageId === node.id}
-                />
+                <Box sx={style.page.pancakePhoto}>
+                  <MenuProductImage
+                    image={node.image}
+                    title={node.titles[locale] || ''}
+                    priority={priorityImageId === node.id}
+                    fullWidth
+                  />
+                </Box>
               )}
               <Box sx={style.page.pancakeCards}>
                 {sharedPhotoItems.map((dish) => (
@@ -183,6 +187,36 @@ function MenuCategoryItems({
           );
         }
         const itemVariant = menuListProductIds.has(item.id) ? 'list' : variant;
+        if (getProductPresentation(item, itemVariant) === 'list') {
+          const index = items.indexOf(item);
+          const isList = (candidate: MenuNode) =>
+            candidate.kind === 'product' &&
+            getProductPresentation(
+              candidate,
+              menuListProductIds.has(candidate.id) ? 'list' : variant,
+            ) === 'list';
+          if (index > 0 && isList(items[index - 1])) {
+            return null;
+          }
+          const remaining = items.slice(index);
+          const end = remaining.findIndex((candidate) => !isList(candidate));
+          const listItems = end === -1 ? remaining : remaining.slice(0, end);
+
+          return (
+            <ContentWrapper key={item.id} variant="price-list">
+              {listItems.map((dish) => (
+                <MenuProductCard
+                  key={dish.id}
+                  item={dish}
+                  locale={locale}
+                  segments={segments}
+                  variant="list"
+                  headingLevel={depth === 0 ? 'h2' : 'h3'}
+                />
+              ))}
+            </ContentWrapper>
+          );
+        }
         const sectionStart = presentation?.inlineCategories
           ? items
               .slice(0, items.indexOf(item))
@@ -220,35 +254,29 @@ const style = {
       fontWeight: '400',
       textTransform: 'uppercase',
       lineHeight: '36px',
-      padding: '20px 20px 0 50px',
-      '@media (max-width: 1199px)': { paddingInline: '20px', fontSize: '26px' },
-      '@media (max-width: 640px)': { fontSize: '24px', paddingInline: '10px' },
+      padding: '20px 0 0 30px',
+      '@media (max-width: 1199px)': { paddingInline: '0', fontSize: '26px' },
+      '@media (max-width: 640px)': { fontSize: '24px', paddingInline: '0' },
     },
     description: {
       fontSize: '18px',
-      padding: '12px 50px',
+      padding: '12px 30px',
       lineHeight: '1.5',
       whiteSpace: 'pre-line',
-      '@media (max-width: 640px)': { paddingInline: '10px' },
+      '@media (max-width: 640px)': { paddingInline: '0' },
     },
     pancakes: {
-      display: 'grid',
-      gridTemplateColumns: '1fr 1fr',
-      alignItems: 'center',
-      padding: '20px',
-      '@media (max-width: 640px)': { gridTemplateColumns: '1fr' },
+      padding: '20px 45px',
+      '@media (max-width: 1199px)': { paddingInline: '0' },
+      '@media (max-width: 640px)': { paddingInline: '0' },
     },
+    pancakePhoto: { marginBottom: '35px' },
     pancakeCards: {
       display: 'grid',
-      gridTemplateColumns: '1fr 1fr',
-      '@media (max-width: 900px)': { gridTemplateColumns: '1fr' },
-    },
-    priceList: {
-      width: '79.333333%',
-      marginLeft: '10%',
-      padding: '30px 10px 0',
-      '& > article:last-child': { marginBottom: '0' },
-      '@media (max-width: 640px)': { width: '100%', marginLeft: '0', padding: '30px 20px 0' },
+      gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+      gap: '24px',
+      '@media (max-width: 1199px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+      '@media (max-width: 640px)': { gridTemplateColumns: 'minmax(0, 1fr)' },
     },
     group: { marginBottom: '30px' },
     groupTitle: {
@@ -257,8 +285,8 @@ const style = {
       lineHeight: '1.2',
       fontWeight: '400',
       textTransform: 'uppercase',
-      padding: '30px 50px 0',
-      '@media (max-width: 640px)': { fontSize: '24px', paddingInline: '10px' },
+      padding: '30px 30px 0',
+      '@media (max-width: 640px)': { fontSize: '24px', paddingInline: '0' },
     },
     groupLink: { _hover: { color: 'shell.gold' } },
     empty: { padding: '20px' },

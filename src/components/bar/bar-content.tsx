@@ -4,6 +4,7 @@ import { LuChevronDown } from 'react-icons/lu';
 
 import { MarbleFeature } from '@/components/sections/marble-feature';
 import { ReservationBanner } from '@/components/sections/reservation-banner';
+import { OrnamentalDivider } from '@/components/shared/ornamental-divider';
 import {
   Box,
   Flex,
@@ -372,19 +373,9 @@ function Divider({
   const dividerStyle = wide ? style.divider[variant ?? 'wide'] : style.divider.root;
 
   return (
-    <Flex sx={dividerStyle} aria-hidden="true">
-      <Box sx={style.divider.line} />
-      <Box asChild sx={wide ? style.divider.wideImage : style.divider.image}>
-        <Image
-          src="/images/bar/divider-ornament.svg"
-          alt=""
-          width={35}
-          height={35}
-          loading="eager"
-        />
-      </Box>
-      <Box sx={style.divider.line} />
-    </Flex>
+    <Box sx={dividerStyle}>
+      <OrnamentalDivider />
+    </Box>
   );
 }
 
@@ -428,22 +419,17 @@ const style = {
   },
   divider: {
     wide: {
-      alignItems: 'center',
-      gap: '12px',
       width: '100%',
       margin: '10px auto 30px',
       '@media (max-width: 640px)': { width: '80%' },
     },
-    offer: { alignItems: 'center', gap: '12px', width: '80%', margin: '10px auto 30px' },
+    offer: { width: '80%', margin: '10px auto 30px' },
     glass: {
-      alignItems: 'center',
-      gap: '12px',
       width: '33%',
       margin: '10px auto 30px',
       '@media (max-width: 640px)': { width: '60%' },
     },
-    band: { alignItems: 'center', gap: '12px', width: '60%', margin: '10px auto 30px' },
-    wideImage: { width: '35px', height: '35px', objectFit: 'contain', flexShrink: '0' },
+    band: { width: '60%', margin: '10px auto 30px' },
     separator: {
       alignItems: 'center',
       gap: '16px',
@@ -453,14 +439,10 @@ const style = {
     },
     goldLine: { height: '1px', background: 'shell.gold', flex: '1' },
     root: {
-      alignItems: 'center',
-      gap: '12px',
       width: '100%',
       margin: '20px auto 30px',
       breakAfter: 'avoid',
     },
-    line: { height: '1px', background: 'fg', flex: '1' },
-    image: { width: '25px', height: '25px', objectFit: 'contain', flexShrink: '0' },
   },
   group: {
     bandTitle: {

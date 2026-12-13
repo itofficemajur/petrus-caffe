@@ -194,3 +194,96 @@ test('menu metadata follows language and cards stack with the mobile header', as
   await expect(drawer.locator('a[href="/sr/bar"]')).toHaveCount(0);
   await expect(drawer.locator('a[href="/sr/jelovnik/dorucak"]')).toBeVisible();
 });
+
+for (const [locale, base] of routes) {
+  test(`artisan cakes show copy above the full photograph in ${locale}`, async ({ page }) => {
+    await page.goto(`/${locale}/${base}/deserti/kolaci-i-torte`);
+    const artisan = page.locator('[data-component="menu-artisan-cakes"]');
+    await expect(artisan).toBeVisible();
+    const description = artisan.locator('p').first();
+    await expect(description).toHaveCSS('font-style', 'italic');
+    await expect(description).toHaveCSS('color', 'rgb(171, 122, 43)');
+    const photo = artisan.locator('[data-component="menu-product-image"]');
+    const image = photo.locator('img');
+    await expect(image).toHaveCSS('object-fit', 'contain');
+    const copyBounds = await description.boundingBox();
+    const photoBounds = await photo.boundingBox();
+    const articleBounds = await artisan.boundingBox();
+    expect(photoBounds!.y).toBeGreaterThan(copyBounds!.y + copyBounds!.height);
+    expect(photoBounds!.width).toBeGreaterThan(articleBounds!.width * 0.8);
+    await photo.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(photo).toBeFocused();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(image).toHaveCSS('object-fit', 'contain');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  });
+}
+
+for (const [locale, base] of routes) {
+  test(`shared pancake photograph and aligned prices follow responsive columns in ${locale}`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}/${base}/deserti/palacinke`);
+    const group = page.locator('[data-component="menu-pancakes"]');
+    const cards = group.locator('[data-component="menu-product-card"]');
+    const photo = group.locator('[data-component="menu-product-image"]');
+    await expect(cards).toHaveCount(4);
+    await expect(photo).toHaveCount(1);
+    await expect(photo.locator('img')).toHaveCSS('object-fit', 'contain');
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const [width, columns] of [
+      [1440, 4],
+      [900, 2],
+      [390, 1],
+    ]) {
+      await page.setViewportSize({ width, height: 1000 });
+      const categoryBounds = await page
+        .locator('[data-component="menu-category-page"]')
+        .boundingBox();
+      const listBounds = await page
+        .locator('[data-component="menu-price-item"]')
+        .first()
+        .boundingBox();
+      expect(listBounds!.x - categoryBounds!.x).toBeGreaterThanOrEqual(10);
+      expect(
+        categoryBounds!.x + categoryBounds!.width - listBounds!.x - listBounds!.width,
+      ).toBeGreaterThanOrEqual(10);
+      const photoBounds = await photo.boundingBox();
+      const firstBounds = await cards.first().boundingBox();
+      expect(firstBounds!.y).toBeGreaterThan(photoBounds!.y + photoBounds!.height);
+      for (let start = 0; start < 4; start += columns) {
+        const row = await Promise.all(
+          Array.from({ length: columns }, (_, index) => cards.nth(start + index).boundingBox()),
+        );
+        const lines = await Promise.all(
+          Array.from({ length: columns }, (_, index) =>
+            cards
+              .nth(start + index)
+              .locator('[data-slot="menu-price-divider"]')
+              .boundingBox(),
+          ),
+        );
+        for (let index = 0; index < columns; index++) {
+          expect(Math.abs(row[index]!.y - row[0]!.y)).toBeLessThanOrEqual(1);
+          expect(Math.abs(lines[index]!.y - lines[0]!.y)).toBeLessThanOrEqual(1);
+          await expect(cards.nth(start + index).locator('[data-slot="menu-card-copy"]')).toHaveCSS(
+            'border-top-width',
+            '0px',
+          );
+        }
+        if (start + columns < 4) {
+          const next = await cards.nth(start + columns).boundingBox();
+          expect(next!.y).toBeGreaterThan(row[0]!.y);
+        }
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+    }
+  });
+}
