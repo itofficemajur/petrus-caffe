@@ -4,7 +4,24 @@ The reservation form posts JSON to `/api/reservations`. The Node.js handler vali
 
 The sender is always `rezervacije@petruscaffe.com`, configured centrally in `src/config/site.ts`. The guest's email/name are used only as Reply-To. The plain-text message includes all eight form fields and the form language. Requested times are in Europe/Belgrade. API response bodies, credentials and guest details are not logged. The app does not persist reservations in a database; the email provider and recipient mailboxes process/store the submitted details.
 
-## Brevo setup
+## Bot protection
+
+`src/instrumentation-client.ts` initializes BotID for `POST /api/reservations`.
+After validating input, the server verifies the request with `checkBotId()` before
+contacting Brevo. Both sides explicitly select the free `basic` check level,
+overriding the project-level detection setting. Bots receive HTTP 403; verification
+errors receive HTTP 503 and do not send email. Existing honeypot and origin checks
+remain in place. The form uses its localized error message and telephone fallback.
+
+Vercel automatically routes BotID challenges; no Next.js configuration wrapper or
+API key is required. Deploy the changes to activate protection on Vercel, then
+verify a legitimate browser submission and inspect BotID checks in Firewall.
+Local development bypasses detection by default, so local tests do not prove live
+bot detection. Deep Analysis is not enabled by this integration.
+
+Reference: [Vercel BotID setup](https://vercel.com/docs/botid/get-started).
+
+## Brevo configuration
 
 1. Create/sign in to the restaurant's Brevo account and enable transactional email sending.
 2. Add and authenticate `petruscaffe.com` under sending domains, using the DNS records supplied by Brevo. Verify `rezervacije@petruscaffe.com` as a sender. Do not replace existing mailbox/MX records.

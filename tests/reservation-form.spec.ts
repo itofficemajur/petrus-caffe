@@ -13,6 +13,13 @@ for (const [locale, path] of Object.entries(paths)) {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
+    // Vercel serves this challenge in deployments; local production tests mock it.
+    await page.route('**/a-4-a/c.js?*', (route) =>
+      route.fulfill({
+        contentType: 'application/javascript',
+        body: 'window.V_C.push({b:0,v:"test",e:"test",d:0});',
+      }),
+    );
     await page.goto(`/${locale}/${path}`);
     const form = page.locator('form');
     await form.locator('input[name="fullName"]').fill('Test Guest');
@@ -42,6 +49,8 @@ for (const [locale, path] of Object.entries(paths)) {
     let calls = 0;
     await page.route('**/api/reservations', async (route) => {
       calls += 1;
+      expect(route.request().headers()['x-is-human']).toBeTruthy();
+      expect(route.request().headers()['x-path']).toBe('/api/reservations');
       const body = route.request().postDataJSON();
       expect(body).toMatchObject({
         locale,

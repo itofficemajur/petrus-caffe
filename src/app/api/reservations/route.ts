@@ -1,3 +1,4 @@
+import { checkBotId } from 'botid/server';
 import { NextRequest, NextResponse } from 'next/server';
 
 import { sendReservation } from '@/lib/reservations/reservations.server';
@@ -42,6 +43,18 @@ export async function POST(request: NextRequest) {
     const parsed = reservationSchema.safeParse(JSON.parse(text));
     if (!parsed.success) {
       return reply(400, 'invalid_input');
+    }
+    try {
+      const verification = await checkBotId({
+        advancedOptions: { checkLevel: 'basic' },
+      });
+      if (verification.isBot) {
+        return reply(403, 'forbidden');
+      }
+    } catch {
+      console.error('Reservation bot verification failed');
+
+      return reply(503, 'unavailable');
     }
     try {
       const result = await sendReservation(parsed.data);

@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
@@ -64,6 +65,7 @@ export default async function LocaleLayout({
             </MenuProvider>
           </Provider>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
