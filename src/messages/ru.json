@@ -114,7 +114,13 @@
     "listView": "Список",
     "gridView": "Сетка",
     "seoTitle": "{title} | Ресторан Petrus | Нови-Сад",
-    "seoDescription": "{title} в ресторане Petrus в Нови-Саде. Ознакомьтесь с нашим меню и ценами."
+    "seoDescription": "{title} в ресторане Petrus в Нови-Саде. Ознакомьтесь с нашим меню и ценами.",
+    "backToCategory": "Назад: {title}",
+    "dishDetails": "О блюде",
+    "price": "Цена",
+    "reservationTitle": "Ваш столик в Petrus",
+    "reservationDescription": "Планируете визит? Отправьте запрос на бронирование и насладитесь атмосферой нашего ресторана.",
+    "reserveTable": "Забронировать столик"
   },
   "Bar": {
     "heroAlt": "Интерьер бара Petrus",

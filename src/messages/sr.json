@@ -114,7 +114,13 @@
     "listView": "Prikaz u listi",
     "gridView": "Prikaz u mreži",
     "seoTitle": "{title} | Petrus Restoran | Novi sad",
-    "seoDescription": "{title} u restoranu Petrus u Novom Sadu. Pogledajte ponudu i cene u našem jelovniku."
+    "seoDescription": "{title} u restoranu Petrus u Novom Sadu. Pogledajte ponudu i cene u našem jelovniku.",
+    "backToCategory": "Nazad na {title}",
+    "dishDetails": "O jelu",
+    "price": "Cena",
+    "reservationTitle": "Vaš sto u Petrusu",
+    "reservationDescription": "Planirate dolazak? Pošaljite nam zahtev za rezervaciju i uživajte u našem ambijentu.",
+    "reserveTable": "Rezervišite sto"
   },
   "Bar": {
     "heroAlt": "Enterijer Petrus bara",

@@ -8,7 +8,7 @@ import type { Locale } from '@/i18n/routing';
 import { resolveMenu } from '@/lib/menu/types';
 
 import { MenuCategoryContent } from './menu-category-content';
-import { MenuProductImage } from './menu-product-image';
+import { MenuProductDetail } from './menu-product-detail';
 import { useMenu } from './menu-provider';
 
 export function MenuView({ segments = [] }: { segments?: string[] }) {
@@ -21,6 +21,12 @@ export function MenuView({ segments = [] }: { segments?: string[] }) {
 
   if (menu.status === 'ready' && node?.kind === 'category') {
     return <MenuCategoryContent key={node.id} node={node} locale={locale} segments={segments} />;
+  }
+
+  if (menu.status === 'ready' && node?.kind === 'product' && resolved) {
+    return (
+      <MenuProductDetail node={node} locale={locale} segments={segments} trail={resolved.trail} />
+    );
   }
 
   return (
@@ -36,25 +42,6 @@ export function MenuView({ segments = [] }: { segments?: string[] }) {
         <>
           {node?.descriptions[locale] && (
             <Text sx={style.menu.description}>{node.descriptions[locale]}</Text>
-          )}
-          {node?.image && node.showImage !== false && (
-            <MenuProductImage image={node.image} title={node.titles[locale] || ''} priority />
-          )}
-          {node?.kind === 'product' && (
-            <>
-              {node.price !== undefined && (
-                <Text sx={style.menu.price}>
-                  {node.priceAlternative !== undefined &&
-                    `${new Intl.NumberFormat(locale).format(node.price)} / `}
-                  {new Intl.NumberFormat(locale, {
-                    style: 'currency',
-                    currency: 'RSD',
-                    maximumFractionDigits: 0,
-                  }).format(node.priceAlternative ?? node.price)}
-                </Text>
-              )}
-              {node.available === false && <Text>{t('unavailable')}</Text>}
-            </>
           )}
           {resolved.items.length === 0 && node?.kind !== 'product' && <Text>{t('empty')}</Text>}
           {resolved.items

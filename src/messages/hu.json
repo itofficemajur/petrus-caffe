@@ -114,7 +114,13 @@
     "listView": "Lista nézet",
     "gridView": "Rács nézet",
     "seoTitle": "{title} | Petrus Étterem | Újvidék",
-    "seoDescription": "{title} a Petrus étteremben, Újvidéken. Tekintse meg étlapunkat és árainkat."
+    "seoDescription": "{title} a Petrus étteremben, Újvidéken. Tekintse meg étlapunkat és árainkat.",
+    "backToCategory": "Vissza: {title}",
+    "dishDetails": "Az ételről",
+    "price": "Ár",
+    "reservationTitle": "Az Ön asztala a Petrusban",
+    "reservationDescription": "Látogatást tervez? Küldje el asztalfoglalási kérését, és élvezze éttermünk hangulatát.",
+    "reserveTable": "Asztalfoglalás"
   },
   "Bar": {
     "heroAlt": "A Petrus bár belső tere",
