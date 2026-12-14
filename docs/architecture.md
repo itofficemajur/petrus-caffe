@@ -60,7 +60,7 @@ Webhook requests must validate their secret before invalidation. Changes to refe
 2. Create versioned content-model/editor migrations with grouped fields, validation, help text and controlled references. Start in development; do not destructively change production models or delete content without authorization.
 3. Import confirmed snapshots and assets, then implement schemas, mappers, pagination and published-content loading per locale.
 4. Implement authenticated draft preview, followed by a validated webhook covering linked entries and assets.
-5. Configure Vercel with Node 22 and separate Preview/Production variables and CMS environments. Use `petrus-caffe` as Root Directory for a parent repository, or the root for this repository alone.
+5. Configure Vercel with Node 26 and separate Preview/Production variables and CMS environments. Use `petrus-caffe` as Root Directory for a parent repository, or the root for this repository alone.
 6. Verify responsive layouts, keyboard access, preview isolation, five-language SEO, all public URLs and refresh after content publication. Deploy only when the destination project and domain are defined.
 
 Architecture references:

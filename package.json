@@ -31,7 +31,7 @@
   "homepage": "https://github.com/itofficemajur/petrus-caffe#readme",
   "private": true,
   "engines": {
-    "node": "22.x"
+    "node": "26.x"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.38.0",

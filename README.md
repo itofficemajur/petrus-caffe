@@ -10,7 +10,7 @@ Visitor-facing content and public URLs remain localized. Locale identifiers, bra
 
 ## Local development
 
-Use Node 22 (`.nvmrc`). Run `npm ci`, copy `.env.example` to `.env.local`, and run `npm run dev`.
+Use Node 26 (`.nvmrc`). Run `npm ci`, copy `.env.example` to `.env.local`, and run `npm run dev`.
 
 Opening `/` always redirects to `/sr`. Browser-language detection and locale cookies are disabled. Visitors select a language manually; `/sr`, `/en`, `/hu`, `/de` and `/ru` remain directly accessible.
 
@@ -116,7 +116,7 @@ on a full page load. Authenticated preview and webhook invalidation remain unimp
 
 Credentials must remain in server-only environment variables. The Delivery adapter is `src/lib/contentful/client.ts`; locale mapping is in `src/i18n/routing.ts`. Validate Contentful responses with model-specific Zod schemas before rendering. Read [docs/architecture.md](docs/architecture.md) for the CMS plan and editor requirements.
 
-For Vercel, use the Next.js preset, Node 22 and `npm run build`. Configure environment variables separately for Preview and Production and set the correct `NEXT_PUBLIC_SITE_URL`. Use root directory `petrus-caffe` when deploying the parent repository, or the repository root when deploying this project alone.
+For Vercel, use the Next.js preset, Node 26 and `npm run build`. Configure environment variables separately for Preview and Production and set the correct `NEXT_PUBLIC_SITE_URL`. Use root directory `petrus-caffe` when deploying the parent repository, or the repository root when deploying this project alone.
 
 Project instructions are in [AGENTS.md](AGENTS.md).
 
