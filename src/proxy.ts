@@ -5,6 +5,15 @@ import { routing } from './i18n/routing';
 
 const handleI18nRouting = createMiddleware(routing);
 export default function proxy(request: NextRequest) {
+  // Reject legacy spam before next-intl redirects or rewrites the homepage.
+  if (['/', '/sr'].includes(request.nextUrl.pathname)) {
+    for (const key of request.nextUrl.searchParams.keys()) {
+      if (/^items\/[0-9]+\.shtml$/.test(key)) {
+        return new Response('Gone', { status: 410 });
+      }
+    }
+  }
+
   if (['/sitemap.xml', '/robots.txt'].includes(request.nextUrl.pathname)) {
     return;
   }
