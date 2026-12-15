@@ -1,4 +1,4 @@
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 
 import { routing } from './i18n/routing';
@@ -12,6 +12,13 @@ export default function proxy(request: NextRequest) {
         return new Response('Gone', { status: 410 });
       }
     }
+  }
+
+  if (request.nextUrl.pathname === '/') {
+    const destination = request.nextUrl.clone();
+    destination.pathname = '/sr';
+
+    return NextResponse.redirect(destination, 308);
   }
 
   if (['/sitemap.xml', '/robots.txt'].includes(request.nextUrl.pathname)) {

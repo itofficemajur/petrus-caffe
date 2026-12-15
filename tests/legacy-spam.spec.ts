@@ -17,15 +17,19 @@ for (const path of [
 for (const query of [
   '',
   '?utm_source=google',
+  '?utm_source=google&gclid=test-click&utm_source=repeat',
   '?items=123.shtml',
   '?utm_content=items%2F123.shtml',
 ]) {
   test(`root preserves its locale redirect for ${query || 'no query'}`, async ({ request }) => {
     const response = await request.get(`/${query}`, { maxRedirects: 0 });
-    expect(response.status()).toBe(307);
+    expect(response.status()).toBe(308);
     const destination = new URL(response.headers().location, response.url());
     expect(destination.pathname).toBe('/sr');
-    expect(destination.search).toBe(query);
+    const expectedParams = new URLSearchParams(query);
+    expectedParams.sort();
+    destination.searchParams.sort();
+    expect([...destination.searchParams]).toEqual([...expectedParams]);
   });
 }
 

@@ -39,8 +39,34 @@ for (const base of routes) {
 
 test('root redirect and invalid locale retain correct HTTP behavior', async ({ request }) => {
   const root = await request.get('/', { maxRedirects: 0 });
-  expect([307, 308]).toContain(root.status());
+  expect(root.status()).toBe(308);
   expect(root.headers().location).toMatch(/\/sr$/);
   const missing = await request.get('/zz/missing');
   expect(missing.status()).toBe(404);
 });
+
+for (const language of ['sr-RS,sr;q=0.9', 'en-US,en;q=0.9']) {
+  test(`root permanently redirects to Serbian with Accept-Language ${language}`, async ({
+    request,
+  }) => {
+    const response = await request.get('/', {
+      maxRedirects: 0,
+      headers: { 'Accept-Language': language, Cookie: 'NEXT_LOCALE=en' },
+    });
+    expect(response.status()).toBe(308);
+    expect(new URL(response.headers().location, response.url()).pathname).toBe('/sr');
+  });
+}
+
+for (const locale of ['sr', 'en', 'hu', 'de', 'ru']) {
+  test(`direct homepage and canonical remain available in ${locale}`, async ({ request }) => {
+    const response = await request.get(`/${locale}`, {
+      maxRedirects: 0,
+      headers: { 'Accept-Language': 'en-US', Cookie: 'NEXT_LOCALE=en' },
+    });
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain(
+      `<link rel="canonical" href="https://www.petruscaffe.com/${locale}"`,
+    );
+  });
+}
