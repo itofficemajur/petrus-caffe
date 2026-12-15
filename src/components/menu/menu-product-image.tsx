@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { LuMaximize, LuShare2, LuX, LuZoomIn, LuZoomOut } from 'react-icons/lu';
 
@@ -17,6 +17,7 @@ import {
   Text,
   VisuallyHidden,
 } from '@/components/ui/chakra';
+import type { Locale } from '@/i18n/routing';
 import { warmImage } from '@/lib/media/preload-images';
 import type { MenuNode } from '@/lib/menu/types';
 
@@ -32,6 +33,8 @@ export function MenuProductImage({
   fullWidth?: boolean;
 }) {
   const t = useTranslations('Menu');
+  const locale = useLocale() as Locale;
+  const alt = image.alts?.[locale]?.trim() || title;
   const gallery = useTranslations('Gallery');
   const [open, setOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
@@ -87,7 +90,7 @@ export function MenuProductImage({
         <Box asChild sx={style.photo.image}>
           <Image
             src={image.url}
-            alt={title || image.alt}
+            alt={alt}
             width={image.width}
             height={image.height}
             loading="eager"
@@ -182,7 +185,7 @@ export function MenuProductImage({
                 <Box asChild sx={style.lightbox.image}>
                   <Image
                     src={image.url}
-                    alt={title || image.alt}
+                    alt={alt}
                     width={image.width}
                     height={image.height}
                     loading="eager"

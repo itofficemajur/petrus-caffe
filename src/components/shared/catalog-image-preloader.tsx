@@ -6,6 +6,7 @@ import { BarContext } from '@/components/bar/bar-provider';
 import { useMenu } from '@/components/menu/menu-provider';
 import { barFeatureMedia } from '@/content/bar-media';
 import { breakfastCategoryId } from '@/content/breakfast-layout';
+import gallery from '@/content/gallery.json';
 import { homeMedia } from '@/content/home-media';
 import type { BarNode, BarResult } from '@/lib/bar/types';
 import {
@@ -44,6 +45,12 @@ const STATIC_FEATURE_REST_TARGETS: readonly PreloadImageTarget[] = [
   src,
   fill: true,
   sizes: '(max-width: 640px) 100vw, 50vw',
+}));
+
+const GALLERY_TARGETS: readonly PreloadImageTarget[] = gallery.photos.map((photo) => ({
+  src: photo.src,
+  fill: true,
+  sizes: '(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw',
 }));
 
 const STATIC_DECORATIVE_TARGETS: readonly PreloadImageTarget[] = [
@@ -142,6 +149,7 @@ function StaticMediaPreloader() {
         ...STATIC_HERO_TARGETS,
         ...STATIC_FEATURE_LEAD_TARGETS,
         ...STATIC_FEATURE_REST_TARGETS,
+        ...GALLERY_TARGETS,
         ...STATIC_DECORATIVE_TARGETS,
       ]);
     });

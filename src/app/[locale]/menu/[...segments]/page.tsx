@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
 
   const image = resolved.node.image?.url || defaultSeoImage;
+  const imageAlt = resolved.node.image?.alts?.[locale]?.trim() || title;
   const canonical = `${siteConfig.baseUrl}${getPathname({ locale, href: { pathname: '/menu/[...segments]', params: { segments } } })}`;
   const description = resolved.node.descriptions[locale]?.trim() || t('seoDescription', { title });
 
@@ -41,13 +42,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: canonical,
       locale: ogLocales[locale],
-      images: [{ url: image, alt: title }],
+      images: [{ url: image, alt: imageAlt }],
     },
     twitter: {
       card: 'summary_large_image',
       title: t('seoTitle', { title }),
       description,
-      images: [image],
+      images: [{ url: image, alt: imageAlt }],
     },
     title: t('seoTitle', { title }),
     description: resolved.node.descriptions[locale]?.trim() || t('seoDescription', { title }),

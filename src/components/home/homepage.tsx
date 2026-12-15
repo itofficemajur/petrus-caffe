@@ -7,6 +7,7 @@ import { Box, Heading, type SystemStyleObject, Text, VisuallyHidden } from '@/co
 import { menuEntryHref } from '@/config/site';
 import content from '@/content/home.json';
 import { homeMedia } from '@/content/home-media';
+import { getPhotoDescription } from '@/content/photo-metadata';
 import type { Locale } from '@/i18n/routing';
 
 import { HomeMotion } from './home-motion';
@@ -96,6 +97,7 @@ export async function Homepage({ locale }: { locale: Locale }) {
           text={section.paragraphs}
           images={[images[0], ...images.slice(1)]}
           imageAlt={label}
+          imageAlts={images.map((src) => getPhotoDescription(src, locale))}
           action={{ text: cta, href }}
           imagePosition={index === 1 ? 'right' : 'left'}
           reveal

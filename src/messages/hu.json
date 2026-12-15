@@ -4,7 +4,7 @@
     "description": "Éttermünk új digitális élményén dolgozunk.",
     "languages": "Nyelvválasztás",
     "seoTitle": "Étterem – Autentikusság és modern ízek | Petrus",
-    "seoDescription": "A Petrus étterem könnyen megtalálható Újvidék szívében, a Modene utcában. Egyedi hangulatáról, modern belső teréről, kiváló ételeiről és koktéljairól ismert.",
+    "seoDescription": "A Petrus Caffe étterem és koktélbár Újvidék belvárosában. Nézze meg az étlapot és az itallapot, vagy foglaljon asztalt reggelire, ebédre vagy vacsorára.",
     "about": "A Petrus étteremről",
     "heroAlt": "A Petrus étterem belső tere zöld fotelekkel és virágkompozícióval",
     "foodPhotos": "A Petrus étterem fogásai",
@@ -123,6 +123,7 @@
     "reserveTable": "Asztalfoglalás"
   },
   "Bar": {
+    "seoDescription": "A saját koktéloktól és spritzektől a pohárral vagy palackkal kérhető borokig. Nézze meg az újvidéki Petrus bár itallapját és árait.",
     "heroAlt": "A Petrus bár belső tere",
     "loading": "Bár betöltése…",
     "configuration": "A bár még nincs csatlakoztatva.",

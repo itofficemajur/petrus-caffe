@@ -14,6 +14,12 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
     path: '/',
     title: t('seoTitle'),
     description: t('seoDescription'),
+    image: {
+      url: '/images/home/petrus-slider-homepage-scaled-1.webp',
+      alt: t('heroAlt'),
+      width: 2560,
+      height: 1707,
+    },
   });
 }
 

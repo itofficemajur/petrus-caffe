@@ -28,7 +28,7 @@ import {
   VisuallyHidden,
 } from '@/components/ui/chakra';
 
-type GalleryPhoto = { src: string; width: number; height: number; title: string };
+type GalleryPhoto = { src: string; width: number; height: number; title: string; alt: string };
 
 export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
   const t = useTranslations('Gallery');
@@ -159,7 +159,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
               <Box asChild sx={style.gallery.image}>
                 <Image
                   src={item.src}
-                  alt={t('photoAlt', { number: index + 1 })}
+                  alt={item.alt}
                   fill
                   loading="eager"
                   onLoad={(event) => {
@@ -295,7 +295,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
                     <Box asChild sx={style.lightbox.image}>
                       <Image
                         src={photo.src}
-                        alt={t('photoAlt', { number: (active ?? 0) + 1 })}
+                        alt={photo.alt}
                         fill
                         sizes="100vw"
                         unoptimized

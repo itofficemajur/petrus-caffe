@@ -4,7 +4,7 @@
     "description": "Wir bereiten ein neues digitales Erlebnis für unser Restaurant vor.",
     "languages": "Sprache wählen",
     "seoTitle": "Restaurant – Authentizität und moderne Aromen | Petrus",
-    "seoDescription": "Das Restaurant Petrus liegt in der Modene-Straße im Herzen von Novi Sad. Bekannt für sein authentisches Ambiente, modernes Interieur sowie hervorragende Speisen und Cocktails.",
+    "seoDescription": "Das Petrus Caffe ist ein Restaurant mit Cocktailbar im Zentrum von Novi Sad. Entdecken Sie die Speise- und Getränkekarte oder reservieren Sie einen Tisch.",
     "about": "Über das Restaurant Petrus",
     "heroAlt": "Interieur des Restaurants Petrus mit grünen Sesseln und einem Blumenarrangement",
     "foodPhotos": "Spezialitäten im Restaurant Petrus",
@@ -123,6 +123,7 @@
     "reserveTable": "Tisch reservieren"
   },
   "Bar": {
+    "seoDescription": "Von hauseigenen Cocktails und Spritz-Varianten bis zu Wein im Glas oder in der Flasche. Entdecken Sie die Getränkekarte mit Preisen der Petrus Bar in Novi Sad.",
     "heroAlt": "Innenraum der Petrus Bar",
     "loading": "Bar wird geladen…",
     "configuration": "Die Bar ist noch nicht verbunden.",

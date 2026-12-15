@@ -1,6 +1,7 @@
 import { ReservationBanner } from '@/components/sections/reservation-banner';
 import { Box, Heading, type SystemStyleObject } from '@/components/ui/chakra';
 import gallery from '@/content/gallery.json';
+import { getPhotoDescription } from '@/content/photo-metadata';
 import type { Locale } from '@/i18n/routing';
 
 import { GalleryGrid } from './gallery-grid';
@@ -13,7 +14,12 @@ export function GalleryPageContent({ locale }: { locale: Locale }) {
           <Heading as="h1" sx={style.gallery.title}>
             {gallery.copy[locale].heading}
           </Heading>
-          <GalleryGrid photos={gallery.photos} />
+          <GalleryGrid
+            photos={gallery.photos.map((photo) => ({
+              ...photo,
+              alt: getPhotoDescription(photo.src, locale),
+            }))}
+          />
         </Box>
       </Box>
       <ReservationBanner />

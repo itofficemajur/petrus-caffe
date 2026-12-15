@@ -19,6 +19,7 @@ type MarbleFeatureProps = {
   text: string | readonly string[];
   images: readonly [string, ...string[]];
   imageAlt: string;
+  imageAlts: readonly string[];
   action?: FeatureAction;
   imagePosition?: 'left' | 'right';
   paragraphAlign?: 'justify' | 'right';
@@ -33,6 +34,7 @@ export function MarbleFeature({
   text,
   images,
   imageAlt,
+  imageAlts,
   action,
   imagePosition = 'left',
   paragraphAlign = 'justify',
@@ -52,10 +54,16 @@ export function MarbleFeature({
     >
       <Box sx={style.feature.media} data-slot="feature-media">
         {images.length > 1 ? (
-          <PhotoSlideshow images={images} label={imageAlt} />
+          <PhotoSlideshow images={images} imageAlts={imageAlts} label={imageAlt} />
         ) : (
           <Box asChild sx={style.feature.image}>
-            <Image src={images[0]} alt={imageAlt} fill loading="eager" sizes="50vw" />
+            <Image
+              src={images[0]}
+              alt={imageAlts[0] ?? imageAlt}
+              fill
+              loading="eager"
+              sizes="(max-width: 640px) 100vw, 50vw"
+            />
           </Box>
         )}
       </Box>

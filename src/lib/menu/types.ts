@@ -13,7 +13,13 @@ export type MenuNode = {
   available?: boolean;
   noIndex?: boolean;
   noFollow?: boolean;
-  image?: { url: string; width: number; height: number; alt: string };
+  image?: {
+    url: string;
+    width: number;
+    height: number;
+    alt: string;
+    alts?: Partial<Record<Locale, string>>;
+  };
   items: MenuNode[];
 };
 export type MenuResult =

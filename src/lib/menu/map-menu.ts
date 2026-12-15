@@ -1,12 +1,17 @@
 import { z } from 'zod';
 
-import { routing } from '@/i18n/routing';
+import { type Locale, routing } from '@/i18n/routing';
 
 import type { MenuNode, MenuResult } from './types';
 
 const reference = z.object({ sys: z.object({ id: z.string() }) });
 const text = z.string().trim().optional();
 const fieldsSchema = z.object({
+  imageAltSR: text,
+  imageAltEN: text,
+  imageAltHU: text,
+  imageAltDE: text,
+  imageAltRU: text,
   titleSR: text,
   slugSR: text,
   descriptionSR: text,
@@ -102,9 +107,11 @@ export function mapMenu(value: unknown): MenuResult {
     const titles: MenuNode['titles'] = {};
     const slugs: MenuNode['slugs'] = {};
     const descriptions: MenuNode['descriptions'] = {};
+    const imageAlts: Partial<Record<Locale, string>> = {};
     for (const locale of routing.locales) {
       const suffix = ({ sr: 'SR', en: 'EN', hu: 'HU', de: 'DE', ru: 'RU' } as const)[locale];
       titles[locale] = fields[`title${suffix}`];
+      imageAlts[locale] = fields[`imageAlt${suffix}`];
       descriptions[locale] = fields[`description${suffix}`];
       const slug = kind === 'category' ? fields.slug : fields[`slug${suffix}`];
       if (slug && (slug === '.' || slug === '..' || !/^[^/\\?#\s]+$/.test(slug))) {
@@ -130,6 +137,7 @@ export function mapMenu(value: unknown): MenuResult {
             url: imageUrl.href,
             ...dimensions,
             alt: asset?.fields.description ?? asset?.fields.title ?? '',
+            alts: imageAlts,
           }
         : undefined;
 

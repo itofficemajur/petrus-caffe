@@ -13,6 +13,7 @@ type PageMetadataOptions = {
   path: PagePath;
   title: string;
   description?: string;
+  image?: { url: string; alt: string; width: number; height: number };
 };
 
 export function createPageMetadata({
@@ -20,8 +21,12 @@ export function createPageMetadata({
   path,
   title,
   description,
+  image,
 }: PageMetadataOptions): Metadata {
   const origin = siteConfig.baseUrl;
+  const socialImage = image
+    ? { ...image, url: new URL(image.url, origin).href }
+    : { url: defaultSeoImage, alt: title };
 
   return {
     title,
@@ -36,9 +41,9 @@ export function createPageMetadata({
       alternateLocale: routing.locales
         .filter((language) => language !== locale)
         .map((language) => ogLocales[language]),
-      images: [{ url: defaultSeoImage, alt: title }],
+      images: [socialImage],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [defaultSeoImage] },
+    twitter: { card: 'summary_large_image', title, description, images: [socialImage] },
     robots: { index: siteConfig.allowIndexing, follow: siteConfig.allowIndexing },
     alternates: {
       canonical: `${origin}${getPathname({ locale, href: path })}`,

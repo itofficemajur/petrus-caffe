@@ -28,7 +28,7 @@ export function createMenuSitemap(
           entries.set(url, {
             url,
             alternates: { languages },
-            ...(node.image ? { images: [node.image.url] } : {}),
+            ...(node.image && node.showImage !== false ? { images: [node.image.url] } : {}),
           });
         }
       }

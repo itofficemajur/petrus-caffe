@@ -18,6 +18,7 @@ import {
 import copy from '@/content/bar.json';
 import { barLayout } from '@/content/bar-layout';
 import { barFeatureMedia } from '@/content/bar-media';
+import { getPhotoDescription } from '@/content/photo-metadata';
 import type { Locale } from '@/i18n/routing';
 import type { BarNode, BarResult } from '@/lib/bar/types';
 import { barSerif } from '@/theme/bar-font';
@@ -86,6 +87,11 @@ export async function BarContent({ locale, bar }: { locale: Locale; bar: BarResu
                 text={group.descriptions[locale] || copy[locale].features[index]?.description || ''}
                 images={images}
                 imageAlt={group.titles[locale] || ''}
+                imageAlts={images.map((src) =>
+                  barFeatureMedia[group.id]
+                    ? getPhotoDescription(src, locale)
+                    : group.titles[locale] || '',
+                )}
                 action={{
                   kind: 'anchor',
                   href: `#bar-group-${group.id}`,

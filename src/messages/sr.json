@@ -4,7 +4,7 @@
     "description": "Pripremamo novo digitalno iskustvo našeg restorana.",
     "languages": "Izbor jezika",
     "seoTitle": "Restoran Autentičnosti i Modernih Ukusa | Petrus",
-    "seoDescription": "Restoran Petrus lako je pronaći u srcu Novog Sada u ulici Modene. Poznat po autentičnom ambijentu, modernom enterijeru i izvrsnoj ponudi hrane i koktela",
+    "seoDescription": "Petrus Caffe je restoran i koktel bar u centru Novog Sada. Pogledajte jelovnik i kartu pića ili rezervišite sto za doručak, ručak ili večeru.",
     "about": "O restoranu Petrus",
     "heroAlt": "Enterijer restorana Petrus sa zelenim foteljama i cvetnim aranžmanom",
     "foodPhotos": "Specijaliteti restorana Petrus",
@@ -123,6 +123,7 @@
     "reserveTable": "Rezervišite sto"
   },
   "Bar": {
+    "seoDescription": "Od autorskih koktela i sprica do vina na čašu ili bocu. Pogledajte kartu pića i cene u baru restorana Petrus u Novom Sadu.",
     "heroAlt": "Enterijer Petrus bara",
     "loading": "Bar se učitava…",
     "configuration": "Bar trenutno nije povezan.",

@@ -3,6 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 
 import { ContactPage } from '@/components/contact/contact-page';
 import content from '@/content/contact.json';
+import { getPhotoDescription } from '@/content/photo-metadata';
 import { getPageLocale, type LocalePageProps } from '@/i18n/server';
 import { createPageMetadata } from '@/lib/seo/page-metadata';
 
@@ -15,6 +16,12 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
     path: '/contact',
     title: copy.title,
     description: copy.description,
+    image: {
+      url: '/images/home/BAR-HP-1.webp',
+      alt: getPhotoDescription('/images/home/BAR-HP-1.webp', locale),
+      width: 1500,
+      height: 1000,
+    },
   });
 }
 

@@ -4,7 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 
 import { Box, type SystemStyleObject } from '@/components/ui/chakra';
 
-export function PhotoSlideshow({ images, label }: { images: readonly string[]; label: string }) {
+export function PhotoSlideshow({
+  images,
+  imageAlts,
+  label,
+}: {
+  images: readonly string[];
+  imageAlts: readonly string[];
+  label: string;
+}) {
   const root = useRef<HTMLDivElement>(null);
   const [{ active, previous }, setSlide] = useState<{ active: number; previous: number | null }>({
     active: 0,
@@ -81,7 +89,7 @@ export function PhotoSlideshow({ images, label }: { images: readonly string[]; l
           <Box asChild sx={style.slideshow.image} data-slot="image">
             <Image
               src={src}
-              alt={active === index ? label : ''}
+              alt={imageAlts[index] ?? label}
               fill
               loading="eager"
               fetchPriority={index > 0 ? 'low' : undefined}
