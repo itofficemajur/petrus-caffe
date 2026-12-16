@@ -74,3 +74,17 @@ References:
 - https://chakra-ui.com/docs/get-started/migration
 - https://chakra-ui.com/docs/get-started/frameworks/next-app
 - https://chakra-ui.com/docs/theming/recipes
+
+## Route-specific adapters and fonts
+
+Keep core primitives and Drawer in `@/components/ui/chakra`. Import Dialog from
+`@/components/ui/chakra-dialog` in gallery/menu photo components, and reservation controls
+(DatePicker, NumberInput, fields, Popover and RadioGroup) from
+`@/components/ui/chakra-reservations`. Do not re-export those controls through the core
+client adapter: that would put their runtimes back into the homepage chunks. All adapters
+use `with-sx.ts` for the same css/ref/props forwarding and keep file-local styles.
+
+Local Libre Baskerville fonts use losslessly converted WOFF2 assets. Root headings retain
+their static 400/700 faces; the header reuses root 400. Variable normal and italic faces
+remain scoped to Bar/menu. Keep the original TTFs and OFL license for regeneration.
+See [homepage measurements](homepage-optimization.md) for conversion checks and bundle evidence.

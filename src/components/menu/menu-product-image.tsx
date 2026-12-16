@@ -8,7 +8,6 @@ import { LuMaximize, LuShare2, LuX, LuZoomIn, LuZoomOut } from 'react-icons/lu';
 import {
   Box,
   Button,
-  Dialog,
   Flex,
   Icon,
   IconButton,
@@ -17,6 +16,7 @@ import {
   Text,
   VisuallyHidden,
 } from '@/components/ui/chakra';
+import { Dialog } from '@/components/ui/chakra-dialog';
 import type { Locale } from '@/i18n/routing';
 import { warmImage } from '@/lib/media/preload-images';
 import type { MenuNode } from '@/lib/menu/types';

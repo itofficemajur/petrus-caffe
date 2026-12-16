@@ -16,7 +16,6 @@ import {
 import {
   Box,
   Button,
-  Dialog,
   Flex,
   Grid,
   Icon,
@@ -27,6 +26,7 @@ import {
   Text,
   VisuallyHidden,
 } from '@/components/ui/chakra';
+import { Dialog } from '@/components/ui/chakra-dialog';
 
 type GalleryPhoto = { src: string; width: number; height: number; title: string; alt: string };
 

@@ -151,3 +151,5 @@ Every public static page emits localized title/description, canonical/hreflang a
 The shared layout emits Restaurant and WebSite JSON-LD using confirmed contact/address/social data. Dish pages emit MenuItem, factual RSD offers and BreadcrumbList structured data. Missing prices, photos and availability are omitted rather than invented. JSON-LD is escaped for safe script embedding. These changes require deployment before they appear at the public domain; structured data does not guarantee a particular search-result appearance.
 
 Transfer measurements, provider consumers and verification are documented in [docs/transfer-optimization.md](docs/transfer-optimization.md).
+
+Font, bundle and menu prefetch measurements are documented in [docs/homepage-optimization.md](docs/homepage-optimization.md).

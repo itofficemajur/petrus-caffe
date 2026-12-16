@@ -7,22 +7,24 @@ import { LuChevronDown, LuChevronUp } from 'react-icons/lu';
 import {
   Box,
   Button,
-  FieldLabel,
-  FieldRoot,
   Grid,
   Icon,
   IconButton,
-  Input,
   Link,
+  type SystemStyleObject,
+  Text,
+} from '@/components/ui/chakra';
+import {
+  FieldLabel,
+  FieldRoot,
+  Input,
   NativeSelectField,
   NativeSelectIndicator,
   NativeSelectRoot,
   NumberInput,
   Option,
-  type SystemStyleObject,
-  Text,
   Textarea,
-} from '@/components/ui/chakra';
+} from '@/components/ui/chakra-reservations';
 import { restaurant } from '@/config/site';
 import content from '@/content/reservations.json';
 import type { Locale } from '@/i18n/routing';

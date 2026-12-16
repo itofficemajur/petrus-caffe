@@ -10,13 +10,11 @@ import {
   Grid,
   Icon,
   IconButton,
-  Input,
-  Popover,
   Portal,
-  RadioGroup,
   type SystemStyleObject,
   Text,
 } from '@/components/ui/chakra';
+import { Input, Popover, RadioGroup } from '@/components/ui/chakra-reservations';
 
 const hours = Array.from({ length: 24 }, (_, index) => String(index).padStart(2, '0'));
 const minutes = Array.from({ length: 60 }, (_, index) => String(index).padStart(2, '0'));

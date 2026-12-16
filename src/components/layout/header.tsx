@@ -3,7 +3,6 @@ import { getTranslations } from 'next-intl/server';
 import { NavigationLink } from '@/components/shared/navigation-link';
 import { Box, Flex, Link, type SystemStyleObject } from '@/components/ui/chakra';
 import { navigation, restaurant } from '@/config/site';
-import { barSerif } from '@/theme/bar-font';
 
 import { Brand } from './brand';
 import { LanguageSwitcher } from './language-switcher';
@@ -17,7 +16,7 @@ export async function Header() {
       <Link href="#main-content" sx={style.header.skip}>
         {t('skip')}
       </Link>
-      <Box as="header" sx={style.header.root} className={barSerif.variable}>
+      <Box as="header" sx={style.header.root}>
         <Flex sx={style.header.inner}>
           <Box sx={style.header.mobile}>
             <MobileDrawer kind="food" />
@@ -99,7 +98,7 @@ const style = {
       position: 'relative',
       display: 'block',
       padding: '13px 15px',
-      fontFamily: 'var(--font-petrus-bar-serif), Georgia, serif',
+      fontFamily: 'var(--font-petrus-serif), Georgia, serif',
       fontSize: '14px',
       fontWeight: '400',
       lineHeight: '14px',
@@ -131,7 +130,7 @@ const style = {
       padding: '5px 24px',
       border: '1px solid transparent',
       background: 'transparent',
-      fontFamily: 'var(--font-petrus-bar-serif), Georgia, serif',
+      fontFamily: 'var(--font-petrus-serif), Georgia, serif',
       fontSize: '14px',
       fontWeight: '400',
       lineHeight: '14px',

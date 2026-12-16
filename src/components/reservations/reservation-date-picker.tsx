@@ -6,17 +6,14 @@ import { LuCalendarDays, LuX } from 'react-icons/lu';
 
 import {
   Button,
-  DatePicker,
-  type DateValue,
   Flex,
   Icon,
   IconButton,
-  Input,
-  parseDate,
   Portal,
   type SystemStyleObject,
   Text,
 } from '@/components/ui/chakra';
+import { DatePicker, type DateValue, Input, parseDate } from '@/components/ui/chakra-reservations';
 import type { Locale } from '@/i18n/routing';
 
 const calendarLocales: Record<Locale, string> = {
