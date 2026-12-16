@@ -54,7 +54,12 @@ export function MarbleFeature({
     >
       <Box sx={style.feature.media} data-slot="feature-media">
         {images.length > 1 ? (
-          <PhotoSlideshow images={images} imageAlts={imageAlts} label={imageAlt} />
+          <PhotoSlideshow
+            key={images.join('|')}
+            images={images}
+            imageAlts={imageAlts}
+            label={imageAlt}
+          />
         ) : (
           <Box asChild sx={style.feature.image}>
             <Image

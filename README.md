@@ -33,7 +33,7 @@ src/app/[locale]/
 
 The `[...rest]` route only handles unknown URLs. Do not restore a shared `[page]` dispatcher. The parent layout generates the five locale parameters.
 
-`getPageLocale` in `src/i18n/server.ts` validates locale parameters. `createPageMetadata` in `src/lib/seo/page-metadata.ts` shares canonical, hreflang and robots handling. Titles, descriptions and content loading belong to each individual page. The locale layout projects the validated menu into localized category navigation and a compact path translation index. Complete menu content stays in server-rendered menu routes; Bar loads its own graph through its server page. No catalog graphs or background image preloader are mounted in the shared client shell.
+`getPageLocale` in `src/i18n/server.ts` validates locale parameters. `createPageMetadata` in `src/lib/seo/page-metadata.ts` shares canonical, hreflang and robots handling. Titles, descriptions and content loading belong to each individual page. The locale layout projects the validated menu into localized category navigation. Its server-rendered `@header` slot supplies only the current menu entry’s equivalent language paths on deep menu routes. Complete menu content stays in server-rendered menu routes; Bar loads its own graph through its server page. No catalog graphs or background image preloader are mounted in the shared client shell.
 
 English internal route keys are defined in `src/i18n/pathnames.ts`. next-intl rewrites translated public URLs to these internal routes. For example, internal `/contact` maps to `/sr/kontakt`, `/en/contact`, `/hu/kapcsolat`, `/de/kontakt` and `/ru/kontakty`.
 

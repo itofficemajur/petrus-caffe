@@ -50,8 +50,14 @@ page does not warm photographs from unrelated routes. Hero images retain preload
 priority. Below-the-fold menu/Bar photographs, feature slides and reservation banners use
 native lazy loading with their responsive sizes. Gallery behavior remains nine initial eager
 thumbnails followed by scroll/focus loading. Menu lightbox images still warm on pointer/focus
-intent and load eagerly when opened. Slideshow timing, pause behavior and reduced motion
-are unchanged. These choices follow the owner's request to reduce outgoing transfer.
+intent and load eagerly when opened. Feature slides mount their first image initially and prepare the next within 400px of
+the viewport. Playback waits for decoded images and retains the outgoing image during
+the crossfade. Slideshow timing, pause behavior and reduced motion are unchanged. These choices follow the owner's request to reduce outgoing transfer.
+
+The emblem keeps its existing SVG structure and embeds an RGBA-identical lossless WebP.
+The marble texture uses lighter encoding at the same 2560×2560 resolution. See
+[decorative media and route payload measurements](media-transfer-optimization.md) for
+reproduction commands, visual comparisons and current HTTP/browser results.
 
 See [transfer measurements](transfer-optimization.md) for before/after gzip responses and
 complete browser transfer measurements. The older image profiling script below remains

@@ -117,11 +117,18 @@ for (const locale of routing.locales) {
       if (path.endsWith('/bar') || path === `/${locale}`) {
         const photos = page.locator('[data-component="photo-slideshow"] img');
         expect(await photos.count()).toBeGreaterThan(0);
-        for (const photo of await photos.all()) {
-          const src = new URL((await photo.getAttribute('src'))!, 'http://localhost:3102');
+        const rendered = await photos.evaluateAll((images) =>
+          images.map((image) => ({
+            src: image.getAttribute('src'),
+            alt: image.getAttribute('alt'),
+            loading: image.getAttribute('loading'),
+          })),
+        );
+        for (const photo of rendered) {
+          const src = new URL(photo.src!, 'http://localhost:3102');
           const original = src.searchParams.get('url')!;
-          await expect(photo).toHaveAttribute('alt', getPhotoDescription(original, locale));
-          await expect(photo).toHaveAttribute('loading', 'lazy');
+          expect(photo.alt).toBe(getPhotoDescription(original, locale));
+          expect(photo.loading).toBe('lazy');
         }
       }
     }

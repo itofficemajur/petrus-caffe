@@ -6,7 +6,6 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 
 import { Footer } from '@/components/layout/footer';
-import { Header } from '@/components/layout/header';
 import { MenuNavigationProvider } from '@/components/menu/menu-navigation-provider';
 import { Box, type SystemStyleObject } from '@/components/ui/chakra';
 import { Provider } from '@/components/ui/provider';
@@ -31,9 +30,11 @@ export function generateStaticParams() {
 
 export default async function LocaleLayout({
   children,
+  header,
   params,
 }: {
   children: React.ReactNode;
+  header: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
@@ -53,7 +54,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <Provider>
             <MenuNavigationProvider value={navigation}>
-              <Header />
+              {header}
               <Box as="main" id="main-content" tabIndex={-1} sx={style.layout.main}>
                 {children}
               </Box>

@@ -78,9 +78,13 @@ are visible; `available=false` products remain visible with an availability labe
 
 The locale layout uses `getMenuNavigation(locale)` on every initial route. It reuses
 `getMenu()` on the server and projects only current-language category names, slugs,
-hierarchy and a compact product/category path translation index. `MenuNavigationProvider`
-shares that projection with the food navigation and language switcher. It contains no
-prices, descriptions, assets or foreign-language titles. Layout projection, route validation
+hierarchy. `MenuNavigationProvider` shares that projection with the food navigation.
+The locale layout renders its header through the server-owned `@header` parallel slot.
+On a deep menu route, `RouteHeader` resolves only the current entry’s equivalent paths
+from the same cached graph and passes them to the language switchers. Static routes
+receive no product path index. Matching static and menu slot pages preserve correct
+server-rendered language links and replace route-specific props during soft navigation.
+The projection contains no prices, descriptions, assets or foreign-language titles. Layout projection, route validation
 and metadata reuse the same React-cached server loader. `MenuView` is a Server Component;
 complete content is rendered by the menu route, with only individual image props crossing
 interactive client boundaries. No browser catalog fetch replaces the removed providers.

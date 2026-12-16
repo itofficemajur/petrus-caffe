@@ -3,12 +3,15 @@ import { getTranslations } from 'next-intl/server';
 import { NavigationLink } from '@/components/shared/navigation-link';
 import { Box, Flex, Link, type SystemStyleObject } from '@/components/ui/chakra';
 import { navigation, restaurant } from '@/config/site';
+import type { MenuRouteTranslations } from '@/lib/menu/navigation';
 
 import { Brand } from './brand';
 import { LanguageSwitcher } from './language-switcher';
 import { MobileDrawer } from './mobile-drawers';
 
-export async function Header() {
+export async function Header({
+  menuTranslations,
+}: { menuTranslations?: MenuRouteTranslations } = {}) {
   const t = await getTranslations('Shell');
 
   return (
@@ -36,13 +39,13 @@ export async function Header() {
                 ),
               )}
             </Flex>
-            <LanguageSwitcher desktop />
+            <LanguageSwitcher desktop menuTranslations={menuTranslations} />
             <Link asChild sx={style.header.reservation}>
               <NavigationLink href="/reservations">{t('reservations')}</NavigationLink>
             </Link>
           </Flex>
           <Box sx={style.header.mobile}>
-            <MobileDrawer kind="navigation" />
+            <MobileDrawer kind="navigation" menuTranslations={menuTranslations} />
           </Box>
         </Flex>
       </Box>

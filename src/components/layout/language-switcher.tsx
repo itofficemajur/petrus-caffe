@@ -4,13 +4,13 @@ import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Suspense } from 'react';
 
-import { useMenuNavigation } from '@/components/menu/menu-navigation-provider';
 import { useMenuRoute } from '@/components/menu/use-menu-route';
 import { Flex, Link, type SystemStyleObject, VisuallyHidden } from '@/components/ui/chakra';
 import { menuEntryHref } from '@/config/site';
 import { getPathname, Link as LocaleLink, usePathname } from '@/i18n/navigation';
 import { isPagePath } from '@/i18n/pathnames';
 import { type Locale, localeLabels } from '@/i18n/routing';
+import type { MenuRouteTranslations } from '@/lib/menu/navigation';
 
 const languages: { locale: Locale; flag: string }[] = [
   { locale: 'en', flag: 'en_GB' },
@@ -22,30 +22,40 @@ const languages: { locale: Locale; flag: string }[] = [
 export function LanguageSwitcher({
   onNavigate,
   desktop = false,
+  menuTranslations,
 }: {
   onNavigate?: () => void;
   desktop?: boolean;
+  menuTranslations?: MenuRouteTranslations;
 }) {
   return (
     <Suspense fallback={null}>
-      <LanguageSwitcherContent onNavigate={onNavigate} desktop={desktop} />
+      <LanguageSwitcherContent
+        onNavigate={onNavigate}
+        desktop={desktop}
+        menuTranslations={menuTranslations}
+      />
     </Suspense>
   );
 }
 function LanguageSwitcherContent({
   onNavigate,
   desktop,
+  menuTranslations,
 }: {
   onNavigate?: () => void;
   desktop: boolean;
+  menuTranslations?: MenuRouteTranslations;
 }) {
   const current = useLocale() as Locale;
-  const menu = useMenuNavigation();
   const currentPath = usePathname();
   const pathname = isPagePath(currentPath) ? currentPath : '/';
   const menuRoute = useMenuRoute();
   const isMenuEntry = menuRoute.isMenu && menuRoute.segments.length > 0;
-  const translations = isMenuEntry ? menu.translations[menuRoute.segments.join('/')] : undefined;
+  const translations =
+    isMenuEntry && menuTranslations?.sourcePath === menuRoute.segments.join('/')
+      ? menuTranslations.paths
+      : undefined;
   function languageHref(locale: Locale) {
     const segments = translations?.[locale];
     if (segments?.length) {

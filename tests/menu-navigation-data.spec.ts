@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { routing } from '../src/i18n/routing';
-import { createMenuNavigation } from '../src/lib/menu/navigation';
+import { createMenuNavigation, createMenuRouteTranslations } from '../src/lib/menu/navigation';
 import type { MenuNode, MenuResult } from '../src/lib/menu/types';
 
 function category(): MenuNode {
@@ -45,12 +45,16 @@ for (const locale of routing.locales) {
         items: [],
       },
     ]);
-    const sourcePath = `${node.slugs[locale]}/${node.items[0].slugs[locale]}`;
+    expect(data).not.toHaveProperty('translations');
+    const segments = [node.slugs[locale]!, node.items[0].slugs[locale]!];
+    const current = createMenuRouteTranslations(
+      { status: 'ready', groups: [node] },
+      segments,
+      locale,
+    );
+    expect(current?.sourcePath).toBe(segments.join('/'));
     for (const target of routing.locales) {
-      expect(data.translations[sourcePath][target]).toEqual([
-        node.slugs[target],
-        node.items[0].slugs[target],
-      ]);
+      expect(current?.paths[target]).toEqual([node.slugs[target], node.items[0].slugs[target]]);
     }
     const payload = JSON.stringify(data);
     for (const field of [
@@ -72,14 +76,18 @@ for (const locale of routing.locales) {
 test('missing translated parents exclude descendant routes without borrowing another language', () => {
   const node = category();
   delete node.titles.hu;
-  const data = createMenuNavigation({ status: 'ready', groups: [node] }, 'sr');
-  expect(data.translations['kategorija/jelo'].hu).toBeUndefined();
+  const data = createMenuRouteTranslations(
+    { status: 'ready', groups: [node] },
+    ['kategorija', 'jelo'],
+    'sr',
+  );
+  expect(data?.paths.hu).toBeUndefined();
   expect(createMenuNavigation({ status: 'ready', groups: [node] }, 'hu').groups).toEqual([]);
 });
 
 for (const status of ['configuration', 'missing', 'error'] as const) {
   test(`navigation preserves the ${status} state`, () => {
     const menu: MenuResult = { status, groups: [] };
-    expect(createMenuNavigation(menu, 'sr')).toEqual({ status, groups: [], translations: {} });
+    expect(createMenuNavigation(menu, 'sr')).toEqual({ status, groups: [] });
   });
 }

@@ -7,7 +7,6 @@ import type { MenuNavigationResult } from '@/lib/menu/navigation';
 const unavailableNavigation = Promise.resolve<MenuNavigationResult>({
   status: 'missing',
   groups: [],
-  translations: {},
 });
 const MenuNavigationContext = createContext(unavailableNavigation);
 

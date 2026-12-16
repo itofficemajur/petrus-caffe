@@ -20,10 +20,17 @@ import {
   Text,
 } from '@/components/ui/chakra';
 import { navigation, restaurant } from '@/config/site';
+import type { MenuRouteTranslations } from '@/lib/menu/navigation';
 
 import { LanguageSwitcher } from './language-switcher';
 
-export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
+export function MobileDrawer({
+  kind,
+  menuTranslations,
+}: {
+  kind: 'food' | 'navigation';
+  menuTranslations?: MenuRouteTranslations;
+}) {
   const t = useTranslations('Shell');
   const [open, setOpen] = useState(false);
   const isFood = kind === 'food';
@@ -124,7 +131,10 @@ export function MobileDrawer({ kind }: { kind: 'food' | 'navigation' }) {
               {isFood ? (
                 <MenuNavigation onNavigate={() => setOpen(false)} />
               ) : (
-                <LanguageSwitcher onNavigate={() => setOpen(false)} />
+                <LanguageSwitcher
+                  onNavigate={() => setOpen(false)}
+                  menuTranslations={menuTranslations}
+                />
               )}
             </Drawer.Body>
             <Box sx={style.drawer.separator}>

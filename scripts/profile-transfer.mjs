@@ -9,6 +9,8 @@ import { chromium } from '@playwright/test';
 const baseUrl = process.env.TRANSFER_PROFILE_URL || 'http://localhost:3103';
 const output = process.argv[2] || 'test-results/transfer-profile.json';
 const waitMs = 15000;
+const browserRoutes = (process.env.TRANSFER_PROFILE_ROUTES || '/sr').split(',');
+const scrollWaitMs = Number(process.env.TRANSFER_SCROLL_WAIT_MS || 0);
 const routes = ['/sr', '/sr/jelovnik/dorucak', '/sr/bar', '/sr/galerija'];
 await mkdir(dirname(output), { recursive: true });
 
@@ -84,63 +86,116 @@ for (const path of routes) {
 const browser = await chromium.launch({ channel: 'chrome' });
 const sessions = [];
 try {
-  for (let run = 1; run <= 2; run += 1) {
-    const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      deviceScaleFactor: 2,
-      isMobile: true,
-      hasTouch: true,
-    });
-    const page = await context.newPage();
-    const cdp = await context.newCDPSession(page);
-    await cdp.send('Network.enable');
-    await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
-    const requests = new Map();
-    cdp.on('Network.requestWillBeSent', (event) => {
-      requests.set(event.requestId, {
-        url: event.request.url,
-        type: event.type,
-        bytes: 0,
-        finished: false,
+  for (const browserPath of browserRoutes) {
+    for (let run = 1; run <= 2; run += 1) {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true,
       });
-    });
-    cdp.on('Network.loadingFinished', (event) => {
-      const entry = requests.get(event.requestId);
-      if (entry) {
-        entry.bytes = event.encodedDataLength;
-        entry.finished = true;
+      const page = await context.newPage();
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Network.enable');
+      await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+      const requests = new Map();
+      let phase = 'idle';
+      const started = performance.now();
+      cdp.on('Network.requestWillBeSent', (event) => {
+        requests.set(event.requestId, {
+          url: event.request.url,
+          phase,
+          elapsedMs: performance.now() - started,
+          type: event.type,
+          bytes: 0,
+          finished: false,
+        });
+      });
+      cdp.on('Network.loadingFinished', (event) => {
+        const entry = requests.get(event.requestId);
+        if (entry) {
+          entry.bytes = event.encodedDataLength;
+          entry.finished = true;
+        }
+      });
+      cdp.on('Network.loadingFailed', (event) => {
+        const entry = requests.get(event.requestId);
+        if (entry) {
+          entry.failure = event.errorText;
+        }
+      });
+      await page.goto(`${baseUrl}${browserPath}`, { waitUntil: 'load', timeout: 60000 });
+      await page.waitForTimeout(waitMs);
+      const entries = [...requests.values()].map((entry) => ({ ...entry }));
+      const images = entries
+        .filter((entry) => entry.type === 'Image')
+        .map((entry) => ({
+          ...entry,
+          original: new URL(entry.url).searchParams.get('url') || new URL(entry.url).pathname,
+        }));
+      const session = {
+        path: browserPath,
+        run,
+        requestCount: entries.length,
+        transferBytes: entries.reduce((sum, entry) => sum + entry.bytes, 0),
+        unfinished: entries.filter((entry) => !entry.finished),
+        images,
+        requests: entries,
+      };
+      sessions.push(session);
+      await page.screenshot({
+        path: `${dirname(output)}/${output
+          .split('/')
+          .at(-1)
+          .replace(
+            /\.json$/,
+            '',
+          )}-${browserPath === '/sr' ? 'home' : browserPath.split('/').filter(Boolean).join('-')}-${run}.png`,
+      });
+      if (scrollWaitMs) {
+        phase = 'scroll';
+        const slideshow = page.locator('[data-component="photo-slideshow"]').first();
+        await slideshow.scrollIntoViewIfNeeded();
+        await page.mouse.move(0, 0);
+        await page.evaluate(() => {
+          window.slideshowSamples = [];
+          window.sampleSlideshow = true;
+          const sample = () => {
+            if (!window.sampleSlideshow) {
+              return;
+            }
+            const root = document.querySelector('[data-component="photo-slideshow"]');
+            const active = root?.querySelector('[data-active="true"] img');
+            const box = root?.getBoundingClientRect();
+            window.slideshowSamples.push({
+              active: root?.querySelector('[data-active="true"]')?.getAttribute('data-index'),
+              ready: Boolean(active?.complete && active?.naturalWidth > 0),
+              width: box?.width,
+              height: box?.height,
+            });
+            requestAnimationFrame(sample);
+          };
+          requestAnimationFrame(sample);
+        });
+        await page.waitForTimeout(scrollWaitMs);
+        const samples = await page.evaluate(() => {
+          window.sampleSlideshow = false;
+
+          return window.slideshowSamples;
+        });
+        const additional = [...requests.values()].filter((entry) => entry.phase === 'scroll');
+        session.scroll = {
+          waitMs: scrollWaitMs,
+          requestCount: additional.length,
+          transferBytes: additional.reduce((sum, entry) => sum + entry.bytes, 0),
+          images: additional.filter((entry) => entry.type === 'Image'),
+          blankFrames: samples.filter((sample) => !sample.ready).length,
+          sampledFrames: samples.length,
+          dimensions: [...new Set(samples.map((sample) => `${sample.width}x${sample.height}`))],
+        };
       }
-    });
-    cdp.on('Network.loadingFailed', (event) => {
-      const entry = requests.get(event.requestId);
-      if (entry) {
-        entry.failure = event.errorText;
-      }
-    });
-    await page.goto(`${baseUrl}/sr`, { waitUntil: 'load', timeout: 60000 });
-    await page.waitForTimeout(waitMs);
-    const entries = [...requests.values()];
-    const images = entries
-      .filter((entry) => entry.type === 'Image')
-      .map((entry) => ({
-        ...entry,
-        original: new URL(entry.url).searchParams.get('url') || new URL(entry.url).pathname,
-      }));
-    sessions.push({
-      run,
-      requestCount: entries.length,
-      transferBytes: entries.reduce((sum, entry) => sum + entry.bytes, 0),
-      unfinished: entries.filter((entry) => !entry.finished),
-      images,
-      requests: entries,
-    });
-    await page.screenshot({
-      path: `${dirname(output)}/${output
-        .split('/')
-        .at(-1)
-        .replace(/\.json$/, '')}-home-${run}.png`,
-    });
-    await context.close();
+      await context.close();
+    }
   }
 } finally {
   await browser.close();
@@ -160,6 +215,7 @@ console.log(
     {
       responses,
       sessions: sessions.map((session) => ({
+        path: session.path,
         run: session.run,
         requestCount: session.requestCount,
         transferBytes: session.transferBytes,
