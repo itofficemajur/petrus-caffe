@@ -16,9 +16,9 @@ import {
 import { menuCategoryLayout } from '@/content/menu-layout';
 import { Link as LocaleLink } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import type { MenuNode } from '@/lib/menu/types';
+import type { MenuNavigationNode } from '@/lib/menu/navigation';
 
-import { useMenu } from './menu-provider';
+import { useMenuNavigation } from './menu-navigation-provider';
 import { useMenuRoute } from './use-menu-route';
 
 export function MenuNavigation({ onNavigate }: { onNavigate?: () => void }) {
@@ -31,7 +31,7 @@ export function MenuNavigation({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 function MenuNavigationContent({ onNavigate }: { onNavigate?: () => void }) {
-  const menu = useMenu();
+  const menu = useMenuNavigation();
   const t = useTranslations('Menu');
 
   return (
@@ -52,7 +52,7 @@ function CategoryItem({
   parent,
   onNavigate,
 }: {
-  node: MenuNode;
+  node: MenuNavigationNode;
   parent: string[];
   onNavigate?: () => void;
 }) {
@@ -60,7 +60,7 @@ function CategoryItem({
   const { pathname } = useMenuRoute();
   const t = useTranslations('Menu');
   const id = useId();
-  const segments = [...parent, node.slugs[locale] ?? ''];
+  const segments = [...parent, node.slug];
   const path = `/menu/${segments.join('/')}`;
   const active = pathname === path || pathname.startsWith(`${path}/`);
   const [expanded, setExpanded] = useState<boolean | null>(null);
@@ -70,18 +70,13 @@ function CategoryItem({
     setExpanded(null);
   }
   const open = expanded ?? active;
-  const children = menuCategoryLayout[node.id]?.inlineCategories
-    ? []
-    : node.items.filter((item) => item.kind === 'category');
-  const accordionOnly = node.id === '3l53VNTZbLxu2CUguwMXn7' || node.slugs.sr === 'deserti';
-  const title = node.titles[locale];
+  const children = menuCategoryLayout[node.id]?.inlineCategories ? [] : node.items;
+  const accordionOnly = node.accordionOnly;
+  const title = node.title;
   const navigationTitle =
     locale === 'sr' && /^burgeri i klub$/i.test(title ?? '')
       ? title?.replace(/ i /i, ' & ')
       : title;
-  if (!node.slugs[locale] || !node.titles[locale]) {
-    return null;
-  }
 
   return (
     <Box sx={style.navigation.item} data-active={active || undefined}>

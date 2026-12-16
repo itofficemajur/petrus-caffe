@@ -91,7 +91,7 @@ export function PhotoSlideshow({
               src={src}
               alt={imageAlts[index] ?? label}
               fill
-              loading="eager"
+              loading="lazy"
               fetchPriority={index > 0 ? 'low' : undefined}
               sizes="(max-width: 640px) 100vw, 50vw"
             />

@@ -104,7 +104,7 @@ export default async function MenuEntryPage({ params }: Props) {
   return (
     <>
       {structuredData}
-      <MenuView segments={segments} />
+      <MenuView menu={menu} locale={locale} segments={segments} />
     </>
   );
 }

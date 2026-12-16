@@ -5,17 +5,15 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 
-import { BarProvider } from '@/components/bar/bar-provider';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
-import { MenuProvider } from '@/components/menu/menu-provider';
-import { CatalogImagePreloader } from '@/components/shared/catalog-image-preloader';
+import { MenuNavigationProvider } from '@/components/menu/menu-navigation-provider';
 import { Box, type SystemStyleObject } from '@/components/ui/chakra';
 import { Provider } from '@/components/ui/provider';
 import { siteIcons } from '@/config/icons';
 import { siteConfig } from '@/config/site';
 import { routing } from '@/i18n/routing';
-import { getCatalog } from '@/lib/catalog/catalog.server';
+import { getMenuNavigation } from '@/lib/menu/navigation.server';
 import { serializeJsonLd, siteJsonLd } from '@/lib/seo/structured-data';
 import { petrusSerif } from '@/theme/fonts';
 
@@ -43,7 +41,7 @@ export default async function LocaleLayout({
     notFound();
   }
   setRequestLocale(locale);
-  const { menu, bar } = getCatalog();
+  const navigation = getMenuNavigation(locale);
 
   return (
     <html lang={locale} className={petrusSerif.variable} data-scroll-behavior="smooth">
@@ -54,16 +52,13 @@ export default async function LocaleLayout({
         />
         <NextIntlClientProvider>
           <Provider>
-            <MenuProvider value={menu}>
-              <BarProvider value={bar}>
-                <CatalogImagePreloader />
-                <Header />
-                <Box as="main" id="main-content" tabIndex={-1} sx={style.layout.main}>
-                  {children}
-                </Box>
-                <Footer />
-              </BarProvider>
-            </MenuProvider>
+            <MenuNavigationProvider value={navigation}>
+              <Header />
+              <Box as="main" id="main-content" tabIndex={-1} sx={style.layout.main}>
+                {children}
+              </Box>
+              <Footer />
+            </MenuNavigationProvider>
           </Provider>
         </NextIntlClientProvider>
         <Analytics />

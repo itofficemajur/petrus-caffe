@@ -93,7 +93,7 @@ export function MenuProductImage({
             alt={alt}
             width={image.width}
             height={image.height}
-            loading="eager"
+            loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : undefined}
             sizes={
               fullWidth

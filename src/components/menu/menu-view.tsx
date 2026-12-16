@@ -1,19 +1,22 @@
-'use client';
-
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { Box, Heading, Link, type SystemStyleObject, Text } from '@/components/ui/chakra';
 import { Link as LocaleLink } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { resolveMenu } from '@/lib/menu/types';
+import { type MenuResult, resolveMenu } from '@/lib/menu/types';
 
 import { MenuCategoryContent } from './menu-category-content';
 import { MenuProductDetail } from './menu-product-detail';
-import { useMenu } from './menu-provider';
 
-export function MenuView({ segments = [] }: { segments?: string[] }) {
-  const menu = useMenu();
-  const locale = useLocale() as Locale;
+export function MenuView({
+  menu,
+  locale,
+  segments,
+}: {
+  menu: MenuResult;
+  locale: Locale;
+  segments: string[];
+}) {
   const t = useTranslations('Menu');
   const shell = useTranslations('Shell');
   const resolved = resolveMenu(menu.groups, segments, locale);

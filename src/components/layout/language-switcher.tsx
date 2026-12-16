@@ -4,14 +4,13 @@ import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Suspense } from 'react';
 
-import { useMenu } from '@/components/menu/menu-provider';
+import { useMenuNavigation } from '@/components/menu/menu-navigation-provider';
 import { useMenuRoute } from '@/components/menu/use-menu-route';
 import { Flex, Link, type SystemStyleObject, VisuallyHidden } from '@/components/ui/chakra';
 import { menuEntryHref } from '@/config/site';
 import { getPathname, Link as LocaleLink, usePathname } from '@/i18n/navigation';
 import { isPagePath } from '@/i18n/pathnames';
 import { type Locale, localeLabels } from '@/i18n/routing';
-import { findMenuPath, resolveMenu } from '@/lib/menu/types';
 
 const languages: { locale: Locale; flag: string }[] = [
   { locale: 'en', flag: 'en_GB' },
@@ -41,20 +40,14 @@ function LanguageSwitcherContent({
   desktop: boolean;
 }) {
   const current = useLocale() as Locale;
-  const menu = useMenu();
+  const menu = useMenuNavigation();
   const currentPath = usePathname();
   const pathname = isPagePath(currentPath) ? currentPath : '/';
   const menuRoute = useMenuRoute();
   const isMenuEntry = menuRoute.isMenu && menuRoute.segments.length > 0;
-  const resolved = isMenuEntry ? resolveMenu(menu.groups, menuRoute.segments, current) : null;
+  const translations = isMenuEntry ? menu.translations[menuRoute.segments.join('/')] : undefined;
   function languageHref(locale: Locale) {
-    const segments = resolved
-      ? findMenuPath(
-          menu.groups,
-          resolved.trail.map((node) => node.id),
-          locale,
-        )
-      : null;
+    const segments = translations?.[locale];
     if (segments?.length) {
       return { pathname: '/menu/[...segments]' as const, params: { segments } };
     }

@@ -6,16 +6,9 @@ export type PreloadImageTarget =
   | { src: string; fill: true; sizes: string; unoptimized?: boolean }
   | { src: string; width: number; height: number; sizes?: string; unoptimized?: boolean };
 
-type QueueEntry = { target: PreloadImageTarget; key: string };
-
-const CONCURRENCY = 4;
 const IMAGE_TIMEOUT_MS = 12000;
-
 const warmedKeys = new Set<string>();
 const inFlightKeys = new Set<string>();
-const queuedKeys = new Set<string>();
-const pendingQueue: QueueEntry[] = [];
-let activeWorkers = 0;
 
 function resolveTargetProps(target: PreloadImageTarget) {
   const { props } = getImageProps(
@@ -39,21 +32,6 @@ function resolveTargetProps(target: PreloadImageTarget) {
   const key = `${props.src}|${props.srcSet ?? ''}|${props.sizes ?? ''}`;
 
   return { props, key };
-}
-
-function shouldSkipBackgroundPreload(): boolean {
-  if (typeof navigator === 'undefined') {
-    return true;
-  }
-  const nav = navigator as Navigator & {
-    connection?: { saveData?: boolean; effectiveType?: string };
-  };
-  if (nav.connection?.saveData) {
-    return true;
-  }
-  const type = nav.connection?.effectiveType;
-
-  return type === '2g' || type === 'slow-2g';
 }
 
 export function warmImage(
@@ -116,94 +94,4 @@ export function warmImage(
       decodeAndFinish();
     }
   });
-}
-
-async function runWorker() {
-  while (pendingQueue.length > 0) {
-    const next = pendingQueue.shift();
-    if (!next) {
-      continue;
-    }
-    queuedKeys.delete(next.key);
-    await warmImage(next.target, 'low');
-  }
-}
-
-export function enqueueWarmImages(targets: readonly PreloadImageTarget[]) {
-  if (typeof window === 'undefined' || shouldSkipBackgroundPreload()) {
-    return;
-  }
-  for (const target of targets) {
-    if (!target.src) {
-      continue;
-    }
-    const { key } = resolveTargetProps(target);
-    if (warmedKeys.has(key) || inFlightKeys.has(key) || queuedKeys.has(key)) {
-      continue;
-    }
-    queuedKeys.add(key);
-    pendingQueue.push({ target, key });
-  }
-  while (activeWorkers < CONCURRENCY && pendingQueue.length > 0) {
-    activeWorkers += 1;
-    void runWorker().finally(() => {
-      activeWorkers -= 1;
-    });
-  }
-}
-
-export function scheduleAfterLoad(callback: () => void): () => void {
-  if (typeof window === 'undefined') {
-    return () => undefined;
-  }
-  let cancelled = false;
-  let started = false;
-  let idleId: number | undefined;
-  let idleTimerId: number | undefined;
-  let fallbackTimerId: number | undefined;
-
-  const trigger = () => {
-    if (cancelled || started) {
-      return;
-    }
-    started = true;
-    if (typeof window.requestIdleCallback === 'function') {
-      idleId = window.requestIdleCallback(
-        () => {
-          if (!cancelled) {
-            callback();
-          }
-        },
-        { timeout: 300 },
-      );
-    } else {
-      idleTimerId = window.setTimeout(() => {
-        if (!cancelled) {
-          callback();
-        }
-      }, 0);
-    }
-  };
-
-  if (document.readyState === 'complete') {
-    trigger();
-  } else {
-    window.addEventListener('load', trigger, { once: true });
-    // Avoid blocking background warming if a lazy third-party embed delays window load.
-    fallbackTimerId = window.setTimeout(trigger, 1500);
-  }
-
-  return () => {
-    cancelled = true;
-    window.removeEventListener('load', trigger);
-    if (fallbackTimerId !== undefined) {
-      window.clearTimeout(fallbackTimerId);
-    }
-    if (idleId !== undefined && typeof window.cancelIdleCallback === 'function') {
-      window.cancelIdleCallback(idleId);
-    }
-    if (idleTimerId !== undefined) {
-      window.clearTimeout(idleTimerId);
-    }
-  };
 }

@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BarContent } from '@/components/bar/bar-content';
 import { getPhotoDescription } from '@/content/photo-metadata';
 import { getPageLocale, type LocalePageProps } from '@/i18n/server';
-import { getCatalog } from '@/lib/catalog/catalog.server';
+import { getBar } from '@/lib/bar/bar.server';
 import { createPageMetadata } from '@/lib/seo/page-metadata';
 
 export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
 export default async function BarPage({ params }: LocalePageProps) {
   const locale = await getPageLocale(params);
   setRequestLocale(locale);
-  const bar = await getCatalog().bar;
+  const bar = await getBar();
 
   return <BarContent locale={locale} bar={bar} />;
 }

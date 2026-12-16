@@ -61,7 +61,7 @@ export function MarbleFeature({
               src={images[0]}
               alt={imageAlts[0] ?? imageAlt}
               fill
-              loading="eager"
+              loading="lazy"
               sizes="(max-width: 640px) 100vw, 50vw"
             />
           </Box>

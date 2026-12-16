@@ -33,7 +33,7 @@ src/app/[locale]/
 
 The `[...rest]` route only handles unknown URLs. Do not restore a shared `[page]` dispatcher. The parent layout generates the five locale parameters.
 
-`getPageLocale` in `src/i18n/server.ts` validates locale parameters. `createPageMetadata` in `src/lib/seo/page-metadata.ts` shares canonical, hreflang and robots handling. Titles, descriptions and content loading belong to each individual page. The locale layout starts the shared validated menu and Bar loads together. Menu routes consume the menu graph; Bar renders its complete graph through its own server page.
+`getPageLocale` in `src/i18n/server.ts` validates locale parameters. `createPageMetadata` in `src/lib/seo/page-metadata.ts` shares canonical, hreflang and robots handling. Titles, descriptions and content loading belong to each individual page. The locale layout projects the validated menu into localized category navigation and a compact path translation index. Complete menu content stays in server-rendered menu routes; Bar loads its own graph through its server page. No catalog graphs or background image preloader are mounted in the shared client shell.
 
 English internal route keys are defined in `src/i18n/pathnames.ts`. next-intl rewrites translated public URLs to these internal routes. For example, internal `/contact` maps to `/sr/kontakt`, `/en/contact`, `/hu/kapcsolat`, `/de/kontakt` and `/ru/kontakty`.
 
@@ -111,8 +111,8 @@ hourly caching. The shared locale layout, menu pages and sitemap retain their
 hourly revalidation ceiling; uncached CMS fetches opt consuming routes out of
 the full route cache on stage.
 React request memoization deduplicates catalog reads within one request. Published
-changes become available after cache revalidation; the browser catalog refreshes
-on a full page load. Authenticated preview and webhook invalidation remain unimplemented.
+changes become available after cache revalidation; the shared navigation refreshes
+on a full page load while server pages follow the same environment-specific Delivery cache policy. Authenticated preview and webhook invalidation remain unimplemented.
 
 Credentials must remain in server-only environment variables. The Delivery adapter is `src/lib/contentful/client.ts`; locale mapping is in `src/i18n/routing.ts`. Validate Contentful responses with model-specific Zod schemas before rendering. Read [docs/architecture.md](docs/architecture.md) for the CMS plan and editor requirements.
 
@@ -149,3 +149,5 @@ Reservation date/time controls are implemented in reservation-date-picker.tsx an
 Every public static page emits localized title/description, canonical/hreflang and Open Graph/Twitter metadata. Menu entry pages use their CMS photograph when available and the original local food photograph otherwise. The XML sitemap includes reachable translated dish URLs and CMS image URLs, excluding `noIndex` entries.
 
 The shared layout emits Restaurant and WebSite JSON-LD using confirmed contact/address/social data. Dish pages emit MenuItem, factual RSD offers and BreadcrumbList structured data. Missing prices, photos and availability are omitted rather than invented. JSON-LD is escaped for safe script embedding. These changes require deployment before they appear at the public domain; structured data does not guarantee a particular search-result appearance.
+
+Transfer measurements, provider consumers and verification are documented in [docs/transfer-optimization.md](docs/transfer-optimization.md).

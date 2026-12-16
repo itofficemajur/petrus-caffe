@@ -121,7 +121,7 @@ for (const locale of routing.locales) {
           const src = new URL((await photo.getAttribute('src'))!, 'http://localhost:3102');
           const original = src.searchParams.get('url')!;
           await expect(photo).toHaveAttribute('alt', getPhotoDescription(original, locale));
-          await expect(photo).toHaveAttribute('loading', 'eager');
+          await expect(photo).toHaveAttribute('loading', 'lazy');
         }
       }
     }
@@ -178,33 +178,24 @@ test('menu mapping retains distinct photo descriptions without language fallback
   expect(image?.alts?.hu as string | undefined).toBeUndefined();
 });
 
-test('catalog preloader warms Bar and later gallery photographs before navigation', async ({
-  page,
-}) => {
-  const warmed = new Set<string>();
-  page.on('response', (response) => {
-    const url = new URL(response.url());
-    const original = url.searchParams.get('url');
-    if (response.ok() && original) {
-      warmed.add(original);
+test('idle homepage never fetches photographs belonging only to other pages', async ({ page }) => {
+  const images = new Set<string>();
+  page.on('request', (request) => {
+    if (request.resourceType() === 'image') {
+      const url = new URL(request.url());
+      images.add(url.searchParams.get('url') || url.pathname);
     }
   });
-  await page.goto('/sr');
-  await expect.poll(() => warmed.has('/images/bar/karta-pica.webp'), { timeout: 20000 }).toBe(true);
-  await expect.poll(() => warmed.has(gallery.photos.at(-1)!.src), { timeout: 20000 }).toBe(true);
-  await page.goto('/sr/galerija');
-  const grid = page.locator('[data-component="gallery-grid"]');
-  const thumbnail = grid.locator('button').last();
-  await thumbnail.scrollIntoViewIfNeeded();
-  const image = thumbnail.locator('img');
-  await expect(image).toHaveAttribute('loading', 'eager');
-  await expect
-    .poll(() =>
-      image.evaluate((element) => {
-        const photo = element as HTMLImageElement;
-
-        return photo.complete && photo.naturalWidth > 0;
-      }),
-    )
-    .toBe(true);
+  const response = await page.goto('/sr', { waitUntil: 'load' });
+  expect(response?.status()).toBe(200);
+  await page.waitForTimeout(15000);
+  expect(images.size).toBeGreaterThan(0);
+  for (const image of images) {
+    expect(image).not.toMatch(/ctfassets|\/images\/(bar|gallery|contact|breakfast)\//);
+  }
+  const html = await response!.text();
+  expect(html).not.toContain('images.ctfassets.net');
+  const rsc = await page.request.get('/sr', { headers: { RSC: '1' } });
+  expect(rsc.status()).toBe(200);
+  expect(await rsc.text()).not.toContain('"kind":"product"');
 });

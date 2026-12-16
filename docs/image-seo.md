@@ -44,20 +44,18 @@ menu descriptions and prices do not change when this optional feature is absent.
 
 ## Loading and measurement
 
-`CatalogImagePreloader` remains mounted in the shared locale layout. It warms static
-photographs, all 20 gallery thumbnails and the complete menu/Bar image catalog after window load (with the existing
-idle scheduling and delayed-load fallback), using four concurrent workers and low
-network priority. Background warming respects Save-Data and slow 2G connections.
-Gallery warming matches its responsive thumbnail sizes without mounting additional thumbnails.
-Hero images retain preload/high priority; menu photos, Bar images, feature slides and
-reservation banners retain eager loading. Enlarged menu photos also warm on pointer/focus
-intent. These choices preserve the owner's preference for ready photographs when
-navigating. The gallery retains its existing nine-thumbnail/scroll-loading behavior.
+The shared shell no longer mounts `CatalogImagePreloader`, `MenuProvider` or `BarProvider`.
+It sends a compact navigation projection instead of the complete catalog. Opening a static
+page does not warm photographs from unrelated routes. Hero images retain preload/high
+priority. Below-the-fold menu/Bar photographs, feature slides and reservation banners use
+native lazy loading with their responsive sizes. Gallery behavior remains nine initial eager
+thumbnails followed by scroll/focus loading. Menu lightbox images still warm on pointer/focus
+intent and load eagerly when opened. Slideshow timing, pause behavior and reduced motion
+are unchanged. These choices follow the owner's request to reduce outgoing transfer.
 
-Eager loading requests an image early; it cannot make a cold-cache download instantaneous.
-Warming downloads and decodes photos for reuse from the browser cache, subject to network,
-cache lifetime and matching responsive image sizes. It does not gate navigation or promise
-that every photo has finished before a visitor can move to another page.
+See [transfer measurements](transfer-optimization.md) for before/after gzip responses and
+complete browser transfer measurements. The older image profiling script below remains
+available for narrower LCP/image diagnostics.
 
 Measure a running production build with installed Google Chrome:
 

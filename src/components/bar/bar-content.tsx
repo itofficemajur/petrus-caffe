@@ -203,7 +203,7 @@ function BarSection({
               alt={title}
               width={node.image.width}
               height={node.image.height}
-              loading="eager"
+              loading="lazy"
               sizes="(max-width: 767px) 90vw, 500px"
             />
           </Box>
@@ -271,7 +271,7 @@ function BarSection({
             alt={title}
             width={node.image.width}
             height={node.image.height}
-            loading="eager"
+            loading="lazy"
             sizes="(max-width: 767px) 100vw, 1200px"
           />
         </Box>
@@ -291,7 +291,7 @@ function BarSection({
             alt=""
             width={50}
             height={50}
-            loading="eager"
+            loading="lazy"
           />
           <Box sx={style.divider.goldLine} />
         </Flex>
