@@ -338,3 +338,20 @@ tests/seo.spec.ts
 Production rollout, master-content verification, deploy-hook configuration,
 verified-bot firewall review and a matched post-rollout billing comparison remain
 manual. Neither production nor external service settings were modified.
+
+## Runtime snapshot packaging
+
+`next.config.ts` explicitly includes `.contentful-build/content.json` through
+`outputFileTracingIncludes` for every application server route (`/*`). This keeps
+the deployment snapshot in Node.js function packages even when automatic tracing
+would omit it. Files are resolved from the Next.js project root, matching the
+server loader's `process.cwd()` path. The snapshot stays outside public assets.
+
+The postbuild guard resolves each `.next/server/app/**/*.nft.json` file's entries
+and requires the exact snapshot file in every application runtime server trace.
+Fully static outputs are excluded from this check because Next intentionally
+skips custom tracing includes for files that need no runtime function. Missing
+or empty snapshot output, missing traces or an omitted file fail the build.
+This covers runtime localized 404s and other Node.js handlers. Edge/proxy runtimes
+do not use this filesystem loader; they must not import the snapshot module.
+Actual Vercel package execution still requires an approved deployment smoke check.

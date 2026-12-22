@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 
 const manifest = JSON.parse(await readFile('.next/prerender-manifest.json', 'utf8'));
 const menu = Object.entries(manifest.routes).filter(([path]) =>
@@ -31,6 +32,39 @@ for (const [path, route] of menu) {
 }
 console.log(
   `Verified complete static HTML/RSC for ${menu.length} menu routes; no ISR or fallback rendering`,
+);
+
+const snapshotPath = resolve('.contentful-build/content.json');
+assert((await stat(snapshotPath)).size > 0, 'Missing Contentful deployment snapshot');
+const serverDirectory = resolve('.next/server/app');
+const appRoutes = JSON.parse(await readFile('.next/app-path-routes-manifest.json', 'utf8'));
+const traces = (await readdir(serverDirectory, { recursive: true })).filter((file) =>
+  file.endsWith('.nft.json'),
+);
+assert(traces.length > 0, 'Missing application server file traces');
+let runtimeTraceCount = 0;
+for (const file of traces) {
+  const appPath = `/${file.replaceAll('\\', '/').replace(/\.js\.nft\.json$/, '')}`;
+  const route = appRoutes[appPath];
+  assert(route, `Unknown application server trace ${file}`);
+  // Next intentionally skips custom includes for fully static, non-runtime outputs.
+  if (
+    manifest.routes[route]?.compute === 'static' &&
+    manifest.routes[route]?.response === 'complete'
+  ) {
+    continue;
+  }
+  const tracePath = resolve(serverDirectory, file);
+  const trace = JSON.parse(await readFile(tracePath, 'utf8'));
+  assert(
+    trace.files.some((entry) => resolve(dirname(tracePath), entry) === snapshotPath),
+    `Contentful snapshot is missing from server deployment trace ${file}`,
+  );
+  runtimeTraceCount++;
+}
+assert(runtimeTraceCount > 0, 'Missing application runtime server traces');
+console.log(
+  `Verified Contentful snapshot packaging in all ${runtimeTraceCount} application runtime server traces`,
 );
 
 function assertStatic(path, route) {
