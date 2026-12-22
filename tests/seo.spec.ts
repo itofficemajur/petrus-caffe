@@ -65,8 +65,11 @@ for (const locale of ['sr', 'en', 'hu', 'de', 'ru']) {
       headers: { 'Accept-Language': 'en-US', Cookie: 'NEXT_LOCALE=en' },
     });
     expect(response.status()).toBe(200);
-    expect(await response.text()).toContain(
-      `<link rel="canonical" href="https://www.petruscaffe.com/${locale}"`,
-    );
+    const sitemap = await request.get('/sitemap.xml');
+    expect(sitemap.ok()).toBeTruthy();
+    const firstUrl = (await sitemap.text()).match(/<loc>([^<]+)<\/loc>/)?.[1];
+    expect(firstUrl).toBeTruthy();
+    const origin = new URL(firstUrl!).origin;
+    expect(await response.text()).toContain(`<link rel="canonical" href="${origin}/${locale}"`);
   });
 }

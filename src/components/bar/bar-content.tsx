@@ -4,6 +4,7 @@ import { LuChevronDown } from 'react-icons/lu';
 
 import { MarbleFeature } from '@/components/sections/marble-feature';
 import { ReservationBanner } from '@/components/sections/reservation-banner';
+import { ContentfulImage } from '@/components/shared/contentful-image';
 import { OrnamentalDivider } from '@/components/shared/ornamental-divider';
 import {
   Box,
@@ -33,7 +34,7 @@ export async function BarContent({ locale, bar }: { locale: Locale; bar: BarResu
       {data?.heroImage && (
         <Box as="section" sx={style.hero.root} aria-label={t('heroAlt')}>
           <Box asChild sx={style.hero.image}>
-            <Image
+            <ContentfulImage
               src={data.heroImage.url}
               alt={t('heroAlt')}
               fill
@@ -198,7 +199,7 @@ function BarSection({
         {node.available === false && <Text sx={style.drink.description}>{unavailable}</Text>}
         {node.image && (
           <Box asChild sx={style.drink.image}>
-            <Image
+            <ContentfulImage
               src={node.image.url}
               alt={title}
               width={node.image.width}
@@ -266,7 +267,7 @@ function BarSection({
       )}
       {node.image && (
         <Box asChild sx={style.group.image}>
-          <Image
+          <ContentfulImage
             src={node.image.url}
             alt={title}
             width={node.image.width}

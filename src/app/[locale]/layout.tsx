@@ -16,7 +16,7 @@ import { getMenuNavigation } from '@/lib/menu/navigation.server';
 import { serializeJsonLd, siteJsonLd } from '@/lib/seo/structured-data';
 import { petrusSerif } from '@/theme/fonts';
 
-export const revalidate = 3600;
+export const revalidate = false;
 export const dynamicParams = false;
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.baseUrl),

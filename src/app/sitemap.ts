@@ -8,7 +8,7 @@ import { getMenu } from '@/lib/menu/menu.server';
 import { createMenuSitemap } from '@/lib/seo/menu-sitemap';
 import { getPageImages } from '@/lib/seo/page-images';
 
-export const revalidate = 3600;
+export const revalidate = false;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = siteConfig.baseUrl;

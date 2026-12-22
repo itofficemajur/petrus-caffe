@@ -1,16 +1,5 @@
-type RuntimeEnvironment = {
-  NODE_ENV?: string;
-  VERCEL_ENV?: string;
-};
-
-export function getContentfulCacheOptions(
-  contentEnvironment: string,
-  runtime: RuntimeEnvironment = process.env,
-): { cache: 'force-cache'; next: { revalidate: number } } | { cache: 'no-store' } {
-  const production =
-    runtime.NODE_ENV === 'production' &&
-    contentEnvironment !== 'stage' &&
-    (!runtime.VERCEL_ENV || runtime.VERCEL_ENV === 'production');
-
-  return production ? { cache: 'force-cache', next: { revalidate: 3600 } } : { cache: 'no-store' };
+// Production uses a deployment snapshot and never calls the Delivery adapter.
+// Local editing must see published stage updates on refresh.
+export function getContentfulCacheOptions(): { cache: 'no-store' } {
+  return { cache: 'no-store' };
 }

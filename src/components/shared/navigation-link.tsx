@@ -17,6 +17,7 @@ export function NavigationLink({ href, ...props }: NavigationLinkProps) {
 
   return (
     <LocaleLink
+      prefetch={href === '/menu' ? false : undefined}
       {...props}
       href={href === '/menu' ? menuEntryHref : href}
       aria-current={isCurrent ? 'page' : undefined}

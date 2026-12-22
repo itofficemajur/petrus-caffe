@@ -54,6 +54,7 @@ export function MenuView({
                 <Heading as="h2" sx={style.menu.itemTitle}>
                   <Link asChild sx={style.menu.link}>
                     <LocaleLink
+                      prefetch={false}
                       href={{
                         pathname: '/menu/[...segments]',
                         params: { segments: [...segments, item.slugs[locale]!] },

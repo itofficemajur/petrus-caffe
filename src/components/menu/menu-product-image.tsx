@@ -1,10 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { LuMaximize, LuShare2, LuX, LuZoomIn, LuZoomOut } from 'react-icons/lu';
 
+import { ContentfulImage as Image } from '@/components/shared/contentful-image';
 import {
   Box,
   Button,

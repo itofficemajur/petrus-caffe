@@ -14,6 +14,7 @@ export const menuSerif = localFont({
     },
   ],
   variable: '--font-petrus-menu-serif',
+  preload: false,
   display: 'swap',
   fallback: ['Georgia', 'Times New Roman'],
   adjustFontFallback: false,

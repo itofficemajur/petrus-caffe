@@ -68,6 +68,7 @@ export default defineConfig([
   },
   globalIgnores([
     '.next/**',
+    '.contentful-build/**',
     'out/**',
     'build/**',
     'coverage/**',

@@ -91,6 +91,7 @@ export function MenuProductCard({
     >
       <Link asChild sx={style.dish.link}>
         <LocaleLink
+          prefetch={false}
           href={{
             pathname: '/menu/[...segments]',
             params: { segments: [...segments, item.slugs[locale]!] },
@@ -125,6 +126,7 @@ export function MenuProductCard({
           <Heading as={headingLevel} sx={style.artisan.title}>
             <Link asChild sx={style.dish.link}>
               <LocaleLink
+                prefetch={false}
                 href={{
                   pathname: '/menu/[...segments]',
                   params: { segments: [...segments, item.slugs[locale]!] },

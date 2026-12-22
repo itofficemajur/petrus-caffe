@@ -1,6 +1,7 @@
 # Generated files and dependencies
 node_modules/
 .next/
+.contentful-build/
 out/
 build/
 coverage/

@@ -52,7 +52,7 @@ Add independent menu and bar loading through their respective server pages. Do n
 
 Preview must validate its secret and allowed local redirect paths, enable Draft Mode, use the Preview API and bypass public caching. Draft content must never enter the public cache. Consider Live Preview after the protected workflow works.
 
-Webhook requests must validate their secret before invalidation. Changes to referenced entries/assets must invalidate dependent pages too. Verify the installed Next.js revalidateTag API before implementing handlers. Production Delivery fetches use hourly (3600-second) revalidation; stage, local development and Vercel Preview/Development use no-store.
+Webhook requests must validate their secret before invalidation. Changes to referenced entries/assets must invalidate dependent pages too. Verify the installed Next.js revalidateTag API before implementing handlers. Deployment snapshots replace public runtime Delivery reads; local development uses no-store. See static-delivery.md.
 
 ## Implementation and deployment sequence
 
@@ -89,7 +89,7 @@ and metadata reuse the same React-cached server loader. `MenuView` is a Server C
 complete content is rendered by the menu route, with only individual image props crossing
 interactive client boundaries. No browser catalog fetch replaces the removed providers.
 One Delivery request with `include=10` supplies the graph for all five
-languages. Production Contentful requests use `cache: 'force-cache'` with `next.revalidate = 3600`; stage and preview requests use `cache: 'no-store'`. The shared locale layout keeps `revalidate = 3600` as the production ceiling; uncached CMS fetches disable the full route cache for consuming routes. No browser Contentful requests or
+languages. Production and preview builds use a fresh server-only snapshot and generate the complete public menu route set without periodic revalidation. Local development reads stage with no-store. No browser Contentful requests or
 per-category fetches are made. Delivery reference depth is limited to ten; unresolved
 references, cycles, duplicate sibling slugs and ambiguous active menus produce an error
 state rather than a partial menu. Authentication for preview/webhook invalidation remains
@@ -181,7 +181,7 @@ The optional numeric `drink.priceAlternative` stores the second price for a pair
 `migrations/2026-12-09-drink-alternative-price.cjs` adds it without replacing the base price.
 The Bar mapper validates both prices as finite, nonnegative numbers; rendering joins the CMS
 values with a slash and one RSD suffix. No offer names, recipes or prices are hardcoded in the
-application. Menu reads are memoized within each request; Bar loading is scoped to its route and sitemap. Cross-request catalog caching is enabled for one hour in production and disabled for stage, local development and Vercel Preview/Development.
+application. Menu reads are memoized within each request; Bar loading is scoped to its route and sitemap. Built deployments serve static catalog output; local development reads current stage content. See static-delivery.md for the current delivery architecture.
 
 ### Shared photo and marble feature sections
 

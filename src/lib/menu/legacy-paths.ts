@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/routing';
 
-import { findMenuPath, type MenuNode } from './types';
+import { findMenuPath, type MenuNode, resolveMenu } from './types';
 
 const dessertIds = new Set([
   '1fZ8g1RgfOk5sxCNOUA77d',
@@ -48,4 +48,39 @@ export function findLegacyMenuPath(
   }
 
   return visit(groups, []);
+}
+
+// Enumerate finite legacy aliases, including descendants of regrouped categories.
+export function createLegacyMenuPaths(groups: MenuNode[], locale: Locale): string[][] {
+  const paths: string[][] = [];
+  function descendants(nodes: MenuNode[], parent: string[]) {
+    paths.push(parent);
+    for (const node of nodes) {
+      const slug = node.slugs[locale];
+      if (slug && node.titles[locale]) {
+        descendants(node.items, [...parent, slug]);
+      }
+    }
+  }
+  function visit(nodes: MenuNode[]) {
+    for (const node of nodes) {
+      const slug = node.slugs[locale];
+      const previousParent = groups.find((group) => group.id === movedProducts[node.id]);
+      if (slug && node.titles[locale]) {
+        if (dessertIds.has(node.id)) {
+          descendants(node.items, [slug]);
+        } else if (previousParent?.slugs[locale]) {
+          descendants(node.items, [previousParent.slugs[locale], slug]);
+        }
+      }
+      visit(node.items);
+    }
+  }
+  visit(groups);
+
+  return paths.filter((segments) => {
+    const target = findLegacyMenuPath(groups, segments, locale);
+
+    return target && resolveMenu(groups, target, locale);
+  });
 }

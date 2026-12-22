@@ -164,6 +164,7 @@ function MenuCategoryItems({
                 ) : (
                   <Link asChild sx={style.page.groupLink}>
                     <LocaleLink
+                      prefetch={false}
                       href={{ pathname: '/menu/[...segments]', params: { segments: path } }}
                     >
                       {item.titles[locale]}

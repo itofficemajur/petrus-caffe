@@ -103,16 +103,13 @@ The original favicon is `/wp-content/uploads/2020/09/Petrus-favicon-400x400.png`
 
 ### CMS caching
 
-Production Contentful Delivery responses use `force-cache` with a 3600-second
-revalidation interval. The `stage` CMS environment, local development and Vercel
-Preview/Development use `no-store`, including when running a production build.
-Outside Vercel, `NODE_ENV=production` with a non-stage CMS environment enables
-hourly caching. The shared locale layout, menu pages and sitemap retain their
-hourly revalidation ceiling; uncached CMS fetches opt consuming routes out of
-the full route cache on stage.
-React request memoization deduplicates catalog reads within one request. Published
-changes become available after cache revalidation; the shared navigation refreshes
-on a full page load while server pages follow the same environment-specific Delivery cache policy. Authenticated preview and webhook invalidation remain unimplemented.
+`npm run build` fetches a fresh, ignored server-only Contentful snapshot before
+Next.js generates the published menu, Bar, shared navigation and sitemap. Public
+routes have no periodic revalidation. Production uses `master`; Vercel Preview and
+local development use `stage`. Preview builds are static too and need a rebuild
+for CMS updates; `npm run dev` reads stage on refresh. See
+[static delivery and cost verification](docs/static-delivery.md) for deploy hooks,
+environment safeguards, measured results and remaining operational work.
 
 Credentials must remain in server-only environment variables. The Delivery adapter is `src/lib/contentful/client.ts`; locale mapping is in `src/i18n/routing.ts`. Validate Contentful responses with model-specific Zod schemas before rendering. Read [docs/architecture.md](docs/architecture.md) for the CMS plan and editor requirements.
 

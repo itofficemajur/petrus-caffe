@@ -76,6 +76,7 @@ function LanguageSwitcherContent({
       {languages.map(({ locale, flag }) => (
         <Link key={locale} asChild sx={style.languages.link}>
           <LocaleLink
+            prefetch={false}
             href={languageHref(locale)}
             locale={locale}
             hrefLang={locale}

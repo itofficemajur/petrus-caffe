@@ -1,19 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-import { getContentfulCacheOptions } from '../src/lib/contentful/cache-policy';
-
 const locales = ['sr', 'en', 'hu', 'de', 'ru'];
 
 for (const locale of locales) {
   test(`Bar reuses the source photo sequences in ${locale}`, async ({ page }) => {
     const response = await page.goto(`/${locale}/bar`);
-    const policy = getContentfulCacheOptions(
-      process.env.CONTENTFUL_ENVIRONMENT || process.env.CONTENTFUL_ENVIRONMENT_ID || 'stage',
-      { NODE_ENV: 'production', VERCEL_ENV: process.env.VERCEL_ENV },
-    );
-    expect(response?.headers()['cache-control']).toContain(
-      policy.cache === 'force-cache' ? 's-maxage=3600' : 'no-store',
-    );
+    expect(response?.headers()['cache-control']).toContain('s-maxage=31536000');
     const features = page.locator('[data-component="bar-feature"]');
     await expect(features).toHaveCount(3);
     const counts = [3, 2, 2];

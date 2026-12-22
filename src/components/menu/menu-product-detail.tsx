@@ -44,6 +44,7 @@ export function MenuProductDetail({
       {parent && (
         <Link asChild sx={style.detail.back}>
           <LocaleLink
+            prefetch={false}
             href={{ pathname: '/menu/[...segments]', params: { segments: segments.slice(0, -1) } }}
           >
             <Icon asChild>

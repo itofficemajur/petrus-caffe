@@ -4,12 +4,21 @@ import { unstable_rethrow } from 'next/navigation';
 import { cache } from 'react';
 
 import { getContentfulEntries } from '@/lib/contentful/client';
+import { readContentfulSnapshot } from '@/lib/contentful/snapshot.server';
 
 import { mapMenu } from './map-menu';
 import type { MenuResult } from './types';
 
-// Deduplicate layout, page and metadata reads within one request; cross-request caching follows the CMS environment policy.
+// Share validated build data between layout, page and metadata within a render.
 export const getMenu = cache(async (): Promise<MenuResult> => {
+  if (process.env.NODE_ENV === 'production') {
+    const result = mapMenu(readContentfulSnapshot('menu'));
+    if (result.status !== 'ready') {
+      throw new Error('Build requires a published active menu');
+    }
+
+    return result;
+  }
   if (!process.env.CONTENTFUL_SPACE_ID || !process.env.CONTENTFUL_DELIVERY_TOKEN) {
     return { status: 'configuration', groups: [] };
   }

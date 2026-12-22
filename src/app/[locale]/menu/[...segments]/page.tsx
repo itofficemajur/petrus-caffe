@@ -13,9 +13,11 @@ import { getMenu } from '@/lib/menu/menu.server';
 import { findMenuPath, resolveMenu } from '@/lib/menu/types';
 import { defaultSeoImage, menuJsonLd, ogLocales, serializeJsonLd } from '@/lib/seo/structured-data';
 
+export { generateMenuStaticParams as generateStaticParams } from '@/lib/menu/static-params.server';
+
 type Props = { params: Promise<{ locale: string; segments: string[] }> };
-export const dynamicParams = true;
-export const revalidate = 3600;
+export const dynamicParams = false;
+export const revalidate = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await getPageLocale(params);

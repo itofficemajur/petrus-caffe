@@ -17,6 +17,9 @@ export async function getContentfulEntries(
   locale: Locale,
   options: Record<string, string> = {},
 ): Promise<unknown> {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Production CMS reads must use the build snapshot');
+  }
   const parsed = environmentSchema.safeParse({
     ...process.env,
     CONTENTFUL_ENVIRONMENT:
@@ -39,7 +42,7 @@ export async function getContentfulEntries(
   }).toString();
   const response = await fetch(url, {
     headers: { Authorization: `Bearer ${env.CONTENTFUL_DELIVERY_TOKEN}` },
-    ...getContentfulCacheOptions(env.CONTENTFUL_ENVIRONMENT),
+    ...getContentfulCacheOptions(),
     signal: AbortSignal.timeout(15000),
   });
   if (!response.ok) {

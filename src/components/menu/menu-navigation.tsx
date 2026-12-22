@@ -98,6 +98,7 @@ function CategoryItem({
         ) : (
           <Link asChild sx={style.navigation.link} data-active={active || undefined}>
             <LocaleLink
+              prefetch={false}
               href={{ pathname: '/menu/[...segments]', params: { segments } }}
               aria-current={pathname === path ? 'page' : undefined}
               onClick={onNavigate}

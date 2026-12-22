@@ -2,6 +2,8 @@
 
 import { getImageProps } from 'next/image';
 
+import { contentfulImageLoader } from './contentful-image-loader';
+
 export type PreloadImageTarget =
   | { src: string; fill: true; sizes: string; unoptimized?: boolean }
   | { src: string; width: number; height: number; sizes?: string; unoptimized?: boolean };
@@ -15,6 +17,9 @@ function resolveTargetProps(target: PreloadImageTarget) {
     'fill' in target
       ? {
           src: target.src,
+          loader: target.src.startsWith('https://images.ctfassets.net/')
+            ? contentfulImageLoader
+            : undefined,
           fill: true,
           sizes: target.sizes,
           unoptimized: target.unoptimized,
@@ -22,6 +27,9 @@ function resolveTargetProps(target: PreloadImageTarget) {
         }
       : {
           src: target.src,
+          loader: target.src.startsWith('https://images.ctfassets.net/')
+            ? contentfulImageLoader
+            : undefined,
           width: target.width,
           height: target.height,
           sizes: target.sizes,

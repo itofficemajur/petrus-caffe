@@ -16,7 +16,9 @@
     "format:check": "prettier --check .",
     "fix": "npm run lint:fix && npm run format",
     "check": "npm run format:check && npm run lint && npm run typecheck",
-    "icons:generate": "node scripts/generate-icons.mjs"
+    "icons:generate": "node scripts/generate-icons.mjs",
+    "prebuild": "node scripts/snapshot-contentful.mjs",
+    "postbuild": "node scripts/verify-static-delivery.mjs"
   },
   "repository": {
     "type": "git",
