@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
+import { pathnames } from '../src/i18n/pathnames.ts';
+import { createStaticPageReader } from './lib/static-artifacts.ts';
+
 const manifest = JSON.parse(await readFile('.next/prerender-manifest.json', 'utf8'));
 const menu = Object.entries(manifest.routes).filter(([path]) =>
   /^\/(sr|en|hu|de|ru)\/menu\//.test(path),
@@ -21,18 +24,37 @@ for (const locale of ['sr', 'en', 'hu', 'de', 'ru']) {
   }
 }
 assertStatic('/sitemap.xml', manifest.routes['/sitemap.xml']);
+const readPage = await createStaticPageReader();
+const outputs = new Map();
 for (const [path, route] of menu) {
-  assertStatic(path, route);
-  for (const extension of ['html', 'rsc']) {
-    assert(
-      (await stat(`.next/server/app${path}.${extension}`)).size > 0,
-      `Missing ${extension} output for ${path}`,
-    );
+  outputs.set(path, await readPage(path, route));
+}
+let contentPages = 0;
+let redirects = 0;
+const locales = {};
+for (const [path, output] of outputs) {
+  const locale = path.split('/')[1];
+  locales[locale] ??= { content: 0, redirects: 0 };
+  if (output.status === 200) {
+    contentPages++;
+    locales[locale].content++;
+    continue;
   }
+  const prefix = `/${locale}${pathnames['/menu'][locale]}/`;
+  assert(output.location.startsWith(prefix), `Unexpected localized redirect target at ${path}`);
+  const target = `/${locale}/menu/${output.location.slice(prefix.length)}`;
+  assert.equal(
+    outputs.get(target)?.status,
+    200,
+    `Redirect does not target generated menu content at ${path}`,
+  );
+  redirects++;
+  locales[locale].redirects++;
 }
 console.log(
-  `Verified complete static HTML/RSC for ${menu.length} menu routes; no ISR or fallback rendering`,
+  `Verified complete static HTML/RSC for ${contentPages} menu content pages and ${redirects} redirects (${outputs.values().next().value.layout} artifacts); no ISR or fallback rendering`,
 );
+console.log(`Verified menu output per locale: ${JSON.stringify(locales)}`);
 
 const snapshotPath = resolve('.contentful-build/content.json');
 assert((await stat(snapshotPath)).size > 0, 'Missing Contentful deployment snapshot');

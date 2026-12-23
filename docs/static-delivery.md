@@ -244,8 +244,9 @@ from Vercel. Responsive widths, lazy loading and local image optimization remain
 | Build duration              | Comparable baseline unavailable                      | 129 seconds including the 30-second propagation wait              |
 
 Environment mismatch checks rejected production+stage, preview+master and
-development+master before any CMS access. Production master content itself has
-not been fetched or modified during local verification; local snapshots use stage.
+development+master before any CMS access. The initial optimization verification used stage only. Subsequent read-only master
+and adapter-mode checks are recorded in production-build-verification.md. CMS
+content has not been modified.
 
 The final build emitted 548,609 gzip bytes across all client JavaScript assets.
 The small JavaScript increase comes with the explicit CMS image-loader boundary;
@@ -306,7 +307,7 @@ tests/static-delivery.spec.ts
 tests/seo.spec.ts
 ```
 
-## Final checks
+## Initial optimization checks
 
 - `npm run fix` and `npm run check`: formatting, ESLint and strict TypeScript.
 - Complete Node 26 production-mode build and postbuild static-output guard passed
@@ -355,3 +356,12 @@ or empty snapshot output, missing traces or an omitted file fail the build.
 This covers runtime localized 404s and other Node.js handlers. Edge/proxy runtimes
 do not use this filesystem loader; they must not import the snapshot module.
 Actual Vercel package execution still requires an approved deployment smoke check.
+
+## Deployment-adapter artifact layout
+
+The earlier artifact checks assumed the conventional self-hosted file layout.
+Vercel adapter builds use source-scoped `route-cache` artifacts instead. The
+verifier now resolves canonical page ownership and reads the matching build
+layout while retaining mandatory HTML/RSC, static-classification and snapshot
+packaging checks. See [production build verification](production-build-verification.md)
+for the master-data reproduction and regression coverage.
